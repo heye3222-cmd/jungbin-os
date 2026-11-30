@@ -951,6 +951,25 @@ body.paging #desk{transform:none;opacity:.55}
 .cs-fig{margin:0}
 .cs-fig img,.cs-fig video{display:block;width:100%;height:auto;border-radius:4px;background:#151515}
 .cs-fig img{cursor:zoom-in}
+/* catalog / panel pictures: hovering tells you they open */
+.cs-im{position:relative}
+.cs-im::after{content:"";position:absolute;inset:0;background:rgba(6,8,14,.42);opacity:0;transition:opacity .25s ease;pointer-events:none}
+.cs-hov{position:absolute;left:50%;top:50%;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;white-space:nowrap;
+  background:rgba(11,13,20,.86);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:14px;font-weight:500;
+  transform:translate(-50%,calc(-50% + 8px));opacity:0;transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:1}
+.cs-hov svg{width:17px;height:17px;flex:none}
+.cs-hov .h-tc{display:none}
+.cs-im:has(.cs-hov):hover::after{opacity:1}
+.cs-im:hover .cs-hov{opacity:1;transform:translate(-50%,-50%)}
+.cs-im:hover .cs-hov{border-color:var(--acid);background:var(--acid)}
+/* phones have no hover: a small tag sits in the corner instead */
+@media (hover:none){
+  .cs-hov{left:auto;top:auto;right:8px;bottom:8px;height:28px;padding:0 9px;gap:5px;font-size:11.5px;opacity:1;transform:none;background:rgba(11,13,20,.78)}
+  .cs-hov svg{width:13px;height:13px}
+  .cs-hov .h-pc{display:none} .cs-hov .h-tc{display:inline}
+  .cs-im:hover .cs-hov{transform:none;background:rgba(11,13,20,.78);border-color:rgba(255,255,255,.28)}
+  .cs-im:has(.cs-hov):hover::after{opacity:0}
+}
 .cs-fig figcaption{margin-top:10px;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.55);display:flex;gap:12px}
 .cs-fig figcaption b{font-family:var(--mono);font-size:11px;font-weight:500;color:#fff;letter-spacing:.06em;flex:none}
 .cs-hero{margin-top:44px}
@@ -1549,7 +1568,8 @@ const NOTES = {
 };
 const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
 const csFig = x => { const n = NOTES[x.src.split("/").pop()] || {};
-  return `<figure class="cs-fig rv"><img src="${x.src}" alt="${esc(x.t)}" loading="lazy" data-zoom="${x.src}" data-title="${esc(x.vt || x.l)}" data-concept="${esc(n.concept || x.c || "")}" data-desc="${esc(n.desc || x.d || x.t)}" data-refs="${esc(JSON.stringify(n.refs || []))}"><figcaption><b>${x.l}</b><span>${x.t}</span></figcaption></figure>`; };
+  const hov = x.refs ? `<span class="cs-hov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span class="h-pc">클릭해서 자세히 보기</span><span class="h-tc">눌러서 자세히 보기</span></span>` : "";
+  return `<figure class="cs-fig rv"><div class="cs-im"><img src="${x.src}" alt="${esc(x.t)}" loading="lazy" data-zoom="${x.src}" data-title="${esc(x.vt || x.l)}" data-concept="${esc(n.concept || x.c || "")}" data-desc="${esc(n.desc || x.d || x.t)}" data-refs="${esc(JSON.stringify(n.refs || []))}">${hov}</div><figcaption><b>${x.l}</b><span>${x.t}</span></figcaption></figure>`; };
 function caseP1(){
   const pick = f => P1.filter(x=>x.f===f);
   const panels = pick("01_판넬"), spreads = pick("02_도록"), posters = pick("03_포스터·모션");
