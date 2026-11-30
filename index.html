@@ -807,6 +807,20 @@ body.paging #desk{transform:none;opacity:.55}
 .xv-cap p{margin-top:4px;font-size:13.5px}
 .w-addr .crumb{color:var(--dim);font:inherit;padding:2px 4px;border-radius:4px}
 .w-addr .crumb:hover{background:rgba(255,255,255,.08);color:var(--fg)}
+/* address bar chevrons open a list of what is inside, like the Windows explorer */
+.bc-c{flex:none;width:22px;height:24px;margin:0 -4px;display:grid;place-items:center;color:var(--dim)}
+.bc-c svg{width:12px;height:12px;transition:transform .2s ease}
+.bc-c:hover{background:rgba(255,255,255,.08);color:var(--fg)}
+.bc-c.on{background:rgba(255,255,255,.12);color:var(--fg)}
+.bc-c.on svg{transform:rotate(90deg)}
+.bc-menu{position:absolute;z-index:60;min-width:190px;padding:6px 0;background:#161A26;border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.bc-menu[hidden]{display:none}
+.bc-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 16px;font-size:13.5px;color:rgba(255,255,255,.86);text-align:left}
+.bc-menu button:hover{background:rgba(255,255,255,.08);color:#fff}
+.bc-menu button.cur{color:#fff;font-weight:600;box-shadow:inset 2px 0 0 var(--acid)}
+.bc-menu em{font-style:normal;font-size:12px;width:18px;color:rgba(255,255,255,.4);font-variant-numeric:tabular-nums}
+@media (max-width:640px){ .w-addr .bc-t,.w-addr [data-bc="root"]{display:none} }
+@media (hover:none){ .bc-c{width:30px;height:30px;margin:0 -6px} .bc-menu button{padding:12px 18px;font-size:14.5px} }
 @media (max-width:760px){
   .xp-cmd .lb,.xp-cmd [data-c="cut"],.xp-cmd [data-c="ren"],.xp-cmd [data-c="paste"]{display:none}
   .xt col.c-status,.xt col.c-orig,.xt col.c-kind,.xt col.c-size,.xt .h-status,.xt .h-orig,.xt .h-kind,.xt .h-size{display:none}
@@ -2233,7 +2247,7 @@ function render(it){
       <button data-back title="뒤로" ${wi > 0 ? "" : "disabled"}>${SVG_ARROW("M15 18l-6-6 6-6")}</button>
       <button data-fwd title="앞으로" ${wi < winHist.length-1 ? "" : "disabled"}>${SVG_ARROW("M9 18l6-6-6-6")}</button>
       <button data-up title="바탕화면으로">${SVG_ARROW("M12 19V5M5 12l7-7 7 7")}</button>
-      <div class="w-addr"><span class="w-ic">${ICO[it.id]}</span><span>JUNGBIN OS</span><i>›</i><span>Desktop</span><i>›</i><b>${it.name}</b></div>
+      <div class="w-addr"><span class="w-ic">${ICO[it.id]}</span><span class="bc-t">JUNGBIN OS</span><button class="bc-c" data-bc="root" aria-label="JUNGBIN OS 안의 항목"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M9 6l6 6-6 6"/></svg></button><span>Desktop</span><button class="bc-c" data-bc="desk" aria-label="Desktop 안의 항목"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M9 6l6 6-6 6"/></svg></button><b>${it.name}</b><button class="bc-c" data-bc="here" aria-label="${it.name} 안의 항목"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M9 6l6 6-6 6"/></svg></button></div>
       <label class="w-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="${it.name} 검색"></label>
     </div>
     <div class="w-body">
@@ -2248,6 +2262,42 @@ function render(it){
     <div class="w-status"><span>${(it.page().match(/class="file"/g) || []).length || PG.length}개 항목</span><span>1개 선택됨</span><span>${it.path}</span><span class="r">JUNGBIN OS Portfolio Edition</span></div>`;
   const main = page.querySelector(".w-main");
   main.scrollTop = 0;
+  // address bar: each › opens what is inside that level (JUNGBIN OS > Desktop > this window > its parts)
+  {
+    const menu = document.createElement("div"); menu.className = "bc-menu"; menu.hidden = true; page.appendChild(menu);
+    const secs = [...page.querySelectorAll(".cs-sec")].filter(s=> s.querySelector(".cs-h b"));
+    if (!secs.length) page.querySelector('[data-bc="here"]').remove();
+    const jump = sec =>{
+      // pictures above load while we scroll and push the section down, so re-aim until it sits at the top
+      const target = ()=> main.scrollTop + sec.getBoundingClientRect().top - main.getBoundingClientRect().top - 12;
+      const settle = n => setTimeout(()=>{ if (n < 5 && Math.abs(target() - main.scrollTop) > 4){ main.scrollTo({top: target(), behavior:"smooth"}); settle(n + 1); } }, 600);
+      const go = ()=>{ main.scrollTo({top: target(), behavior:"smooth"}); settle(0); };
+      const vwo = page.querySelector(".cs-vw.on"); if (vwo){ vwo._close(); setTimeout(go, 520); } else go(); };
+    const items = k =>{
+      if (k === "root") return [{t:"Desktop", cur:true, fn:()=> page.querySelector("[data-up]").click()}];
+      if (k === "desk") return [{t:"Portfolio", cur: it.id === "p1", fn:()=>{ if (it.id !== "p1") openPage("p1"); }},
+                                {t:"JB.fm", fn:()=> page.querySelector('[data-app="music"]').click()}];
+      const now = secs.filter(s=> s.offsetTop - 40 <= main.scrollTop).pop() || secs[0];
+      return secs.map(s=>({n: (s.querySelector(".cs-h").firstChild.textContent || "").trim(), t: s.querySelector(".cs-h b").textContent, cur: s === now, fn:()=> jump(s)}));
+    };
+    let list = [];
+    const close = ()=>{ menu.hidden = true; page.querySelectorAll(".bc-c.on").forEach(b=> b.classList.remove("on")); };
+    page.querySelectorAll(".bc-c").forEach(b=> b.onclick = e=>{
+      e.stopPropagation();
+      if (b.classList.contains("on")){ close(); return; }
+      close(); list = items(b.dataset.bc);
+      menu.innerHTML = list.map((x,i)=>`<button data-i="${i}" class="${x.cur ? "cur" : ""}">${x.n ? `<em>${x.n}</em>` : ""}${x.t}</button>`).join("");
+      const r = b.getBoundingClientRect(), pr = page.getBoundingClientRect();
+      menu.hidden = false; b.classList.add("on");
+      menu.style.left = Math.max(8, Math.min(r.left - pr.left - 8, pr.width - menu.offsetWidth - 8)) + "px";
+      menu.style.top = (r.bottom - pr.top + 6) + "px";
+    });
+    menu.addEventListener("mousedown", e=> e.preventDefault());   // keep focus where it is, so hiding the menu can't interrupt the scroll
+    menu.onclick = e=>{ const x = list[+(e.target.closest("button[data-i]") || {dataset:{}}).dataset.i]; if (!x) return; close(); setTimeout(x.fn, 0); };
+    document.addEventListener("pointerdown", e=>{ if (!menu.hidden && !menu.contains(e.target) && !e.target.closest(".bc-c")) close(); }, true);
+    addEventListener("keydown", e=>{ if (e.key === "Escape" && !menu.hidden){ close(); e.stopImmediatePropagation(); } }, true);
+    main.addEventListener("scroll", ()=>{ if (!menu.hidden) close(); });
+  }
   page.querySelector("[data-close]").onclick = ()=> history.back();
   page.querySelector("[data-min]").onclick = ()=> history.back();
   const xp = page.querySelector(".xp");
