@@ -112,7 +112,6 @@ body::after{content:"";position:fixed;inset:0;z-index:900;pointer-events:none;op
 #lock .wall-name{position:absolute;left:-1vw;bottom:-6vw;font-weight:900;font-size:30vw;letter-spacing:-.08em;line-height:.8;color:rgba(255,255,255,.035);pointer-events:none;white-space:nowrap}
 #lockclock{position:absolute;left:0;right:0;top:14vh;text-align:center;transition:transform .7s var(--ease),opacity .6s ease,filter .6s ease}
 #lockclock .t{font-weight:700;font-size:clamp(84px,13vw,170px);letter-spacing:-.06em;line-height:1;display:flex;justify-content:center;align-items:baseline;font-variant-numeric:tabular-nums}
-#lockclock .t small{font-size:.36em;font-weight:500;letter-spacing:0;margin-left:.14em;color:rgba(255,255,255,.55)}
 #lockclock .d{font-family:var(--kr);font-size:clamp(16px,1.6vw,22px);margin-top:8px;color:rgba(243,243,241,.8)}
 #lock .hint .h-tc,#boot .ft .h-tc{display:none}
 @media (hover:none){ #lock .hint .h-pc,#boot .ft .h-pc{display:none} #lock .hint .h-tc,#boot .ft .h-tc{display:inline} }
@@ -1170,7 +1169,7 @@ body{touch-action:manipulation}
 </div>
 
 <div id="lock">
-  <div id="lockclock"><div class="t" id="lt"><span id="lth">--</span><span class="wc-c" id="ltc">:</span><span id="ltm">--</span><small id="lts">--</small></div><div class="d" id="ld"></div></div>
+  <div id="lockclock"><div class="t" id="lt"><span id="lth">--</span><span class="wc-c" id="ltc">:</span><span id="ltm">--</span></div><div class="d" id="ld"></div></div>
   <div class="hint"><span class="h-pc">클릭하거나 아무 키나 누르면 바로 시작해요</span><span class="h-tc">화면을 누르면 바로 시작해요</span></div>
   <div class="tray">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg>
@@ -2478,9 +2477,9 @@ const DAYS = ["일","월","화","수","목","금","토"];
 function tick(){
   const d = new Date(), hm = d.toTimeString().slice(0,5), mm = String(d.getMonth()+1).padStart(2,"0"), dd = String(d.getDate()).padStart(2,"0");
   $("tct").textContent = hm; $("tcd").textContent = `${d.getFullYear()}-${mm}-${dd}`;
-  // lock screen clock works like the desktop widget: blinking colon, small seconds
+  // lock screen clock: colon blinks like the desktop widget (no seconds here)
   const sec = d.getSeconds();
-  $("lth").textContent = hm.slice(0,2); $("ltm").textContent = hm.slice(3,5); $("lts").textContent = String(sec).padStart(2,"0");
+  $("lth").textContent = hm.slice(0,2); $("ltm").textContent = hm.slice(3,5);
   $("ltc").classList.toggle("off", sec % 2 === 1);
   $("ld").textContent = `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${DAYS[d.getDay()]}요일`;
   if ($("wct")){
