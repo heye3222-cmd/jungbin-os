@@ -113,7 +113,9 @@ body::after{content:"";position:fixed;inset:0;z-index:900;pointer-events:none;op
 #lockclock{position:absolute;left:0;right:0;top:14vh;text-align:center;transition:transform .7s var(--ease),opacity .6s ease,filter .6s ease}
 #lockclock .t{font-weight:700;font-size:clamp(84px,13vw,170px);letter-spacing:-.06em;line-height:1}
 #lockclock .d{font-family:var(--kr);font-size:clamp(16px,1.6vw,22px);margin-top:8px;color:rgba(243,243,241,.8)}
-#lock .hint{position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);font-family:var(--mono);font-size:12px;color:var(--dim);transition:opacity .4s}
+#lock .hint .h-tc,#boot .ft .h-tc{display:none}
+@media (hover:none){ #lock .hint .h-pc,#boot .ft .h-pc{display:none} #lock .hint .h-tc,#boot .ft .h-tc{display:inline} }
+#lock .hint{white-space:nowrap;position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);font-family:var(--mono);font-size:12px;color:var(--dim);transition:opacity .4s}
 #lock .tray{position:absolute;right:24px;bottom:24px;display:flex;gap:14px;color:var(--dim)}
 #lock .tray svg{width:18px;height:18px}
 #lock.login #lockclock{transform:translateY(-30vh);opacity:0;filter:blur(10px)}
@@ -1006,9 +1008,20 @@ body.paging #desk{transform:none;opacity:.55}
 .vw-back svg{width:16px;height:16px}
 .vw-back:hover{background:rgba(255,255,255,.08)}
 .vw-part{font-size:15px;font-weight:600}
-.vw-count{margin-left:auto;font-size:14px;color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums}
+.vw-count{margin-left:auto;font-size:15px;color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums}
+.vw-count b{font-size:20px;font-weight:700;color:#fff;margin-right:4px}
 .vw-stage{flex:1;min-height:0;display:grid;grid-template-columns:60px minmax(0,1fr) 60px;align-items:center;gap:14px;padding:18px 18px 14px}
-.vw-stage img{width:100%;height:100%;min-height:0;object-fit:contain;display:block}
+.vw-pic{position:relative;width:100%;height:100%;min-height:0;overflow:hidden;cursor:zoom-in;touch-action:pan-y}
+.vw-pic img{width:100%;height:100%;object-fit:contain;display:block;transform-origin:0 0;user-select:none;-webkit-user-drag:none}
+.vw-pic.z{cursor:grab;touch-action:none}
+.vw-pic.z.drag{cursor:grabbing}
+.cs-vw.zm .vw-info{display:none}
+.cs-vw.zm .vw-stage{padding-bottom:18px}
+.vw-top{position:relative}
+.vw-prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent}
+.vw-prog i{display:block;height:100%;width:0;background:var(--acid);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.vw-zbtn{height:34px;padding:0 14px;border:1px solid rgba(255,255,255,.2);color:#F2F2F2;font-size:14px}
+.vw-zbtn:hover,.vw-zbtn.on{background:var(--acid);border-color:var(--acid)}
 .vw-nav{width:60px;height:60px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#fff}
 .vw-nav svg{width:26px;height:26px}
 .vw-nav:hover:not(:disabled){background:var(--acid);border-color:var(--acid);color:#fff}
@@ -1034,8 +1047,19 @@ body.paging #desk{transform:none;opacity:.55}
 .vw-rl img{display:block;height:100%;width:auto}
 @media (max-width:760px){
   .vw-top{padding:0 12px;gap:10px}
-  .vw-stage{grid-template-columns:40px minmax(0,1fr) 40px;gap:6px;padding:12px 8px}
-  .vw-nav{width:40px;height:56px}
+  /* phone: the picture takes the full width, arrows sit on top of its edges */
+  .vw-stage{position:relative;grid-template-columns:minmax(0,1fr);gap:0;padding:10px 0}
+  .vw-nav{position:absolute;top:50%;z-index:2;width:36px;height:52px;margin-top:-26px;background:rgba(11,13,20,.72);border-color:rgba(255,255,255,.18)}
+  .vw-nav[data-vw="-1"]{left:6px} .vw-nav[data-vw="1"]{right:6px}
+  .vw-nav:disabled{opacity:0;pointer-events:none}
+  /* picture box hugs the image, the text below gets the rest; zooming hands the whole height back to the picture */
+  .vw-stage{flex:none;padding:14px 0}
+  .vw-pic,.vw-pic img{height:auto}
+  .vw-info{flex:1;min-height:0;max-height:none}
+  .cs-vw.zm .vw-stage{flex:1}
+  .cs-vw.zm .vw-pic,.cs-vw.zm .vw-pic img{height:100%}
+  .vw-count b{font-size:18px}
+  .vw-zbtn{padding:0 12px}
   .vw-info{padding:12px 16px 16px}
   .vw-title{font-size:17px}
   .vw-info dl{font-size:14px}
@@ -1112,7 +1136,7 @@ body{touch-action:manipulation}
       <div class="badge"><b>JB</b>CREATIVE<br>READY</div>
     </div>
     <div id="postlog"></div>
-    <div class="ft"><span>Press <span class="w">ESC</span> to skip · <span class="w">DEL</span> to enter SETUP</span><span>v2.0.26-JB</span></div>
+    <div class="ft"><span class="h-pc">Press <span class="w">ESC</span> to skip · <span class="w">DEL</span> to enter SETUP</span><span class="h-tc">Tap to skip</span><span>v2.0.26-JB</span></div>
   </div>
   <div id="splash">
     <div class="oslogo"><i>JB</i>JUNGBIN OS</div>
@@ -1123,7 +1147,7 @@ body{touch-action:manipulation}
 
 <div id="lock">
   <div id="lockclock"><div class="t" id="lt">--:--</div><div class="d" id="ld"></div></div>
-  <div class="hint">클릭하거나 아무 키나 누르면 바로 시작해요</div>
+  <div class="hint"><span class="h-pc">클릭하거나 아무 키나 누르면 바로 시작해요</span><span class="h-tc">화면을 누르면 바로 시작해요</span></div>
   <div class="tray">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg>
     <span class="battery" style="--lvl:62%"></span>
@@ -1586,7 +1610,7 @@ function caseP1(){
         <dl class="cs-contact"><dt>연락</dt><dd><a href="tel:${ME.phone.replace(/-/g,"")}">${ME.phone}</a></dd><dt>인스타그램</dt><dd><a href="https://www.instagram.com/${ME.insta.toLowerCase()}/" target="_blank" rel="noopener">@${ME.insta}</a></dd></dl>
       </div>
     </section>
-  </div><div class="cs-vw" aria-hidden="true"><div class="vw-top"><button class="vw-back" data-vw-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M15 18l-6-6 6-6"/></svg>목록으로</button><b class="vw-part"></b><span class="vw-count"></span></div><div class="vw-stage"><button class="vw-nav" data-vw="-1" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M15 18l-6-6 6-6"/></svg></button><img alt=""><button class="vw-nav" data-vw="1" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M9 18l6-6-6-6"/></svg></button></div><div class="vw-info"><h3 class="vw-title"></h3><div class="vw-cp"><h4>콘셉트</h4><p class="vw-concept"></p><p class="vw-desc"></p></div><div class="vw-refs"><h4>레퍼런스<span class="vw-refn"></span></h4><div class="vw-rl"></div></div></div></div></article>`;
+  </div><div class="cs-vw" aria-hidden="true"><div class="vw-top"><button class="vw-back" data-vw-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M15 18l-6-6 6-6"/></svg>목록으로</button><b class="vw-part"></b><span class="vw-count"></span><button class="vw-zbtn" data-vw-zoom aria-label="확대">확대</button><i class="vw-prog"><i></i></i></div><div class="vw-stage"><button class="vw-nav" data-vw="-1" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M15 18l-6-6 6-6"/></svg></button><div class="vw-pic"><img alt="" draggable="false"></div><button class="vw-nav" data-vw="1" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M9 18l6-6-6-6"/></svg></button></div><div class="vw-info"><h3 class="vw-title"></h3><div class="vw-cp"><h4>콘셉트</h4><p class="vw-concept"></p><p class="vw-desc"></p></div><div class="vw-refs"><h4>레퍼런스<span class="vw-refn"></span></h4><div class="vw-rl"></div></div></div></div></article>`;
 }
 
 /* ---------- explorer (Windows-style folder window) ---------- */
@@ -2153,7 +2177,9 @@ function render(it){
       const im = list[idx];
       vw.querySelector(".vw-stage img").src = im.dataset.zoom;
       vw.querySelector(".vw-stage img").alt = im.alt;
-      vw.querySelector(".vw-count").textContent = `${pad(idx+1)} / ${pad(list.length)}`;
+      vw.querySelector(".vw-count").innerHTML = `<b>${pad(idx+1)}</b>/ ${pad(list.length)}`;
+      vw.querySelector(".vw-prog i").style.width = `${(idx+1) / list.length * 100}%`;
+      zoomOut(true);
       vw.querySelector(".vw-title").textContent = im.dataset.title;
       vw.querySelector(".vw-concept").textContent = im.dataset.concept;
       vw.querySelector(".vw-desc").textContent = im.dataset.desc;
@@ -2167,6 +2193,33 @@ function render(it){
       // warm up the neighbours so the arrows feel instant
       [idx-1, idx+1].forEach(k=>{ if (list[k]) { const pre = new Image(); pre.src = list[k].dataset.zoom; } });
     };
+    // click the big picture (or the 확대 button) to zoom in on that spot; drag / scroll to look around; click again to zoom out
+    const pic = vw.querySelector(".vw-pic"), zimg = pic.querySelector("img"), zbtn = vw.querySelector("[data-vw-zoom]");
+    let z = 1, tx = 0, ty = 0;
+    const box = ()=>{ const W = pic.clientWidth, H = pic.clientHeight, nw = zimg.naturalWidth || W, nh = zimg.naturalHeight || H;
+      const r = Math.min(W/nw, H/nh), cw = nw*r, ch = nh*r; return {W, H, nw, cw, ch, ox:(W-cw)/2, oy:(H-ch)/2}; };
+    const clampAxis = (t, Z, size, off, c)=> c*Z <= size ? (size - c*Z)/2 - off*Z : Math.min(-off*Z, Math.max(size - (off + c)*Z, t));
+    const applyZ = smooth => { const b = box(); tx = clampAxis(tx, z, b.W, b.ox, b.cw); ty = clampAxis(ty, z, b.H, b.oy, b.ch);
+      zimg.style.transition = smooth ? "transform .38s cubic-bezier(.2,.8,.2,1)" : "none";
+      zimg.style.transform = z === 1 ? "" : `translate(${tx}px,${ty}px) scale(${z})`; };
+    const zoomIn = (px, py)=>{ let b = box();
+      // which spot of the picture was clicked (0..1), so it can be centred after the text panel folds away
+      const fx = px == null ? .5 : Math.min(1, Math.max(0, (px - b.ox) / b.cw)), fy = py == null ? .5 : Math.min(1, Math.max(0, (py - b.oy) / b.ch));
+      vw.classList.add("zm"); b = box(); z = Math.max(2, Math.min(4, b.nw / b.cw * 1.25));
+      tx = b.W/2 - (b.ox + fx*b.cw)*z; ty = b.H/2 - (b.oy + fy*b.ch)*z;
+      pic.classList.add("z"); zbtn.classList.add("on"); zbtn.textContent = "축소"; applyZ(true); };
+    function zoomOut(instant){ if (!pic) return; z = 1; tx = ty = 0; vw.classList.remove("zm"); pic.classList.remove("z"); zbtn.classList.remove("on"); zbtn.textContent = "확대"; applyZ(!instant); }
+    zbtn.onclick = ()=> z > 1 ? zoomOut() : zoomIn();
+    let pd = null;
+    pic.addEventListener("pointerdown", e=>{ if (e.button) return; pd = {x:e.clientX, y:e.clientY, tx, ty, moved:false}; if (z > 1) pic.setPointerCapture(e.pointerId); });
+    pic.addEventListener("pointermove", e=>{ if (!pd) return; const dx = e.clientX - pd.x, dy = e.clientY - pd.y;
+      if (Math.abs(dx) + Math.abs(dy) > 5) pd.moved = true;
+      if (z > 1 && pd.moved){ pic.classList.add("drag"); tx = pd.tx + dx; ty = pd.ty + dy; applyZ(false); } });
+    const pend = e=>{ if (!pd) return; const moved = pd.moved; pd = null; pic.classList.remove("drag");
+      if (moved || e.type === "pointercancel") return;
+      if (z > 1) zoomOut(); else { const r = pic.getBoundingClientRect(); zoomIn(e.clientX - r.left, e.clientY - r.top); } };
+    pic.addEventListener("pointerup", pend); pic.addEventListener("pointercancel", pend);
+    pic.addEventListener("wheel", e=>{ if (z === 1) return; e.preventDefault(); tx -= e.deltaX; ty -= e.deltaY; applyZ(false); }, {passive:false});
     let vwBusy = false;
     // clip-path that shrinks the viewer down onto a thumbnail on the page underneath
     const clipTo = im => { const r = im.getBoundingClientRect(), v = vw.getBoundingClientRect();
@@ -2178,6 +2231,7 @@ function render(it){
     vw._close = ()=>{
       if (!vw.classList.contains("on") || vwBusy) return;
       vwBusy = true;
+      zoomOut(true);
       const done = ()=>{ vw.classList.remove("on"); vw.getAnimations().forEach(a=>a.cancel()); vw.style.clipPath = ""; main.style.overflow = ""; vwBusy = false; };
       // shrink back into the thumbnail of the page you were looking at (it may be a different one than you opened)
       const th = list[idx], mr = main.getBoundingClientRect(), tr = th.getBoundingClientRect();
@@ -2205,8 +2259,8 @@ function render(it){
     let sx = null;
     const stage = vw.querySelector(".vw-stage");
     stage.addEventListener("touchstart", e=>{ sx = e.touches[0].clientX; }, {passive:true});
-    stage.addEventListener("touchend", e=>{ if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) vw._go(dx < 0 ? 1 : -1); }, {passive:true});
-    addEventListener("resize", ()=>{ if (vw.classList.contains("on")) fit(); });
+    stage.addEventListener("touchend", e=>{ if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (z === 1 && Math.abs(dx) > 50) vw._go(dx < 0 ? 1 : -1); }, {passive:true});
+    addEventListener("resize", ()=>{ if (vw.classList.contains("on")){ fit(); applyZ(false); } });
     // keep the page underneath still while the viewer is open (focusing a button must not scroll it)
     main.addEventListener("scroll", ()=>{ if (vw.classList.contains("on") && main.scrollTop !== lockTop) main.scrollTop = lockTop; });
     const st = page.querySelectorAll(".w-status span"); st[0].textContent = `작업 ${page.querySelectorAll(".cs-fig").length}개`; st[1].style.display = "none";
@@ -2305,7 +2359,7 @@ addEventListener("popstate", e=>{
 addEventListener("keydown", e=>{
   if (e.key !== "Escape" || !current) return;
   const vwo = page.querySelector(".cs-vw.on");
-  if (vwo){ vwo._close(); return; }
+  if (vwo){ const zp = vwo.querySelector(".vw-pic.z"); if (zp) vwo.querySelector("[data-vw-zoom]").click(); else vwo._close(); return; }
   const v = page.querySelector(".xv:not([hidden])");
   if (v){ v.hidden = true; v.innerHTML = ""; return; }   // Esc closes the photo viewer first
   history.back();
