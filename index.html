@@ -1026,7 +1026,11 @@ body.paging #desk{transform:none;opacity:.55}
 .vw-back{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px 0 10px;border:1px solid rgba(255,255,255,.2);color:#F2F2F2;font-size:14px}
 .vw-back svg{width:16px;height:16px}
 .vw-back:hover{background:rgba(255,255,255,.08)}
-.vw-part{font-size:15px;font-weight:600}
+.vw-tabs{display:flex;align-items:stretch;height:100%;margin-left:6px}
+.vw-tabs button{position:relative;padding:0 14px;font-size:15px;font-weight:500;color:rgba(255,255,255,.42);transition:color .2s ease}
+.vw-tabs button:hover{color:rgba(255,255,255,.85)}
+.vw-tabs button.on{color:#fff;font-weight:700}
+.vw-tabs button.on::after{content:"";position:absolute;left:14px;right:14px;bottom:8px;height:2px;background:#fff}
 .vw-count{margin-left:auto;font-size:15px;color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums}
 .vw-count b{font-size:20px;font-weight:700;color:#fff;margin-right:4px}
 .vw-stage{flex:1;min-height:0;display:grid;grid-template-columns:60px minmax(0,1fr) 60px;align-items:center;gap:14px;padding:18px 18px 14px}
@@ -1069,7 +1073,9 @@ body.paging #desk{transform:none;opacity:.55}
 .vw-rl a:hover{border-color:var(--acid)}
 .vw-rl img{display:block;height:100%;width:auto}
 @media (max-width:760px){
-  .vw-top{padding:0 12px;gap:10px}
+  .vw-top{padding:0 12px;gap:6px}
+  .vw-back{padding:0 8px} .vw-bt{display:none}
+  .vw-tabs{margin-left:0} .vw-tabs button{padding:0 9px;font-size:14px} .vw-tabs button.on::after{left:9px;right:9px}
   /* phone: the picture takes the full width, arrows sit on top of its edges */
   .vw-stage{position:relative;grid-template-columns:minmax(0,1fr);gap:0;padding:10px 0}
   .vw-nav{position:absolute;top:50%;z-index:2;width:36px;height:52px;margin-top:-26px;background:rgba(11,13,20,.72);border-color:rgba(255,255,255,.18)}
@@ -1080,7 +1086,9 @@ body.paging #desk{transform:none;opacity:.55}
   .vw-pic,.vw-pic img{height:auto}
   .vw-info{flex:1;min-height:0;max-height:none}
   .cs-vw.zm .vw-stage{flex:1}
+  .vw-pic img{max-height:50vh}   /* tall pictures (the poster) leave room for the text */
   .cs-vw.zm .vw-pic,.cs-vw.zm .vw-pic img{height:100%}
+  .cs-vw.zm .vw-pic img{max-height:none}
   .vw-count b{font-size:18px}
   .vw-zbtn{padding:0 12px}
   .vw-info{padding:12px 16px 16px}
@@ -1098,6 +1106,7 @@ body.paging #desk{transform:none;opacity:.55}
 .vw-thumbs button.on{opacity:1;border-color:var(--acid);outline:1px solid var(--acid)}
 .vw-thumbs img{display:block;height:100%;width:auto}
 .cs-vw.zm .vw-thumbs{display:none}
+.vw-thumbs[hidden]{display:none}
 @container vw (min-width:1100px){
   .vw-body{flex-direction:row}
   .vw-stage{padding:26px 18px 18px}
@@ -1616,6 +1625,11 @@ const NOTES = {
   "what": "최종시안 업데이트의 두 번째 장입니다. 현장의 기준 세 가지와, 최종 판넬로 이어진 합성 장면을 처음 넣은 버전입니다.",
   "concept": "Three points, then the whole scene.",
   "desc": "왼쪽 좁은 단에는 현장의 기준을 세 가지 번호로 정리하고 작은 적용 사진을 붙였습니다. 나머지 넓은 면에는 상자를 든 작업자, 노트를 든 직원, PFA 건물과 트레일러가 함께 있는 장면을 크게 넣었습니다. 사람과 공간이 한 화면에 모인 이 구성이 이후 최종 판넬의 큰 장면으로 이어졌습니다."
+ },
+ "PFA_poster.jpg": {
+  "what": "평소엔 잘 들춰보지 않던 ‘안전’이란 것이, 불을 비추면 잘 드러난다는 의미를 가진 포스터입니다.",
+  "concept": "What goes unseen shows up under light.",
+  "desc": "빛과 그림자로 읽히는 포스터입니다. 같은 장면을 빛이 들어왔다 빠지며 그림자가 길어지는 8초 모션포스터로도 만들어 AR 전시에 사용했습니다."
  }
 };
 const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
@@ -1682,7 +1696,7 @@ function caseP1(){
         <dl class="cs-contact"><dt>연락</dt><dd><a href="tel:${ME.phone.replace(/-/g,"")}">${ME.phone}</a></dd><dt>인스타그램</dt><dd><a href="https://www.instagram.com/${ME.insta.toLowerCase()}/" target="_blank" rel="noopener">@${ME.insta}</a></dd></dl>
       </div>
     </section>
-  </div><div class="cs-vw" aria-hidden="true"><div class="vw-top"><button class="vw-back" data-vw-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M15 18l-6-6 6-6"/></svg>목록으로</button><b class="vw-part"></b><span class="vw-count"></span><button class="vw-zbtn" data-vw-zoom aria-label="확대">확대</button><i class="vw-prog"><i></i></i></div><div class="vw-body"><div class="vw-left"><div class="vw-stage"><button class="vw-nav" data-vw="-1" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M15 18l-6-6 6-6"/></svg></button><div class="vw-pic"><img alt="" draggable="false"></div><button class="vw-nav" data-vw="1" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M9 18l6-6-6-6"/></svg></button></div><div class="vw-thumbs"></div></div><div class="vw-info"><h3 class="vw-title"></h3><div class="vw-ab"><h4>소개</h4><p class="vw-what"></p></div><div class="vw-cp"><h4>콘셉트</h4><p class="vw-concept"></p><p class="vw-desc"></p></div><div class="vw-refs"><h4>레퍼런스<span class="vw-refn"></span></h4><div class="vw-rl"></div></div></div></div></div></article>`;
+  </div><div class="cs-vw" aria-hidden="true"><div class="vw-top"><button class="vw-back" data-vw-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M15 18l-6-6 6-6"/></svg><span class="vw-bt">목록으로</span></button><div class="vw-tabs" role="tablist"></div><span class="vw-count"></span><button class="vw-zbtn" data-vw-zoom aria-label="확대">확대</button><i class="vw-prog"><i></i></i></div><div class="vw-body"><div class="vw-left"><div class="vw-stage"><button class="vw-nav" data-vw="-1" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M15 18l-6-6 6-6"/></svg></button><div class="vw-pic"><img alt="" draggable="false"></div><button class="vw-nav" data-vw="1" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M9 18l6-6-6-6"/></svg></button></div><div class="vw-thumbs"></div></div><div class="vw-info"><h3 class="vw-title"></h3><div class="vw-ab"><h4>소개</h4><p class="vw-what"></p></div><div class="vw-cp"><h4>콘셉트</h4><p class="vw-concept"></p><p class="vw-desc"></p></div><div class="vw-refs"><h4>레퍼런스<span class="vw-refn"></span></h4><div class="vw-rl"></div></div></div></div></div></article>`;
 }
 
 /* ---------- explorer (Windows-style folder window) ---------- */
@@ -2263,8 +2277,8 @@ function render(it){
       rb.hidden = !refs.length;                         // only pages that were made from a reference show one
       vw.querySelector(".vw-refn").textContent = refs.length ? `${refs.length}장` : "";
       vw.querySelector(".vw-rl").innerHTML = refs.map((r,k)=>`<figure><a href="assets/refs/${r.f}" target="_blank" rel="noopener"><img src="assets/refs/${r.f}" alt="레퍼런스 ${k+1}" loading="lazy"></a><figcaption>출처: ${r.src}</figcaption></figure>`).join("");
-      vw.querySelector('[data-vw="-1"]').disabled = idx === 0;
-      vw.querySelector('[data-vw="1"]').disabled = idx === list.length-1;
+      vw.querySelector('[data-vw="-1"]').disabled = idx === 0 && pi === 0;
+      vw.querySelector('[data-vw="1"]').disabled = idx === list.length-1 && pi === parts.length-1;
       // warm up the neighbours so the arrows feel instant
       [idx-1, idx+1].forEach(k=>{ if (list[k]) { const pre = new Image(); pre.src = list[k].dataset.zoom; } });
     };
@@ -2302,11 +2316,25 @@ function render(it){
     // thumbnail strip of every page in this part; the current one is outlined in blue
     const thumbs = vw.querySelector(".vw-thumbs");
     const tsrc = s => s.replace(/([^/]+)$/, "t_$1");
-    const renderThumbs = ()=>{ thumbs.innerHTML = list.map((im,k)=>`<button data-k="${k}" aria-label="${k+1}번째 보기"><img src="${tsrc(im.dataset.zoom)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${im.dataset.zoom}'"></button>`).join(""); };
+    const renderThumbs = ()=>{ thumbs.hidden = list.length < 2; thumbs.innerHTML = list.map((im,k)=>`<button data-k="${k}" aria-label="${k+1}번째 보기"><img src="${tsrc(im.dataset.zoom)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${im.dataset.zoom}'"></button>`).join(""); };
     const markThumb = ()=>{ [...thumbs.children].forEach((b,k)=> b.classList.toggle("on", k === idx));
       const b = thumbs.children[idx]; if (b) thumbs.scrollTo({left: b.offsetLeft - (thumbs.clientWidth - b.offsetWidth)/2, behavior:"smooth"}); };
     thumbs.addEventListener("click", e=>{ const b = e.target.closest("button[data-k]"); if (b && +b.dataset.k !== idx) vw._go(+b.dataset.k - idx); });
-    vw._go = d => { const n = idx + d; if (n < 0 || n >= list.length || vwBusy) return; idx = n; show();
+    // parts (포스터 / 도록 / 판넬): tabs in the top bar, and the arrows run on into the next part
+    const parts = [...page.querySelectorAll(".cs-sec")].map(sec=>({name:(sec.querySelector(".cs-h b") || {}).textContent || "", imgs:[...sec.querySelectorAll("img[data-zoom]")]})).filter(x=>x.imgs.length);
+    let pi = 0;
+    const tabs = vw.querySelector(".vw-tabs");
+    tabs.innerHTML = parts.map((x,k)=>`<button role="tab" data-p="${k}">${x.name}</button>`).join("");
+    const markTabs = ()=> [...tabs.children].forEach((b,k)=>{ b.classList.toggle("on", k === pi); b.setAttribute("aria-selected", k === pi); });
+    const slideIn = d =>{
+      anim(vw.querySelector(".vw-stage img"), [{opacity:0, transform:`translateX(${Math.sign(d)*48}px)`}, {opacity:1, transform:"none"}], {duration:340, easing:"cubic-bezier(.2,.8,.2,1)"});
+      anim(vw.querySelector(".vw-info"), [{opacity:0}, {opacity:1}], {duration:260, easing:"ease-out"}); };
+    const openPart = (k, at, d)=>{ pi = k; list = parts[k].imgs; idx = at < 0 ? list.length - 1 : at; renderThumbs(); markTabs(); show(); slideIn(d); };
+    tabs.addEventListener("click", e=>{ const b = e.target.closest("button[data-p]"); if (!b || vwBusy) return; const k = +b.dataset.p; if (k !== pi) openPart(k, 0, k > pi ? 1 : -1); });
+    vw._go = d => { if (vwBusy) return; const n = idx + d;
+      if (n < 0){ if (pi > 0) openPart(pi - 1, -1, -1); return; }                       // before the first page: last page of the previous part
+      if (n >= list.length){ if (pi < parts.length - 1) openPart(pi + 1, 0, 1); return; } // after the last page: first page of the next part
+      idx = n; show();
       // the next picture slides in from the side you are heading to
       anim(vw.querySelector(".vw-stage img"), [{opacity:0, transform:`translateX(${Math.sign(d)*48}px)`}, {opacity:1, transform:"none"}], {duration:340, easing:"cubic-bezier(.2,.8,.2,1)"});
       anim(vw.querySelector(".vw-info"), [{opacity:0}, {opacity:1}], {duration:260, easing:"ease-out"}); };
@@ -2330,7 +2358,7 @@ function render(it){
       imgs.forEach((im, i)=> im.onclick = ()=>{
         if (vwBusy) return;
         vw.getAnimations().forEach(a=>a.cancel());   // drop any leftover close animation
-        list = imgs; idx = i; renderThumbs(); lockTop = main.scrollTop; vw.querySelector(".vw-part").textContent = part; fit(); main.style.overflow = "hidden"; vw.classList.add("on"); show();
+        pi = Math.max(0, parts.findIndex(x=>x.imgs.includes(im))); list = imgs; idx = i; renderThumbs(); markTabs(); lockTop = main.scrollTop; fit(); main.style.overflow = "hidden"; vw.classList.add("on"); show();
         vwBusy = true;
         anim(vw, [{clipPath: clipTo(im)}, {clipPath: "inset(0px 0px 0px 0px)"}], {duration:560, easing:"cubic-bezier(.7,0,.2,1)"}, ()=>{ vwBusy = false; vw.style.clipPath = ""; });
         anim(vw.querySelector(".vw-info"), [{opacity:0, transform:"translateY(14px)"}, {opacity:1, transform:"none"}], {duration:380, delay:260, easing:"cubic-bezier(.2,.8,.2,1)", fill:"backwards"});
