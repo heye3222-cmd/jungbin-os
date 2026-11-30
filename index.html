@@ -1019,8 +1019,9 @@ body.paging #desk{transform:none;opacity:.55}
 .cs-cat{align-items:start}
 /* PFA part: project info, plan, logo, colours */
 #cs-pfa{word-break:keep-all}
-.pfa-name b{display:block;font-family:var(--sans);font-size:clamp(30px,4.4vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1.05;color:#fff}
-.pfa-name p{margin-top:14px;font-size:clamp(16px,1.7vw,20px);line-height:1.5;color:rgba(255,255,255,.82)}
+.pfa-name b{display:block;font-family:var(--sans);font-size:clamp(76px,12vw,168px);font-weight:800;letter-spacing:-.055em;line-height:.88;color:#fff}
+.pfa-name em{display:block;margin-top:16px;font-style:normal;font-family:var(--sans);font-size:clamp(16px,1.6vw,20px);font-weight:600;letter-spacing:-.01em;color:rgba(255,255,255,.62)}
+.pfa-name p{margin-top:22px;font-size:clamp(16px,1.7vw,20px);line-height:1.5;color:rgba(255,255,255,.82)}
 .pfa-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.14)}
 .pfa-meta div{padding:16px 18px 18px 0;border-bottom:1px solid rgba(255,255,255,.14)}
 .pfa-meta dt{font-size:12.5px;color:rgba(255,255,255,.5)}
@@ -1030,6 +1031,10 @@ body.paging #desk{transform:none;opacity:.55}
 .pfa-plan span{font-size:12.5px;color:rgba(255,255,255,.45)}
 .pfa-plan h4{margin-top:4px;font-size:19px;font-weight:700;letter-spacing:-.02em;color:#fff}
 .pfa-plan p{margin-top:10px;font-size:15px;line-height:1.8;color:rgba(255,255,255,.82);max-width:520px}
+.pfa-kw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pfa-kw div{padding:20px 0 26px;border-top:2px solid #CD6815}
+.pfa-kw i{font-style:normal;font-size:13px;font-weight:600;color:#E07A2A}
+.pfa-kw b{display:block;margin-top:10px;font-size:clamp(22px,2.4vw,30px);font-weight:700;letter-spacing:-.03em;color:#fff}
 .pfa-logo{background:#CD6815}
 .pfa-logo img{display:block;width:100%;height:auto}
 .pfa-lc{margin-top:18px}
@@ -1039,7 +1044,8 @@ body.paging #desk{transform:none;opacity:.55}
 .pfa-sw p{margin-top:6px;font-size:14px;line-height:1.7;color:rgba(255,255,255,.75)}
 @media (max-width:760px){
   .pfa-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .pfa-plan,.pfa-colors{grid-template-columns:1fr}
+  .pfa-plan,.pfa-colors,.pfa-kw{grid-template-columns:1fr}
+  .pfa-kw{gap:0}
   .pfa-sw i{height:64px}
 }
 .cs-quote{font-family:var(--kr);font-size:clamp(24px,3.2vw,40px);font-weight:700;line-height:1.4;letter-spacing:-.03em;color:#fff}
@@ -1691,13 +1697,21 @@ function caseP1(){
 
     <section class="cs-sec" id="cs-pfa">
       <div class="cs-h">01<b>PFA</b></div>
-      <div class="pfa-name rv"><b>Process Factory Automation</b><p>보이지 않는 위험까지, 사고 이전에 예방한다.</p></div>
+      <div class="pfa-name rv"><b>PFA</b><em>Process Factory Automation</em><p>보이지 않는 위험까지, 사고 이전에 예방한다.</p></div>
       <dl class="pfa-meta rv">
         <div><dt>프로젝트</dt><dd>PFA 브랜드 아이덴티티 · 졸업전시</dd></div>
         <div><dt>형태</dt><dd>5인 팀 프로젝트</dd></div>
         <div><dt>맡은 작업</dt><dd>도록 · 판넬 레이아웃, 포스터</dd></div>
         <div><dt>디자인 팀</dt><dd>고태우, 이상훈, 누구치미레이, 황현지, 박정빈</dd></div>
       </dl>
+      <div class="cs-full rv">
+        <h3 class="cs-sub">키워드<span>안전을 구현하는 세 가지 태도.</span></h3>
+        <div class="pfa-kw">
+          <div><i>01</i><b>검증된 기술력</b></div>
+          <div><i>02</i><b>능동적 구현</b></div>
+          <div><i>03</i><b>엄격한 기준</b></div>
+        </div>
+      </div>
       <div class="cs-full rv">
         <h3 class="cs-sub">기획</h3>
         <div class="pfa-plan">
