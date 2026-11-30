@@ -1017,6 +1017,31 @@ body.paging #desk{transform:none;opacity:.55}
 .cs-posters{max-width:900px;align-items:start}
 .cs-grp-d{margin:-6px 0 18px;font-size:13.5px;color:rgba(255,255,255,.6)}
 .cs-cat{align-items:start}
+/* PFA part: project info, plan, logo, colours */
+#cs-pfa{word-break:keep-all}
+.pfa-name b{display:block;font-family:var(--sans);font-size:clamp(30px,4.4vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1.05;color:#fff}
+.pfa-name p{margin-top:14px;font-size:clamp(16px,1.7vw,20px);line-height:1.5;color:rgba(255,255,255,.82)}
+.pfa-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.14)}
+.pfa-meta div{padding:16px 18px 18px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.pfa-meta dt{font-size:12.5px;color:rgba(255,255,255,.5)}
+.pfa-meta dd{margin-top:6px;font-size:14.5px;line-height:1.55;color:#F2F2F2}
+.pfa-plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+.pfa-plan>div{padding:20px 0 24px;border-top:1px solid rgba(255,255,255,.1)}
+.pfa-plan span{font-size:12.5px;color:rgba(255,255,255,.45)}
+.pfa-plan h4{margin-top:4px;font-size:19px;font-weight:700;letter-spacing:-.02em;color:#fff}
+.pfa-plan p{margin-top:10px;font-size:15px;line-height:1.8;color:rgba(255,255,255,.82);max-width:520px}
+.pfa-logo{background:#CD6815}
+.pfa-logo img{display:block;width:100%;height:auto}
+.pfa-lc{margin-top:18px}
+.pfa-colors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pfa-sw i{display:block;height:96px;border:1px solid rgba(255,255,255,.1)}
+.pfa-sw b{display:block;margin-top:12px;font-size:15px;font-weight:700;color:#fff}
+.pfa-sw p{margin-top:6px;font-size:14px;line-height:1.7;color:rgba(255,255,255,.75)}
+@media (max-width:760px){
+  .pfa-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pfa-plan,.pfa-colors{grid-template-columns:1fr}
+  .pfa-sw i{height:64px}
+}
 .cs-quote{font-family:var(--kr);font-size:clamp(24px,3.2vw,40px);font-weight:700;line-height:1.4;letter-spacing:-.03em;color:#fff}
 .cs-sec .cs-end{flex-direction:column;align-items:flex-start;gap:0}
 .cs-contact{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin-top:28px;font-size:16px}
@@ -1664,8 +1689,44 @@ function caseP1(){
     <h1 class="cs-title">PORTFOLIO</h1>
     <p class="cs-lead">시각디자인 박정빈의 포트폴리오입니다.</p>
 
+    <section class="cs-sec" id="cs-pfa">
+      <div class="cs-h">01<b>PFA</b></div>
+      <div class="pfa-name rv"><b>Process Factory Automation</b><p>보이지 않는 위험까지, 사고 이전에 예방한다.</p></div>
+      <dl class="pfa-meta rv">
+        <div><dt>프로젝트</dt><dd>PFA 브랜드 아이덴티티 · 졸업전시</dd></div>
+        <div><dt>형태</dt><dd>5인 팀 프로젝트</dd></div>
+        <div><dt>맡은 작업</dt><dd>도록 · 판넬 레이아웃, 포스터</dd></div>
+        <div><dt>디자인 팀</dt><dd>고태우, 이상훈, 누구치미레이, 황현지, 박정빈</dd></div>
+      </dl>
+      <div class="cs-full rv">
+        <h3 class="cs-sub">기획</h3>
+        <div class="pfa-plan">
+          <div><span>About PFA</span><h4>회사 소개</h4><p>방폭분야를 전문으로 하는 기업으로, 산업현장의 위험 환경에 적합한 방폭 제품과 맞춤형 솔루션을 제공합니다. 설계부터 제작, 조립, 기술지원까지 현장에 필요한 안전을 구현합니다.</p></div>
+          <div><span>Background</span><h4>배경</h4><p>폭발은 눈에 보이지 않는 가스와 분진, 작은 불꽃에서 시작된다. PFA는 방폭 기술로 위험을 허용범위 안에 묶어 둔다.</p></div>
+          <div><span>Concept</span><h4>UNDER CONTROL</h4><p>UNDER CONTROL은 모든 것이 통제되고 있는 상태, 곧 PFA가 현장에 만들어내는 안전을 뜻합니다. 드러나지 않는 기준과 통제를 하나의 질서 있는 형태로 보여줍니다.</p></div>
+          <div><span>System</span><h4>시스템</h4><p>수평선과 단차의 그래픽 모티프가 명함부터 물류 트럭까지, 매체가 달라져도 모든 접점에서 하나의 질서를 유지한다.</p></div>
+        </div>
+      </div>
+      <div class="cs-full rv">
+        <h3 class="cs-sub">로고</h3>
+        <div class="pfa-logo"><img src="assets/p1/pfa/pfa_logo_orange.png" alt="PFA 로고, 길이가 다른 열두 개의 막대" loading="lazy"></div>
+        <div class="pfa-plan pfa-lc">
+          <div><span>Twelve Bars</span><h4>열두 개의 막대</h4><p>서로 다른 길이와 끝점을 가진 열두 개의 선이 일정한 방향과 간격 안에서 하나의 형태를 이루며, 눈에 드러나지 않는 기준을 시각적 언어로 옮깁니다.</p></div>
+          <div><span>Logo Concept</span><h4>수많은 기준을, 하나의 질서로.</h4><p>길이가 다른 수평선이 같은 방향과 간격 안에서 하나의 형태를 이룬다.</p></div>
+        </div>
+      </div>
+      <div class="cs-full rv">
+        <h3 class="cs-sub">브랜드 컬러</h3>
+        <div class="pfa-colors">
+          <div class="pfa-sw"><i style="background:#CD6815"></i><b>주조색</b><p>로고와 라인, 현장 가림막처럼 가장 먼저 보여야 하는 곳에 씁니다.</p></div>
+          <div class="pfa-sw"><i style="background:#231816"></i><b>보조색</b><p>사인과 화면처럼 정보를 또렷하게 읽어야 하는 곳에 씁니다.</p></div>
+          <div class="pfa-sw"><i style="background:#A0A0A0"></i><b>보조색</b><p>서식류와 패키지의 바탕으로 오렌지 선을 받쳐 줍니다.</p></div>
+        </div>
+      </div>
+    </section>
+
     <section class="cs-sec" id="cs-poster">
-      <div class="cs-h">01<b>포스터</b></div>
+      <div class="cs-h">02<b>포스터</b></div>
       <div class="rv"><h3 class="cs-pname">UNDER LIGHT</h3>
         <p class="cs-txt">평소엔 잘 들춰보지 않던 ‘안전’이란 것이, 불을 비추면 잘 드러난다는 의미를 가진 포스터입니다.</p>
         <p class="cs-txt cs-dim">이 포스터를 빛이 들어왔다 빠지며 그림자가 길어지는 8초 모션포스터로 움직여 AR 전시에 사용했습니다.</p></div>
@@ -1676,7 +1737,7 @@ function caseP1(){
     </section>
 
     <section class="cs-sec" id="cs-catalog">
-      <div class="cs-h">02<b>도록</b></div>
+      <div class="cs-h">03<b>도록</b></div>
       <p class="cs-txt rv">도록에서 제가 맡은 페이지들입니다. 브랜드가 사인과 인쇄물, 산업 현장 위에서 실제로 어떻게 보이는지를 펼쳤습니다.</p>
       <div class="cs-full">
         ${[["픽토그램과 안내체계","PICTOGRAM",pict,"로고의 막대 형태에서 출발한 픽토그램과, 그것이 현장 안내 사인으로 이어지는 체계"],
@@ -1690,7 +1751,7 @@ function caseP1(){
     </section>
 
     <section class="cs-sec" id="cs-panel">
-      <div class="cs-h">03<b>판넬</b></div>
+      <div class="cs-h">04<b>판넬</b></div>
       <p class="cs-txt rv">졸업전시에 걸린 판넬 두 장. 11월 13일 1차부터 19일 최종까지, 레이아웃과 사진 비중, 정보 배치를 다섯 번 다시 잡았습니다.</p>
       <div class="cs-full">
         <div class="cs-grp"><h3 class="cs-sub">최종 판넬<span>11.19</span></h3>
@@ -1704,7 +1765,7 @@ function caseP1(){
     </section>
 
     <section class="cs-sec" id="cs-note">
-      <div class="cs-h">04<b>마무리</b></div>
+      <div class="cs-h">05<b>마무리</b></div>
       <div class="cs-end rv">
         <p class="cs-quote">끝까지 한다면 뭐든 불가능하겠나,<br>계속 시도하라.</p>
         <dl class="cs-contact"><dt>연락</dt><dd><a href="tel:${ME.phone.replace(/-/g,"")}">${ME.phone}</a></dd><dt>인스타그램</dt><dd><a href="https://www.instagram.com/${ME.insta.toLowerCase()}/" target="_blank" rel="noopener">@${ME.insta}</a></dd></dl>
