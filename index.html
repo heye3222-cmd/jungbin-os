@@ -1087,6 +1087,33 @@ body.paging #desk{transform:none;opacity:.55}
   .vw-title{font-size:17px}
   .vw-info dl{font-size:14px}
 }
+/* viewer layout: picture column (stage + thumbnail strip) and a text column */
+.cs-vw{container:vw / inline-size}
+.vw-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.vw-left{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column}
+.vw-thumbs{position:relative;flex:none;display:flex;gap:8px;overflow-x:auto;padding:2px 92px 16px;scrollbar-width:none}
+.vw-thumbs::-webkit-scrollbar{display:none}
+.vw-thumbs button{flex:none;height:54px;padding:0;background:#000;border:1px solid rgba(255,255,255,.14);opacity:.42;transition:opacity .2s ease,border-color .2s ease}
+.vw-thumbs button:hover{opacity:.8}
+.vw-thumbs button.on{opacity:1;border-color:var(--acid);outline:1px solid var(--acid)}
+.vw-thumbs img{display:block;height:100%;width:auto}
+.cs-vw.zm .vw-thumbs{display:none}
+@container vw (min-width:1100px){
+  .vw-body{flex-direction:row}
+  .vw-stage{padding:26px 18px 18px}
+  .vw-thumbs{padding-bottom:22px}
+  .vw-info{flex:none;width:400px;max-height:none;overflow-y:auto;border-top:0;border-left:1px solid rgba(255,255,255,.1);padding:40px 36px 32px}
+  .vw-title{font-size:24px;font-weight:700;line-height:1.3;margin-bottom:28px}
+  .vw-ab{margin-bottom:26px;padding-bottom:26px}
+  .vw-ab h4,.vw-cp h4{margin-bottom:10px}
+  .vw-concept{font-size:25px;line-height:1.32}
+  .vw-desc{margin-top:14px}
+}
+@media (max-width:760px){
+  .vw-thumbs{display:none}
+  .vw-left{flex:none}
+  .cs-vw.zm .vw-left{flex:1}
+}
 @media (max-width:900px){ .cs-g4{grid-template-columns:repeat(2,minmax(0,1fr))} .cs-three{grid-template-columns:1fr} }
 @media (max-width:760px){
   .cs-sec{grid-template-columns:1fr;padding-top:48px;margin-top:48px;row-gap:18px}
@@ -1655,7 +1682,7 @@ function caseP1(){
         <dl class="cs-contact"><dt>연락</dt><dd><a href="tel:${ME.phone.replace(/-/g,"")}">${ME.phone}</a></dd><dt>인스타그램</dt><dd><a href="https://www.instagram.com/${ME.insta.toLowerCase()}/" target="_blank" rel="noopener">@${ME.insta}</a></dd></dl>
       </div>
     </section>
-  </div><div class="cs-vw" aria-hidden="true"><div class="vw-top"><button class="vw-back" data-vw-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M15 18l-6-6 6-6"/></svg>목록으로</button><b class="vw-part"></b><span class="vw-count"></span><button class="vw-zbtn" data-vw-zoom aria-label="확대">확대</button><i class="vw-prog"><i></i></i></div><div class="vw-stage"><button class="vw-nav" data-vw="-1" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M15 18l-6-6 6-6"/></svg></button><div class="vw-pic"><img alt="" draggable="false"></div><button class="vw-nav" data-vw="1" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M9 18l6-6-6-6"/></svg></button></div><div class="vw-info"><h3 class="vw-title"></h3><div class="vw-ab"><h4>소개</h4><p class="vw-what"></p></div><div class="vw-cp"><h4>콘셉트</h4><p class="vw-concept"></p><p class="vw-desc"></p></div><div class="vw-refs"><h4>레퍼런스<span class="vw-refn"></span></h4><div class="vw-rl"></div></div></div></div></article>`;
+  </div><div class="cs-vw" aria-hidden="true"><div class="vw-top"><button class="vw-back" data-vw-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M15 18l-6-6 6-6"/></svg>목록으로</button><b class="vw-part"></b><span class="vw-count"></span><button class="vw-zbtn" data-vw-zoom aria-label="확대">확대</button><i class="vw-prog"><i></i></i></div><div class="vw-body"><div class="vw-left"><div class="vw-stage"><button class="vw-nav" data-vw="-1" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M15 18l-6-6 6-6"/></svg></button><div class="vw-pic"><img alt="" draggable="false"></div><button class="vw-nav" data-vw="1" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M9 18l6-6-6-6"/></svg></button></div><div class="vw-thumbs"></div></div><div class="vw-info"><h3 class="vw-title"></h3><div class="vw-ab"><h4>소개</h4><p class="vw-what"></p></div><div class="vw-cp"><h4>콘셉트</h4><p class="vw-concept"></p><p class="vw-desc"></p></div><div class="vw-refs"><h4>레퍼런스<span class="vw-refn"></span></h4><div class="vw-rl"></div></div></div></div></div></article>`;
 }
 
 /* ---------- explorer (Windows-style folder window) ---------- */
@@ -2225,6 +2252,7 @@ function render(it){
       vw.querySelector(".vw-count").innerHTML = `<b>${pad(idx+1)}</b>/ ${pad(list.length)}`;
       vw.querySelector(".vw-prog i").style.width = `${(idx+1) / list.length * 100}%`;
       zoomOut(true);
+      markThumb();
       vw.querySelector(".vw-title").textContent = im.dataset.title;
       vw.querySelector(".vw-what").textContent = im.dataset.what || "";
       vw.querySelector(".vw-ab").hidden = !im.dataset.what;
@@ -2271,9 +2299,16 @@ function render(it){
     // clip-path that shrinks the viewer down onto a thumbnail on the page underneath
     const clipTo = im => { const r = im.getBoundingClientRect(), v = vw.getBoundingClientRect();
       return `inset(${Math.max(0, r.top-v.top)}px ${Math.max(0, v.right-r.right)}px ${Math.max(0, v.bottom-r.bottom)}px ${Math.max(0, r.left-v.left)}px)`; };
+    // thumbnail strip of every page in this part; the current one is outlined in blue
+    const thumbs = vw.querySelector(".vw-thumbs");
+    const tsrc = s => s.replace(/([^/]+)$/, "t_$1");
+    const renderThumbs = ()=>{ thumbs.innerHTML = list.map((im,k)=>`<button data-k="${k}" aria-label="${k+1}번째 보기"><img src="${tsrc(im.dataset.zoom)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${im.dataset.zoom}'"></button>`).join(""); };
+    const markThumb = ()=>{ [...thumbs.children].forEach((b,k)=> b.classList.toggle("on", k === idx));
+      const b = thumbs.children[idx]; if (b) thumbs.scrollTo({left: b.offsetLeft - (thumbs.clientWidth - b.offsetWidth)/2, behavior:"smooth"}); };
+    thumbs.addEventListener("click", e=>{ const b = e.target.closest("button[data-k]"); if (b && +b.dataset.k !== idx) vw._go(+b.dataset.k - idx); });
     vw._go = d => { const n = idx + d; if (n < 0 || n >= list.length || vwBusy) return; idx = n; show();
       // the next picture slides in from the side you are heading to
-      anim(vw.querySelector(".vw-stage img"), [{opacity:0, transform:`translateX(${d*48}px)`}, {opacity:1, transform:"none"}], {duration:340, easing:"cubic-bezier(.2,.8,.2,1)"});
+      anim(vw.querySelector(".vw-stage img"), [{opacity:0, transform:`translateX(${Math.sign(d)*48}px)`}, {opacity:1, transform:"none"}], {duration:340, easing:"cubic-bezier(.2,.8,.2,1)"});
       anim(vw.querySelector(".vw-info"), [{opacity:0}, {opacity:1}], {duration:260, easing:"ease-out"}); };
     vw._close = ()=>{
       if (!vw.classList.contains("on") || vwBusy) return;
@@ -2295,7 +2330,7 @@ function render(it){
       imgs.forEach((im, i)=> im.onclick = ()=>{
         if (vwBusy) return;
         vw.getAnimations().forEach(a=>a.cancel());   // drop any leftover close animation
-        list = imgs; idx = i; lockTop = main.scrollTop; vw.querySelector(".vw-part").textContent = part; fit(); main.style.overflow = "hidden"; vw.classList.add("on"); show();
+        list = imgs; idx = i; renderThumbs(); lockTop = main.scrollTop; vw.querySelector(".vw-part").textContent = part; fit(); main.style.overflow = "hidden"; vw.classList.add("on"); show();
         vwBusy = true;
         anim(vw, [{clipPath: clipTo(im)}, {clipPath: "inset(0px 0px 0px 0px)"}], {duration:560, easing:"cubic-bezier(.7,0,.2,1)"}, ()=>{ vwBusy = false; vw.style.clipPath = ""; });
         anim(vw.querySelector(".vw-info"), [{opacity:0, transform:"translateY(14px)"}, {opacity:1, transform:"none"}], {duration:380, delay:260, easing:"cubic-bezier(.2,.8,.2,1)", fill:"backwards"});
@@ -2308,6 +2343,8 @@ function render(it){
     stage.addEventListener("touchstart", e=>{ sx = e.touches[0].clientX; }, {passive:true});
     stage.addEventListener("touchend", e=>{ if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (z === 1 && Math.abs(dx) > 50) vw._go(dx < 0 ? 1 : -1); }, {passive:true});
     addEventListener("resize", ()=>{ if (vw.classList.contains("on")){ fit(); applyZ(false); } });
+    // the window can change size without a resize event (phone rotation, window snapping): follow the scroll area itself
+    if ("ResizeObserver" in window) new ResizeObserver(()=>{ if (vw.classList.contains("on")){ fit(); applyZ(false); } }).observe(main);
     // keep the page underneath still while the viewer is open (focusing a button must not scroll it)
     main.addEventListener("scroll", ()=>{ if (vw.classList.contains("on") && main.scrollTop !== lockTop) main.scrollTop = lockTop; });
     const st = page.querySelectorAll(".w-status span"); st[0].textContent = `작업 ${page.querySelectorAll(".cs-fig").length}개`; st[1].style.display = "none";
