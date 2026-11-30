@@ -1017,9 +1017,10 @@ body.paging #desk{transform:none;opacity:.55}
 .vw-title{font-size:19px;font-weight:600;margin-bottom:10px}
 .vw-info dl{display:grid;grid-template-columns:64px 1fr;gap:6px 14px;font-size:15px;line-height:1.65}
 .vw-info dt{color:rgba(255,255,255,.5)}
-.vw-cp h4{font-size:13px;font-weight:500;color:rgba(255,255,255,.5);margin-bottom:6px}
-.vw-concept{font-size:16px;font-weight:600;color:#fff}
-.vw-desc{margin-top:4px;font-size:15px;line-height:1.7;color:rgba(255,255,255,.82);max-width:900px}
+.vw-cp h4{font-size:14px;font-weight:500;color:rgba(255,255,255,.5);margin-bottom:8px;letter-spacing:.02em}
+.vw-concept{font-size:24px;font-weight:600;line-height:1.3;color:#fff}
+.vw-desc{margin-top:8px;font-size:18px;line-height:1.65;color:rgba(255,255,255,.88);max-width:980px}
+@media (max-width:760px){ .vw-concept{font-size:19px} .vw-desc{font-size:15.5px} }
 .vw-info{max-height:50%;overflow-y:auto}
 .vw-refs{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
 .vw-refs[hidden]{display:none}
@@ -1438,88 +1439,88 @@ const FS = {
    예: "spread_01_pictogram.jpg": {concept:"…", desc:"…"} */
 const NOTES = {
  "spread_01_pictogram.jpg": {
-  "concept": "기호도 브랜드의 일부여야 한다고 생각했다",
-  "desc": "현장 안내판은 보통 어디서나 보는 기본 픽토그램을 그대로 씁니다. 저는 PFA의 공간이라면 화살표 하나, 사람 모양 하나까지 PFA처럼 보여야 한다고 생각했습니다. 그래서 로고를 이루는 막대를 잘라 붙이는 방식으로만 픽토그램 12종을 만들고, 실제 사인에 들어갔을 때 어떻게 읽히는지까지 한 페이지에 놓았습니다."
+  "concept": "Even the signs should belong to the brand.",
+  "desc": "Most sites just use the same stock pictograms you see everywhere. I felt that in a PFA space, every arrow and every figure should look like PFA. So I built 12 pictograms only by cutting and joining the bars of the logo, and placed them next to real signage to show how they read in space."
  },
  "spread_02_pictogram.jpg": {
-  "concept": "기호를 하나씩 그리는 게 아니라 규칙을 만들고 싶었다",
-  "desc": "픽토그램을 매번 새로 그리면 현장이 늘어날수록 모양이 흐트러집니다. 그래서 기호 하나가 화살표와 만나면 방향 안내가 되고, 숫자와 만나면 층 안내가 되는 순서를 정해 두었습니다. 누가 사인을 새로 만들어도 같은 결과가 나오는 것이 목표였습니다."
+  "concept": "I wanted a rule, not a pile of drawings.",
+  "desc": "If every pictogram is drawn from scratch, the shapes drift as more sites are added. So I set an order: a symbol plus an arrow becomes a direction sign, a symbol plus a number becomes a floor sign. The goal was that anyone making a new sign would end up with the same result."
  },
  "spread_03_pictogram.jpg": {
-  "concept": "급할 때 먼저 보여야 하는 건 색이 아니라 기호라고 봤다",
-  "desc": "방폭 현장은 어둡고 위험한 곳이 많습니다. 그런 곳에서 사인이 예쁘기만 하면 소용이 없다고 생각해, 주황과 흰색을 대비 기준으로만 나눴습니다. 배경이 바뀌어도 기호가 먼저 눈에 들어오는지를 하나하나 확인했습니다."
+  "concept": "In an emergency, the symbol must come before the colour.",
+  "desc": "Explosion-proof sites are often dark and dangerous, and a sign that is only pretty is useless there. I split orange and white purely by contrast, and checked one by one that the symbol still reads first whatever the background."
  },
  "spread_04_office.jpg": {
-  "concept": "이름을 크게 쓰지 않아도 알아보게 하고 싶었다",
-  "desc": "명함, 봉투, 레터헤드에 로고를 크게 박는 대신 회색 종이 위에 주황 띠와 막대만 반복했습니다. 책상 위에 한 장만 놓여 있어도 PFA 것이라는 걸 알아볼 수 있는, 조용하지만 분명한 통일감을 만들고 싶었습니다."
+  "concept": "Recognisable without shouting the name.",
+  "desc": "Instead of stamping a big logo on every card, letterhead and envelope, I repeated only an orange band and the bars on grey paper. I wanted a quiet but clear consistency, so that even a single sheet left on a desk is obviously PFA's."
  },
  "spread_05_office.jpg": {
-  "concept": "회사를 처음 만나는 사람의 손에 들리는 물건",
-  "desc": "회사 소개서는 거래처가 PFA를 처음 손에 쥐는 순간이라고 생각했습니다. 그래서 표지에 로고 막대를 크게 키워 책이 꽂혀 있는 옆모습에서도 바로 보이게 하고, 봉투와 함께 하나의 세트처럼 보이도록 맞췄습니다."
+  "concept": "The first thing a partner holds in their hands.",
+  "desc": "I saw the company profile as the moment a client first holds PFA in their hands. I enlarged the logo bars on the cover so the brand shows even from the spine on a shelf, and matched it with the envelope as one set."
  },
  "spread_06_office.jpg": {
-  "concept": "현장만큼 사무실에서도 같은 회사이길 바랐다",
-  "desc": "PFA는 공장과 현장의 회사지만, 계약과 회의는 사무실에서 이루어집니다. 프레젠테이션 화면과 노트, 필기구까지 같은 언어로 맞춰서, 현장에서 본 브랜드를 회의실에서도 그대로 만나게 하고 싶었습니다."
+  "concept": "The same company in the office as on site.",
+  "desc": "PFA works in factories and on sites, but contracts and meetings happen in offices. I aligned the presentation screen, notebooks and pens in the same language, so the brand you meet on site is the one you meet in the meeting room."
  },
  "spread_07_office.jpg": {
-  "concept": "가장 작은 물건에서 흐트러지면 전체가 흐트러진다",
-  "desc": "펜이나 명함 모서리처럼 작은 곳에서 패턴이 깨지면 브랜드 전체가 허술해 보인다고 생각했습니다. 그래서 일부러 손에 쥔 펜과 도면 위 장면을 가까이 담아, 작게 줄어들어도 주황 포인트와 막대가 유지되는지 확인했습니다."
+  "concept": "If the smallest object slips, everything slips.",
+  "desc": "I believed that if the pattern breaks on something as small as a pen or the corner of a card, the whole brand looks careless. So I shot a hand holding a pen over drawings up close, checking that the orange accent and the bars survive at a tiny scale."
  },
  "spread_08_industry.jpg": {
-  "concept": "물건이 움직이면 브랜드도 같이 움직인다",
-  "desc": "트레일러와 박스는 PFA라는 이름을 가장 멀리, 가장 많은 사람에게 실어 나르는 매체라고 봤습니다. 그래서 막대 패턴을 차체와 포장 전체에 길게 둘러, 멈춰 있을 때보다 움직일 때 더 또렷하게 읽히도록 했습니다."
+  "concept": "When the goods move, the brand moves with them.",
+  "desc": "Trailers and boxes carry the PFA name further and to more people than anything else. I wrapped the bar pattern along the whole body and packaging so it reads even more clearly in motion than at rest."
  },
  "spread_09_industry.jpg": {
-  "concept": "공사 중인 현장도 관리되고 있다는 신호로",
-  "desc": "공사 가림막은 보통 어수선한 현장을 가리기 위한 물건입니다. 저는 그 가림막이 오히려 '이곳은 안전하게 관리되고 있다'는 신호가 되길 바랐습니다. 멀리서도 읽히는 큰 글자와 주황 면으로, 지나가는 사람에게도 그 느낌이 전해지게 했습니다."
+  "concept": "Even a construction site can signal that it is under control.",
+  "desc": "Site hoardings usually exist to hide a messy site. I wanted them to say the opposite: this place is safely managed. Big type and a solid orange field make that message readable even to people passing at a distance."
  },
  "spread_10_industry.jpg": {
-  "concept": "들어서는 순간 이미 PFA 안에 있다는 느낌",
-  "desc": "공장 입구의 사인은 방문자가 가장 먼저 만나는 얼굴이라고 생각했습니다. 무겁고 단단한 콘크리트에 막대 그래픽을 새겨 믿음직한 첫인상을 주고, 안에서 받는 박스까지 같은 그래픽으로 이어서 처음과 끝이 하나로 묶이게 했습니다."
+  "concept": "The moment you step in, you are already inside PFA.",
+  "desc": "The sign at the factory entrance is the first face a visitor meets. I set the bar graphic into heavy, solid concrete to build trust, and carried the same graphic all the way to the boxes delivered inside, tying the first and last impression together."
  },
  "spread_11_industry.jpg": {
-  "concept": "거친 재료 위에서도 버티는 가장 단순한 형태",
-  "desc": "비계에 거는 메쉬 가림막은 구멍이 뚫린 거친 재료라 그래픽이 쉽게 뭉개집니다. 그래서 가장 단순한 형태인 막대만 크게 써서 어떤 재료 위에서도 버티게 했고, 지금까지의 적용을 번호를 붙여 모아 현장 전체가 하나의 시스템이라는 걸 보여주며 마무리했습니다."
+  "concept": "The simplest form survives the roughest material.",
+  "desc": "Mesh scaffold sheeting is perforated and rough, so graphics blur easily. I used only the simplest element, the bars, at large scale so it holds up on any surface, and closed the section by numbering every application to show the whole site as one system."
  },
  "panel_01.jpg": {
-  "concept": "보이지 않는 일을 한 장면으로 보여주고 싶었다",
-  "desc": "PFA가 하는 일은 사고가 '일어나지 않게' 하는 것이라 눈에 잘 보이지 않습니다. 그래서 사무실의 회의와 현장의 물류가 끊김 없이 이어지는 한 장면을 크게 깔고, 그 모든 것 위에 브랜드가 조용히 깔려 있는 느낌을 주려고 했습니다. 판넬 앞에 선 사람이 글보다 장면을 먼저 보도록 정보는 위쪽 띠에만 모았습니다."
+  "concept": "Showing invisible work in a single scene.",
+  "desc": "What PFA does is make sure accidents never happen, so its work is hard to see. I laid down one large scene where office meetings flow straight into on-site logistics, with the brand quietly running beneath all of it. I kept the information in the top band so visitors see the scene before they read."
  },
  "panel_02.jpg": {
-  "concept": "두 장이 나란히 걸렸을 때 하나의 풍경이 되도록",
-  "desc": "전시장에서 판넬은 따로가 아니라 나란히 보입니다. 그래서 두 번째 판넬은 같은 장면을 이어 쓰면서 배경, 시스템, 로고, 슬로건을 정리했고, 두 장을 함께 봤을 때 하나의 넓은 풍경처럼 이어지게 이미지 위치를 맞췄습니다."
+  "concept": "Two panels that become one landscape.",
+  "desc": "In the exhibition, panels are seen side by side, not alone. The second panel continues the same scene while organising the background, system, logo and slogan, and I aligned the image so the two together read as one wide view."
  },
  "panel_v1_01.jpg": {
-  "concept": "처음엔 무엇을 하는 회사인지부터 알려야 한다고 생각했다",
-  "desc": "1차에서는 회사 이름과 결과물을 정직하게 보여주는 게 먼저라고 생각해 주황 면 위에 이름을 크게 쓰고 목업을 나란히 놓았습니다. 정리는 됐지만, 멀리서 봤을 때 발걸음을 멈추게 하는 장면이 없다는 걸 이 시안에서 깨달았습니다."
+  "concept": "First, say what the company does.",
+  "desc": "In the first draft I thought being honest about the name and the outputs came first, so I wrote the name large on orange and lined up the mockups. It was organised, but this draft taught me there was no scene to stop people from a distance."
  },
  "panel_v1_02.jpg": {
-  "concept": "정보보다 분위기가 먼저 닿아야 하지 않을까",
-  "desc": "같은 1차에서 반대 방향도 시험했습니다. 트레일러 사진 아래로 큰 글자를 가로질러 놓아, 읽기 전에 느낌이 먼저 오도록 했습니다. 이 시안이 이후 '장면으로 먼저 보여준다'는 방향의 출발점이 되었습니다."
+  "concept": "Maybe the mood should arrive before the information.",
+  "desc": "In the same first round I tested the opposite direction: big type running across under a trailer photo, so you feel it before you read it. This draft became the starting point of showing the brand as a scene first."
  },
  "panel_v2_01.jpg": {
-  "concept": "한 단어가 판넬 전체를 차지하면 어떨까",
-  "desc": "2차에서는 분위기 쪽으로 확실히 밀어붙였습니다. 밤의 물류 현장 위에 콘셉트 문구를 판넬 가득 덮어, 멀리서도 한 단어로 기억되게 하고 싶었습니다. 강렬했지만 브랜드 시스템을 보여줄 자리가 부족하다는 숙제가 남았습니다."
+  "concept": "What if one word took over the whole panel?",
+  "desc": "In the second round I pushed the mood all the way, covering a night-time logistics scene with the concept line at full size so it would be remembered as one word from afar. It was strong, but left no room to show the brand system."
  },
  "panel_v2_02.jpg": {
-  "concept": "강한 첫 장 옆에는 숨 쉴 수 있는 장이 필요했다",
-  "desc": "첫 장이 크게 소리치니, 두 번째 장은 흰 바탕에 문장 하나와 목업 그리드로 조용하게 정리했습니다. 두 장 사이의 강약으로 보는 사람의 시선이 자연스럽게 옮겨 가도록 하려는 생각이었습니다."
+  "concept": "A loud panel needs a quiet partner.",
+  "desc": "Since the first panel shouts, I kept the second calm: one sentence on white and a grid of mockups. The contrast between the two was meant to guide the viewer's eye naturally from one to the other."
  },
  "panel_v2_update_01.jpg": {
-  "concept": "브랜드를 '사람'이 쓰는 모습으로 보여주고 싶었다",
-  "desc": "로고와 색만 늘어놓으면 브랜드가 차갑게 보인다고 느꼈습니다. 그래서 헬멧을 쓴 현장 사람의 사진을 크게 두고, 그 옆에 컬러와 적용 이미지를 모아 이 시스템이 실제 사람의 일과 연결되어 있다는 걸 보여주려 했습니다."
+  "concept": "A brand shown through the people who use it.",
+  "desc": "Logos and colours on their own felt cold to me. So I placed a large photo of a site worker in a helmet and gathered the colours and applications beside him, to show that the system is tied to real people's work."
  },
  "panel_v2_update_02.jpg": {
-  "concept": "주황이 가장 힘을 받는 배경을 찾아서",
-  "desc": "주황을 어떤 배경 위에 두어야 가장 또렷할지 고민하다가 파란 하늘 위 가림막 사진을 골랐습니다. 반대색 위에서 주황이 살아나는 걸 보고, 로고 활용과 그래픽 요소를 이 대비 위에서 정리했습니다."
+  "concept": "Finding the background where orange is strongest.",
+  "desc": "I looked for the background that would make orange hit hardest and chose a hoarding against a blue sky. Seeing orange come alive on its opposite colour, I organised the logo uses and graphic elements on that contrast."
  },
  "panel_v3_01.jpg": {
-  "concept": "판넬 앞에 선 사람의 눈이 어디로 움직일지 생각했다",
-  "desc": "최종에 가까워지면서 무엇을 넣을지보다 어떤 순서로 읽힐지를 고민했습니다. 헤드라인을 왼쪽 위로 올리고 정보를 단으로 나눠, 위에서 아래로, 왼쪽에서 오른쪽으로 길을 잃지 않고 읽히도록 다시 짰습니다."
+  "concept": "Where will the viewer's eye go next?",
+  "desc": "Close to the final, I cared less about what to include and more about the reading order. I moved the headline to the top left and split the information into columns, so it reads top to bottom, left to right, without getting lost."
  },
  "panel_v3_02.jpg": {
-  "concept": "지금까지의 시안이 한 장면으로 모였다",
-  "desc": "사람, 건물, 트레일러가 한 화면에 들어간 합성 이미지를 처음 만든 시안입니다. 앞선 시안들에서 얻은 '장면으로 먼저 보여준다', '정보는 위쪽에 정리한다'는 생각이 여기서 하나로 합쳐졌고, 이 구성이 그대로 최종 판넬이 되었습니다."
+  "concept": "Every draft came together in one scene.",
+  "desc": "This is the first draft with a composite of people, building and trailer in one frame. The lessons from earlier drafts, show the scene first and keep the information on top, merged here, and this layout became the final panel."
  }
 };
 const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
@@ -1585,7 +1586,7 @@ function caseP1(){
         <dl class="cs-contact"><dt>연락</dt><dd><a href="tel:${ME.phone.replace(/-/g,"")}">${ME.phone}</a></dd><dt>인스타그램</dt><dd><a href="https://www.instagram.com/${ME.insta.toLowerCase()}/" target="_blank" rel="noopener">@${ME.insta}</a></dd></dl>
       </div>
     </section>
-  </div><div class="cs-vw" aria-hidden="true"><div class="vw-top"><button class="vw-back" data-vw-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M15 18l-6-6 6-6"/></svg>목록으로</button><b class="vw-part"></b><span class="vw-count"></span></div><div class="vw-stage"><button class="vw-nav" data-vw="-1" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M15 18l-6-6 6-6"/></svg></button><img alt=""><button class="vw-nav" data-vw="1" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M9 18l6-6-6-6"/></svg></button></div><div class="vw-info"><h3 class="vw-title"></h3><div class="vw-cp"><h4>콘셉트</h4><p class="vw-concept"></p><p class="vw-desc"></p></div><div class="vw-refs"><h4>레퍼런스<span class="vw-refn"></span></h4><div class="vw-rl"></div></div></div></div></article>`;
+  </div><div class="cs-vw" aria-hidden="true"><div class="vw-top"><button class="vw-back" data-vw-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M15 18l-6-6 6-6"/></svg>목록으로</button><b class="vw-part"></b><span class="vw-count"></span></div><div class="vw-stage"><button class="vw-nav" data-vw="-1" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M15 18l-6-6 6-6"/></svg></button><img alt=""><button class="vw-nav" data-vw="1" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M9 18l6-6-6-6"/></svg></button></div><div class="vw-info"><h3 class="vw-title"></h3><div class="vw-cp"><h4>Concept</h4><p class="vw-concept"></p><p class="vw-desc"></p></div><div class="vw-refs"><h4>레퍼런스<span class="vw-refn"></span></h4><div class="vw-rl"></div></div></div></div></article>`;
 }
 
 /* ---------- explorer (Windows-style folder window) ---------- */
