@@ -1019,8 +1019,8 @@ body.paging #desk{transform:none;opacity:.55}
 .vw-info dt{color:rgba(255,255,255,.5)}
 .vw-cp h4{font-size:14px;font-weight:500;color:rgba(255,255,255,.5);margin-bottom:8px;letter-spacing:.02em}
 .vw-concept{font-size:24px;font-weight:600;line-height:1.3;color:#fff}
-.vw-desc{margin-top:8px;font-size:18px;line-height:1.65;color:rgba(255,255,255,.88);max-width:980px}
-@media (max-width:760px){ .vw-concept{font-size:19px} .vw-desc{font-size:15.5px} }
+.vw-desc{margin-top:8px;font-size:15.5px;line-height:1.7;color:rgba(255,255,255,.88);max-width:980px}
+@media (max-width:760px){ .vw-concept{font-size:19px} .vw-desc{font-size:14px} }
 .vw-info{max-height:50%;overflow-y:auto}
 .vw-refs{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
 .vw-refs[hidden]{display:none}
@@ -2652,7 +2652,9 @@ function frameCheck(){
    BOOT — BIOS text -> OS logo + spinner -> lock screen -> login -> desktop
    ===================================================================== */
 const sleep = ms => new Promise(r=>setTimeout(r, ms));
-const deepLink = (location.hash||"").slice(1);
+// a refresh always starts on the desktop: drop any leftover "#p1" from the address instead of reopening that window
+const deepLink = "";
+if (location.hash) history.replaceState(null, "", location.pathname + location.search);
 let bootStage = "post", skipped = false;
 const OK = `<span class="ok">[ OK ]</span>`;
 const POST = [
