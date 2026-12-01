@@ -1020,7 +1020,7 @@ body.paging #desk{transform:none;opacity:.55}
 .cs-grp-d{margin:-6px 0 18px;font-size:13.5px;color:rgba(255,255,255,.6)}
 .cs-cat{align-items:start}
 /* PFA part: project info, plan, logo, colours */
-#cs-pfa{word-break:keep-all}
+#cs-pfa,.cs-info{word-break:keep-all}
 .pfa-name b{display:block;font-family:var(--sans);font-size:clamp(76px,12vw,168px);font-weight:800;letter-spacing:-.055em;line-height:.88;color:#fff}
 .pfa-name em{display:block;margin-top:16px;font-style:normal;font-family:var(--sans);font-size:clamp(16px,1.6vw,20px);font-weight:600;letter-spacing:-.01em;color:rgba(255,255,255,.62)}
 .pfa-name p{margin-top:22px;font-size:clamp(16px,1.7vw,20px);line-height:1.5;color:rgba(255,255,255,.82)}
@@ -1830,6 +1830,12 @@ function caseP1(){
     <section class="cs-sec" id="cs-catalog">
       <div class="cs-h">03<b>도록</b></div>
       <p class="cs-txt rv">도록에서 제가 맡은 페이지들입니다. 브랜드가 사인과 인쇄물, 산업 현장 위에서 실제로 어떻게 보이는지를 펼쳤습니다.</p>
+      <dl class="pfa-meta cs-info rv">
+        <div><dt>사이즈</dt><dd>420×230mm 펼침면</dd></div>
+        <div><dt>구성</dt><dd>픽토그램 3 · 업무 인쇄물 4 · 산업현장 4, 펼침면 11개</dd></div>
+        <div><dt>맡은 작업</dt><dd>레이아웃</dd></div>
+        <div><dt>툴</dt><dd>Illustrator</dd></div>
+      </dl>
       <div class="cs-full">
         ${[["픽토그램과 안내체계","PICTOGRAM",pict,"로고의 막대 형태에서 출발한 픽토그램과, 그것이 현장 안내 사인으로 이어지는 체계"],
            ["업무 인쇄물","OFFICE",office,"명함, 레터헤드, 봉투, 회사 소개서까지 사무 현장에서 쓰이는 인쇄물"],
@@ -1850,6 +1856,12 @@ function caseP1(){
     <section class="cs-sec" id="cs-panel">
       <div class="cs-h">04<b>판넬</b></div>
       <p class="cs-txt rv">졸업전시에 걸린 판넬 두 장. 11월 13일 1차부터 19일 최종까지, 레이아웃과 사진 비중, 정보 배치를 다섯 번 다시 잡았습니다.</p>
+      <dl class="pfa-meta cs-info rv">
+        <div><dt>사이즈</dt><dd>2400×1200mm, 2장</dd></div>
+        <div><dt>기간</dt><dd>11.13 – 11.19</dd></div>
+        <div><dt>맡은 작업</dt><dd>레이아웃</dd></div>
+        <div><dt>툴</dt><dd>Illustrator</dd></div>
+      </dl>
       <div class="cs-full">
         <div class="cs-grp"><h3 class="cs-sub">최종 판넬<span>11.19</span></h3>
           <div class="cs-g2 cs-cat">${panels.map((x,i)=>panelFig(x, `FINAL 0${i+1}`, i ? "판넬 2 — 배경, 시스템, 로고 콘셉트, 슬로건" : "판넬 1 — 브랜드 소개와 현장 적용 이미지", {vt:`최종 판넬 ${i+1}`, c:"졸업전시에 실제로 걸린 최종 판넬 (11.19)", d: i ? "배경, 시스템, 로고 콘셉트, 슬로건을 한 장에 정리했습니다." : "브랜드 소개와 현장 적용 이미지를 한 장에 담았습니다."})).join("")}</div></div>
