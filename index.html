@@ -1102,6 +1102,17 @@ body.paging #desk{transform:none;opacity:.55}
 .vw-info dl{display:grid;grid-template-columns:64px 1fr;gap:6px 14px;font-size:15px;line-height:1.65}
 .vw-info dt{color:rgba(255,255,255,.5)}
 .vw-cp h4{font-size:14px;font-weight:500;color:rgba(255,255,255,.5);margin-bottom:8px;letter-spacing:.02em}
+.vw-meta{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 16px}
+.vw-meta span{display:inline-flex;align-items:center;height:24px;padding:0 9px;border:1px solid rgba(255,255,255,.16);font-size:12.5px;color:rgba(255,255,255,.72);white-space:nowrap}
+.vw-meta:empty{display:none}
+.vw-dt{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08)}
+.vw-dt[hidden]{display:none}
+.vw-dt h4{font-size:14px;font-weight:500;color:rgba(255,255,255,.5);margin-bottom:10px}
+.vw-dt h4 span{margin-left:8px;font-size:12px;color:rgba(255,255,255,.32)}
+.vw-dts{display:grid;gap:10px;max-width:520px}
+.vw-d{position:relative;display:block;width:100%;padding:0;border:1px solid rgba(255,255,255,.14);background-color:#000;background-repeat:no-repeat;cursor:zoom-in;transition:border-color .2s ease}
+.vw-d:hover{border-color:var(--acid)}
+.vw-d span{position:absolute;left:0;bottom:0;padding:4px 8px;background:rgba(11,13,20,.82);font-size:12px;color:#fff}
 .vw-ab{margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.08)}
 .vw-ab[hidden]{display:none}
 .vw-ab h4{font-size:14px;font-weight:500;color:rgba(255,255,255,.5);margin-bottom:6px;letter-spacing:.02em}
@@ -1577,67 +1588,301 @@ const NOTES = {
  "spread_01_pictogram.jpg": {
   "what": "도록 픽토그램 파트의 첫 번째 펼침면입니다.",
   "concept": "One page for the symbols, one for their use.",
-  "desc": "모양을 먼저 보고 쓰임은 나중에 보도록, 왼쪽 한 면에는 픽토그램만 크게 두고 오른쪽에 적용 사진과 목록을 모았습니다. 한 펼침면을 ‘모양’과 ‘쓰임’ 두 쪽으로 나눈 배치입니다."
+  "desc": "모양을 먼저 보고 쓰임은 나중에 보도록, 왼쪽 한 면에는 픽토그램만 크게 두고 오른쪽에 적용 사진과 목록을 모았습니다. 한 펼침면을 ‘모양’과 ‘쓰임’ 두 쪽으로 나눈 배치입니다.",
+  "details": [
+   {
+    "x": 0.66,
+    "y": 0.09,
+    "w": 0.32,
+    "h": 0.55,
+    "a": 1.063,
+    "l": "제목과 2단 목록"
+   },
+   {
+    "x": 0.51,
+    "y": 0.3,
+    "w": 0.3,
+    "h": 0.4,
+    "a": 1.37,
+    "l": "사진 줄과 번호 목록"
+   }
+  ]
  },
  "spread_02_pictogram.jpg": {
   "what": "도록 픽토그램 파트의 두 번째 펼침면입니다.",
   "concept": "Read it from left to right.",
-  "desc": "한 줄 안에 픽토그램, 화살표, 적용 사진을 왼쪽에서 오른쪽으로 놓고 같은 줄을 세 번 반복했습니다. 읽는 방향만 따라가도 과정이 보이게 하려는 의도였습니다."
+  "desc": "한 줄 안에 픽토그램, 화살표, 적용 사진을 왼쪽에서 오른쪽으로 놓고 같은 줄을 세 번 반복했습니다. 읽는 방향만 따라가도 과정이 보이게 하려는 의도였습니다.",
+  "details": [
+   {
+    "x": 0.54,
+    "y": 0.27,
+    "w": 0.43,
+    "h": 0.23,
+    "a": 3.415,
+    "l": "기호, 화살표, 사인 한 줄"
+   },
+   {
+    "x": 0.54,
+    "y": 0.04,
+    "w": 0.36,
+    "h": 0.2,
+    "a": 3.288,
+    "l": "제목과 리드 문장"
+   }
+  ]
  },
  "spread_03_pictogram.jpg": {
   "what": "도록 픽토그램 파트의 세 번째 펼침면입니다.",
   "concept": "A grid like a colour chart.",
-  "desc": "픽토그램을 색상표처럼 칸에 맞춰 정리하고 그 아래에 적용 사진을 두었습니다. 한 화면 안에서 나란히 비교하면 차이가 더 잘 보일 것 같았습니다."
+  "desc": "픽토그램을 색상표처럼 칸에 맞춰 정리하고 그 아래에 적용 사진을 두었습니다. 한 화면 안에서 나란히 비교하면 차이가 더 잘 보일 것 같았습니다.",
+  "details": [
+   {
+    "x": 0.54,
+    "y": 0.25,
+    "w": 0.43,
+    "h": 0.28,
+    "a": 2.805,
+    "l": "주황 칸과 흰 칸의 타일"
+   },
+   {
+    "x": 0.54,
+    "y": 0.65,
+    "w": 0.43,
+    "h": 0.28,
+    "a": 2.805,
+    "l": "아래쪽 적용 사진 두 장"
+   }
+  ]
  },
  "spread_04_office.jpg": {
   "what": "도록 업무 인쇄물 파트의 첫 번째 펼침면입니다.",
   "concept": "The whole set first, then each piece.",
-  "desc": "왼쪽 면은 전체 세트 사진 한 장으로 채우고, 오른쪽은 칸을 나눠 하나씩 보여줬습니다. 전체 → 세부 순서로 읽히게 짠 구성입니다."
+  "desc": "왼쪽 면은 전체 세트 사진 한 장으로 채우고, 오른쪽은 칸을 나눠 하나씩 보여줬습니다. 전체 → 세부 순서로 읽히게 짠 구성입니다.",
+  "details": [
+   {
+    "x": 0.54,
+    "y": 0.29,
+    "w": 0.43,
+    "h": 0.63,
+    "a": 1.247,
+    "l": "테두리 칸 두 개"
+   },
+   {
+    "x": 0.53,
+    "y": 0.04,
+    "w": 0.43,
+    "h": 0.22,
+    "a": 3.57,
+    "l": "제목과 리드 문장"
+   }
+  ]
  },
  "spread_05_office.jpg": {
   "what": "도록 업무 인쇄물 파트의 두 번째 펼침면입니다.",
   "concept": "One item per row.",
-  "desc": "왼쪽에 큰 사진 하나를 두고, 오른쪽은 한 줄에 하나씩 같은 형식으로 정리했습니다. 항목이 많아질수록 형식을 통일하는 게 깔끔하다고 판단했습니다."
+  "desc": "왼쪽에 큰 사진 하나를 두고, 오른쪽은 한 줄에 하나씩 같은 형식으로 정리했습니다. 항목이 많아질수록 형식을 통일하는 게 깔끔하다고 판단했습니다.",
+  "details": [
+   {
+    "x": 0.54,
+    "y": 0.3,
+    "w": 0.43,
+    "h": 0.32,
+    "a": 2.454,
+    "l": "번호, 설명, 이미지 한 줄 형식"
+   },
+   {
+    "x": 0.04,
+    "y": 0.16,
+    "w": 0.3,
+    "h": 0.72,
+    "a": 0.761,
+    "l": "세워 찍은 소개서"
+   }
+  ]
  },
  "spread_06_office.jpg": {
   "what": "도록 업무 인쇄물 파트의 세 번째 펼침면입니다.",
   "concept": "A big scene on top, details below.",
-  "desc": "위쪽 절반을 큰 사진으로 넓게 쓰고, 아래에 글과 작은 사진을 두었습니다. 시선이 큰 장면에서 작은 것으로 자연스럽게 내려오도록 위계를 잡았습니다."
+  "desc": "위쪽 절반을 큰 사진으로 넓게 쓰고, 아래에 글과 작은 사진을 두었습니다. 시선이 큰 장면에서 작은 것으로 자연스럽게 내려오도록 위계를 잡았습니다.",
+  "details": [
+   {
+    "x": 0.18,
+    "y": 0.1,
+    "w": 0.64,
+    "h": 0.4,
+    "a": 2.922,
+    "l": "위쪽 절반의 회의실 화면"
+   },
+   {
+    "x": 0.53,
+    "y": 0.52,
+    "w": 0.45,
+    "h": 0.4,
+    "a": 2.055,
+    "l": "아래쪽 사진 두 장"
+   }
+  ]
  },
  "spread_07_office.jpg": {
   "what": "도록 업무 인쇄물 파트의 네 번째 펼침면입니다.",
   "concept": "An ordered grid facing one full image.",
-  "desc": "왼쪽은 2×2 칸에 차분하게 정돈하고, 오른쪽은 사진 한 장으로 가득 채웠습니다. 정리된 쪽과 꽉 찬 쪽을 마주 보게 해서 펼침면에 강약을 줬습니다."
+  "desc": "왼쪽은 2×2 칸에 차분하게 정돈하고, 오른쪽은 사진 한 장으로 가득 채웠습니다. 정리된 쪽과 꽉 찬 쪽을 마주 보게 해서 펼침면에 강약을 줬습니다.",
+  "details": [
+   {
+    "x": 0.02,
+    "y": 0.28,
+    "w": 0.44,
+    "h": 0.65,
+    "a": 1.236,
+    "l": "2×2 칸 정리"
+   },
+   {
+    "x": 0.5,
+    "y": 0.08,
+    "w": 0.5,
+    "h": 0.84,
+    "a": 1.087,
+    "l": "한 면을 채운 손 사진"
+   }
+  ]
  },
  "spread_08_industry.jpg": {
   "what": "도록 산업현장 파트의 첫 번째 펼침면입니다.",
   "concept": "Open the part with one big image.",
-  "desc": "파트의 첫 장이라 왼쪽 면 전체를 사진 한 장으로 채우고, 오른쪽에 작은 사진 세 장을 같은 크기로 세웠습니다. 시작하는 장은 크게 보여줘야 인상에 남는다고 생각했습니다."
+  "desc": "파트의 첫 장이라 왼쪽 면 전체를 사진 한 장으로 채우고, 오른쪽에 작은 사진 세 장을 같은 크기로 세웠습니다. 시작하는 장은 크게 보여줘야 인상에 남는다고 생각했습니다.",
+  "details": [
+   {
+    "x": 0.54,
+    "y": 0.3,
+    "w": 0.43,
+    "h": 0.63,
+    "a": 1.247,
+    "l": "같은 크기로 세운 사진 세 장"
+   },
+   {
+    "x": 0.53,
+    "y": 0.04,
+    "w": 0.43,
+    "h": 0.22,
+    "a": 3.57,
+    "l": "제목과 리드 문장"
+   }
+  ]
  },
  "spread_09_industry.jpg": {
   "what": "도록 산업현장 파트의 두 번째 펼침면입니다.",
   "concept": "One wide image across both pages.",
-  "desc": "두 페이지 위쪽에 사진을 가로로 길게 걸치고, 아래에 글과 작은 사진을 두었습니다. 펼쳤을 때 넓게 트인 느낌을 주고 싶었습니다."
+  "desc": "두 페이지 위쪽에 사진을 가로로 길게 걸치고, 아래에 글과 작은 사진을 두었습니다. 펼쳤을 때 넓게 트인 느낌을 주고 싶었습니다.",
+  "details": [
+   {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 0.52,
+    "a": 3.512,
+    "l": "두 페이지에 걸친 사진"
+   },
+   {
+    "x": 0.54,
+    "y": 0.54,
+    "w": 0.43,
+    "h": 0.39,
+    "a": 2.014,
+    "l": "아래쪽 사진 두 장"
+   }
+  ]
  },
  "spread_10_industry.jpg": {
   "what": "도록 산업현장 파트의 세 번째 펼침면입니다.",
   "concept": "Move the big image to the other side.",
-  "desc": "앞 장들과 반대로 이번에는 큰 사진을 오른쪽 면에 두었습니다. 장마다 큰 사진의 자리를 바꿔서 넘길 때 리듬이 생기게 했습니다."
+  "desc": "앞 장들과 반대로 이번에는 큰 사진을 오른쪽 면에 두었습니다. 장마다 큰 사진의 자리를 바꿔서 넘길 때 리듬이 생기게 했습니다.",
+  "details": [
+   {
+    "x": 0.03,
+    "y": 0.29,
+    "w": 0.43,
+    "h": 0.64,
+    "a": 1.227,
+    "l": "큰 사진 하나와 작은 사진 둘"
+   },
+   {
+    "x": 0.5,
+    "y": 0.08,
+    "w": 0.5,
+    "h": 0.84,
+    "a": 1.087,
+    "l": "한 면을 채운 현장 사인"
+   }
+  ]
  },
  "spread_11_industry.jpg": {
   "what": "도록 산업현장 파트의 네 번째 펼침면입니다.",
   "concept": "End with a numbered summary.",
-  "desc": "왼쪽은 큰 사진으로 채우고, 오른쪽 아래에 앞의 내용을 번호를 붙여 한 줄로 모았습니다. 마지막 장에서 파트 전체를 한 번 정리하며 끝맺는 구성입니다."
+  "desc": "왼쪽은 큰 사진으로 채우고, 오른쪽 아래에 앞의 내용을 번호를 붙여 한 줄로 모았습니다. 마지막 장에서 파트 전체를 한 번 정리하며 끝맺는 구성입니다.",
+  "details": [
+   {
+    "x": 0.54,
+    "y": 0.56,
+    "w": 0.43,
+    "h": 0.37,
+    "a": 2.123,
+    "l": "번호를 붙인 네 장"
+   },
+   {
+    "x": 0,
+    "y": 0.08,
+    "w": 0.5,
+    "h": 0.84,
+    "a": 1.087,
+    "l": "왼쪽 면을 채운 가림막 사진"
+   }
+  ]
  },
  "panel_01.jpg": {
   "what": "졸업전시에 걸린 최종 판넬의 첫 번째 장입니다.",
   "concept": "Text on top, the scene in the middle.",
-  "desc": "글은 위쪽 띠에 모으고, 가운데는 장면 이미지를 가장 크게 두었습니다. 멀리서는 장면이 먼저 보이고, 가까이 다가와야 글이 읽히도록 거리에 따라 보이는 순서를 나눴습니다."
+  "desc": "글은 위쪽 띠에 모으고, 가운데는 장면 이미지를 가장 크게 두었습니다. 멀리서는 장면이 먼저 보이고, 가까이 다가와야 글이 읽히도록 거리에 따라 보이는 순서를 나눴습니다.",
+  "details": [
+   {
+    "x": 0,
+    "y": 0,
+    "w": 0.5,
+    "h": 0.3,
+    "a": 3.323,
+    "l": "정보 띠와 장면이 만나는 위쪽"
+   },
+   {
+    "x": 0.27,
+    "y": 0.86,
+    "w": 0.53,
+    "h": 0.14,
+    "a": 7.549,
+    "l": "아래쪽 적용 사례 줄"
+   }
+  ]
  },
  "panel_02.jpg": {
   "what": "졸업전시에 걸린 최종 판넬의 두 번째 장입니다.",
   "concept": "The same structure as the first panel.",
-  "desc": "첫 번째 판넬과 같은 구조로 맞추고 들어가는 내용만 바꿨습니다. 두 장이 나란히 걸렸을 때 한 세트로 보여야 했기 때문입니다."
+  "desc": "첫 번째 판넬과 같은 구조로 맞추고 들어가는 내용만 바꿨습니다. 두 장이 나란히 걸렸을 때 한 세트로 보여야 했기 때문입니다.",
+  "details": [
+   {
+    "x": 0,
+    "y": 0,
+    "w": 0.66,
+    "h": 0.17,
+    "a": 7.765,
+    "l": "로고와 네 칸의 정보"
+   },
+   {
+    "x": 0,
+    "y": 0.87,
+    "w": 0.66,
+    "h": 0.13,
+    "a": 10.154,
+    "l": "주소, 웹사이트, 디자인 팀 띠"
+   }
+  ]
  },
  "panel_v1_01.jpg": {
   "what": "11월 13일 1차 시안의 첫 번째 장입니다.",
@@ -1683,7 +1928,7 @@ const NOTES = {
 const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
 const csFig = x => { const n = NOTES[x.src.split("/").pop()] || {};
   const hov = x.refs ? `<span class="cs-hov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span class="h-pc">클릭해서 자세히 보기</span><span class="h-tc">눌러서 자세히 보기</span></span>` : "";
-  return `<figure class="cs-fig rv"><div class="cs-im"><img src="${x.src}" alt="${esc(x.t)}" loading="lazy" data-zoom="${x.src}" data-title="${esc(x.vt || x.l)}" data-what="${esc(n.what || "")}" data-concept="${esc(n.concept || x.c || "")}" data-desc="${esc(n.desc || x.d || x.t)}" data-refs="${esc(JSON.stringify(n.refs || []))}">${hov}</div><figcaption><b>${x.l}</b><span>${x.t}</span></figcaption></figure>`; };
+  return `<figure class="cs-fig rv"><div class="cs-im"><img src="${x.src}" alt="${esc(x.t)}" loading="lazy" data-zoom="${x.src}" data-title="${esc(x.vt || x.l)}" data-what="${esc(n.what || "")}" data-concept="${esc(n.concept || x.c || "")}" data-desc="${esc(n.desc || x.d || x.t)}" data-refs="${esc(JSON.stringify(n.refs || []))}" data-meta="${esc(JSON.stringify(x.meta || []))}" data-details="${esc(JSON.stringify(n.details || []))}">${hov}</div><figcaption><b>${x.l}</b><span>${x.t}</span></figcaption></figure>`; };
 function caseP1(){
   const pick = f => P1.filter(x=>x.f===f);
   const panels = pick("01_판넬"), spreads = pick("02_도록"), posters = pick("03_포스터·모션");
@@ -1748,7 +1993,7 @@ function caseP1(){
         <p class="cs-txt">평소엔 잘 들춰보지 않던 ‘안전’이란 것이, 불을 비추면 잘 드러난다는 의미를 가진 포스터입니다.</p>
         <p class="cs-txt cs-dim">이 포스터를 빛이 들어왔다 빠지며 그림자가 길어지는 8초 모션포스터로 움직여 AR 전시에 사용했습니다.</p></div>
       <div class="cs-full cs-g2 cs-posters">
-        ${csFig(Object.assign({}, posters.find(x=>x.n==="PFA_poster.jpg"), {l:"UNDER LIGHT", t:"포스터", vt:"UNDER LIGHT", c:"평소엔 잘 들춰보지 않던 ‘안전’이란 것이, 불을 비추면 잘 드러난다는 의미를 가진 포스터입니다.", d:"빛과 그림자로 읽히는 포스터. 같은 장면을 8초 모션포스터로도 만들어 AR 전시에 사용했습니다."}))}
+        ${csFig(Object.assign({}, posters.find(x=>x.n==="PFA_poster.jpg"), {l:"UNDER LIGHT", t:"포스터", vt:"UNDER LIGHT", meta:["포스터","594×841mm"], c:"평소엔 잘 들춰보지 않던 ‘안전’이란 것이, 불을 비추면 잘 드러난다는 의미를 가진 포스터입니다.", d:"빛과 그림자로 읽히는 포스터. 같은 장면을 8초 모션포스터로도 만들어 AR 전시에 사용했습니다."}))}
         <figure class="cs-fig rv"><video src="assets/p1/poster/motion_poster.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>UNDER LIGHT MOTION</b><span>8초 모션포스터 (AR 전시용)</span></figcaption></figure>
       </div>
     </section>
@@ -1769,7 +2014,7 @@ function caseP1(){
           `<div class="cs-grp"><h3 class="cs-sub">${ko}</h3>
            <p class="cs-grp-d">${desc}</p>
            <div class="cs-g2 cs-cat">${list.map(x=>{ const i = spreads.indexOf(x) + 1;
-             return csFig(Object.assign({}, x, {l: `${String(i).padStart(2,"0")} / ${String(spreads.length).padStart(2,"0")}`, vt: ko, c: desc, d: x.t, refs:"catalog"})); }).join("")}</div></div>`).join("")}
+             return csFig(Object.assign({}, x, {l: `${String(i).padStart(2,"0")} / ${String(spreads.length).padStart(2,"0")}`, vt: ko, c: desc, d: x.t, refs:"catalog", meta:["도록","420×230mm 펼침면","레이아웃","Illustrator"]})); }).join("")}</div></div>`).join("")}
       </div>
     </section>
 
@@ -1784,11 +2029,11 @@ function caseP1(){
       </dl>
       <div class="cs-full">
         <div class="cs-grp"><h3 class="cs-sub">최종 판넬<span>11.19</span></h3>
-          <div class="cs-g2 cs-cat">${panels.map((x,i)=>panelFig(x, `FINAL 0${i+1}`, i ? "배경, 시스템, 로고 콘셉트, 슬로건" : "브랜드 소개와 현장 장면", {vt:`최종 판넬 ${i+1}`, c:"졸업전시에 실제로 걸린 최종 판넬 (11.19)", d: i ? "배경, 시스템, 로고 콘셉트, 슬로건을 한 장에 정리했습니다." : "브랜드 소개와 현장 적용 이미지를 한 장에 담았습니다."})).join("")}</div></div>
+          <div class="cs-g2 cs-cat">${panels.map((x,i)=>panelFig(x, `FINAL 0${i+1}`, i ? "배경, 시스템, 로고 콘셉트, 슬로건" : "브랜드 소개와 현장 장면", {vt:`최종 판넬 ${i+1}`, meta:["최종 판넬","11.19","2400×1200mm","레이아웃","Illustrator"], c:"졸업전시에 실제로 걸린 최종 판넬 (11.19)", d: i ? "배경, 시스템, 로고 콘셉트, 슬로건을 한 장에 정리했습니다." : "브랜드 소개와 현장 적용 이미지를 한 장에 담았습니다."})).join("")}</div></div>
         <div class="cs-grp"><h3 class="cs-sub">작업 과정</h3>
           <p class="cs-grp-d">최종까지 거쳐 온 시안들을 날짜 순서대로 놓았습니다.</p>
           ${PV.map((v,i)=>`<div class="cs-ver"><div class="cs-ver-h"><b>0${i+1}</b><span>${v.ko}</span><em>${v.d}</em></div>
-            <div class="cs-g2 cs-cat">${v.pages.map((x,j)=>panelFig(x, `0${i+1}-${j+1}`, `판넬 ${j+1}`, {vt:`${v.ko} ${j ? "두" : "첫"} 번째 장`, c:`최종까지 거쳐 온 시안 (${v.d})`, d:`${v.d}에 만든 ${v.ko} 시안의 판넬 ${j+1}입니다.`})).join("")}</div></div>`).join("")}
+            <div class="cs-g2 cs-cat">${v.pages.map((x,j)=>panelFig(x, `0${i+1}-${j+1}`, `판넬 ${j+1}`, {vt:`${v.ko} ${j ? "두" : "첫"} 번째 장`, meta:["판넬 시안", v.d, "2400×1200mm","Illustrator"], c:`최종까지 거쳐 온 시안 (${v.d})`, d:`${v.d}에 만든 ${v.ko} 시안의 판넬 ${j+1}입니다.`})).join("")}</div></div>`).join("")}
         </div>
       </div>
     </section>
@@ -1800,7 +2045,7 @@ function caseP1(){
         <dl class="cs-contact"><dt>연락</dt><dd><a href="tel:${ME.phone.replace(/-/g,"")}">${ME.phone}</a></dd><dt>인스타그램</dt><dd><a href="https://www.instagram.com/${ME.insta.toLowerCase()}/" target="_blank" rel="noopener">@${ME.insta}</a></dd></dl>
       </div>
     </section>
-  </div><div class="cs-vw" aria-hidden="true"><div class="vw-top"><button class="vw-back" data-vw-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M15 18l-6-6 6-6"/></svg><span class="vw-bt">목록으로</span></button><div class="vw-tabs" role="tablist"></div><span class="vw-count"></span><button class="vw-zbtn" data-vw-zoom aria-label="확대">확대</button><i class="vw-prog"><i></i></i></div><div class="vw-body"><div class="vw-left"><div class="vw-stage"><button class="vw-nav" data-vw="-1" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M15 18l-6-6 6-6"/></svg></button><div class="vw-pic"><img alt="" draggable="false"></div><button class="vw-nav" data-vw="1" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M9 18l6-6-6-6"/></svg></button></div><div class="vw-thumbs"></div></div><div class="vw-info"><h3 class="vw-title"></h3><div class="vw-ab"><h4>소개</h4><p class="vw-what"></p></div><div class="vw-cp"><h4>콘셉트</h4><p class="vw-concept"></p><p class="vw-desc"></p></div><div class="vw-refs"><h4>레퍼런스<span class="vw-refn"></span></h4><div class="vw-rl"></div></div></div></div></div></article>`;
+  </div><div class="cs-vw" aria-hidden="true"><div class="vw-top"><button class="vw-back" data-vw-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M15 18l-6-6 6-6"/></svg><span class="vw-bt">목록으로</span></button><div class="vw-tabs" role="tablist"></div><span class="vw-count"></span><button class="vw-zbtn" data-vw-zoom aria-label="확대">확대</button><i class="vw-prog"><i></i></i></div><div class="vw-body"><div class="vw-left"><div class="vw-stage"><button class="vw-nav" data-vw="-1" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M15 18l-6-6 6-6"/></svg></button><div class="vw-pic"><img alt="" draggable="false"></div><button class="vw-nav" data-vw="1" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M9 18l6-6-6-6"/></svg></button></div><div class="vw-thumbs"></div></div><div class="vw-info"><h3 class="vw-title"></h3><div class="vw-meta"></div><div class="vw-ab"><h4>소개</h4><p class="vw-what"></p></div><div class="vw-cp"><h4>콘셉트</h4><p class="vw-concept"></p><p class="vw-desc"></p></div><div class="vw-dt"><h4>디테일<span>누르면 그 부분을 크게 봅니다</span></h4><div class="vw-dts"></div></div><div class="vw-refs"><h4>레퍼런스<span class="vw-refn"></span></h4><div class="vw-rl"></div></div></div></div></div></article>`;
 }
 
 /* ---------- explorer (Windows-style folder window) ---------- */
@@ -2410,6 +2655,12 @@ function render(it){
       vw.querySelector(".vw-title").textContent = im.dataset.title;
       vw.querySelector(".vw-what").textContent = im.dataset.what || "";
       vw.querySelector(".vw-ab").hidden = !im.dataset.what;
+      let meta = [], cuts = []; try { meta = JSON.parse(im.dataset.meta || "[]"); cuts = JSON.parse(im.dataset.details || "[]"); } catch(e){}
+      vw.querySelector(".vw-meta").innerHTML = meta.filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join("");
+      vw.querySelector(".vw-dt").hidden = !cuts.length;
+      vw.querySelector(".vw-dts").innerHTML = cuts.map((d,k)=>{ const px = d.w >= 1 ? 0 : d.x / (1 - d.w) * 100, py = d.h >= 1 ? 0 : d.y / (1 - d.h) * 100;
+        return `<button class="vw-d" data-cut="${k}" style="aspect-ratio:${d.a};background-image:url('${im.dataset.zoom}');background-size:${100 / d.w}% auto;background-position:${px}% ${py}%"><span>${esc(d.l)}</span></button>`; }).join("");
+      vw._cuts = cuts;
       vw.querySelector(".vw-concept").textContent = im.dataset.concept;
       vw.querySelector(".vw-desc").textContent = im.dataset.desc;
       let refs = []; try { refs = JSON.parse(im.dataset.refs || "[]"); } catch(e){}
@@ -2437,6 +2688,11 @@ function render(it){
       vw.classList.add("zm"); b = box(); z = Math.max(2, Math.min(4, b.nw / b.cw * 1.25));
       tx = b.W/2 - (b.ox + fx*b.cw)*z; ty = b.H/2 - (b.oy + fy*b.ch)*z;
       pic.classList.add("z"); zbtn.classList.add("on"); zbtn.textContent = "축소"; applyZ(true); };
+    const zoomRegion = d =>{ vw.classList.add("zm"); const b = box();
+      z = Math.max(1.4, Math.min(6, Math.min(b.W / (d.w * b.cw), b.H / (d.h * b.ch)) * .94));
+      tx = b.W/2 - (b.ox + (d.x + d.w/2) * b.cw) * z; ty = b.H/2 - (b.oy + (d.y + d.h/2) * b.ch) * z;
+      pic.classList.add("z"); zbtn.classList.add("on"); zbtn.textContent = "축소"; applyZ(true); };
+    vw.querySelector(".vw-dts").addEventListener("click", e=>{ const b = e.target.closest("[data-cut]"); if (b && vw._cuts) zoomRegion(vw._cuts[+b.dataset.cut]); });
     function zoomOut(instant){ if (!pic) return; z = 1; tx = ty = 0; vw.classList.remove("zm"); pic.classList.remove("z"); zbtn.classList.remove("on"); zbtn.textContent = "확대"; applyZ(!instant); }
     zbtn.onclick = ()=> z > 1 ? zoomOut() : zoomIn();
     let pd = null;
