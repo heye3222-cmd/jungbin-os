@@ -1678,41 +1678,6 @@ const NOTES = {
   "what": "11월 18일 최종시안 업데이트의 두 번째 장입니다.",
   "concept": "A narrow column, then one wide scene.",
   "desc": "정보는 왼쪽 좁은 단으로 줄이고, 나머지 넓은 면을 장면 이미지 하나에 내줬습니다. 판넬에서 가장 눈에 띄어야 할 건 장면이라고 생각했습니다."
- },
- "catalog_pictogram_alt_a.jpg": {
-  "what": "도록 픽토그램 파트의 레이아웃 시안 A입니다.",
-  "concept": "Photos in a column on the outer edge.",
-  "desc": "오른쪽 면 바깥쪽에 사인 사진을 세로로 쌓고, 안쪽에 목록을 두었습니다. 최종에서는 사진 줄을 안쪽으로 옮겨 목록과 자리를 바꿨습니다."
- },
- "catalog_pictogram_alt_b.jpg": {
-  "what": "도록 픽토그램 파트의 레이아웃 시안 B입니다.",
-  "concept": "A strip of photos along the top.",
-  "desc": "사진을 오른쪽 면 맨 위에 가로 띠로 모으고, 그 아래에 제목과 목록을 두었습니다."
- },
- "catalog_pictogram_alt_c.jpg": {
-  "what": "도록 픽토그램 파트의 레이아웃 시안 C입니다.",
-  "concept": "A strip of photos along the bottom.",
-  "desc": "같은 구성에서 사진 띠를 맨 아래로 내렸습니다. 제목과 목록이 먼저 읽히고 사진은 마지막에 보이는 순서입니다."
- },
- "catalog_office_old_01.jpg": {
-  "what": "도록 업무 인쇄물 파트의 이전 버전 1입니다.",
-  "concept": "A desk scene and a grid of twelve.",
-  "desc": "왼쪽 면은 책상 위 장면 사진으로 채우고, 오른쪽에 인쇄물 열두 개를 3×4 칸에 정리했습니다."
- },
- "catalog_office_old_02.jpg": {
-  "what": "도록 업무 인쇄물 파트의 이전 버전 2입니다.",
-  "concept": "Loose items beside one portrait.",
-  "desc": "왼쪽에는 인쇄물을 크기를 달리해 흩어 놓고, 오른쪽 면은 인물 사진 한 장으로 채웠습니다. 정돈된 칸 대신 자유롭게 놓아 본 배치입니다."
- },
- "catalog_office_old_03.jpg": {
-  "what": "도록 업무 인쇄물 파트의 이전 버전 3입니다.",
-  "concept": "One big image, then a 2×2 grid.",
-  "desc": "왼쪽 면은 봉투 사진 한 장으로 채우고, 오른쪽에 네 가지 인쇄물을 2×2 칸으로 묶었습니다."
- },
- "catalog_office_old_04.jpg": {
-  "what": "도록 업무 인쇄물 파트의 이전 버전 4입니다.",
-  "concept": "A numbered row across both pages.",
-  "desc": "두 페이지 위쪽에 01부터 06까지 번호를 붙인 사진을 한 줄로 이어 놓고, 아래에 글과 큰 사진을 두었습니다."
  }
 };
 const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
@@ -1725,9 +1690,6 @@ function caseP1(){
   const sp = k => spreads.filter(x=>x.n.includes(k));
   const pict = sp("pictogram"), office = sp("office"), ind = sp("industry");
   const byName = n => ALL.find(x=>x.n===n);
-  const CV = [["픽토그램 레이아웃 시안","11.09","사진 줄의 위치를 바깥쪽 세로, 위, 아래로 옮겨 가며 비교했습니다.",[["a","A"],["b","B"],["c","C"]].map(([k,l])=>[`catalog_pictogram_alt_${k}.jpg`,`시안 ${l}`])],
-              ["업무 인쇄물 이전 버전","11.09","이후 목업을 새로 찍으면서 배치도 다시 잡았습니다.",[1,2,3,4].map(n=>[`catalog_office_old_0${n}.jpg`,`이전 버전 ${n}`])]]
-    .map(([ko,d,desc,items])=>({ko, d, desc, pages: items.map(([n,l])=>Object.assign({}, byName(n), {cap:l})).filter(x=>x.src)}));
   const PV = [["panel_v1","판넬 1차","11.13"],["panel_v2","판넬 2차","11.16"],["panel_v2_update","2차 업데이트","11.17"],
               ["panel_v3","최종시안 업데이트","11.18"]]
     .map(([k,ko,d])=>({ko, d, pages:[byName(k+"_01.jpg"), byName(k+"_02.jpg")].filter(Boolean)}));
@@ -1808,12 +1770,6 @@ function caseP1(){
            <p class="cs-grp-d">${desc}</p>
            <div class="cs-g2 cs-cat">${list.map(x=>{ const i = spreads.indexOf(x) + 1;
              return csFig(Object.assign({}, x, {l: `${String(i).padStart(2,"0")} / ${String(spreads.length).padStart(2,"0")}`, vt: ko, c: desc, d: x.t, refs:"catalog"})); }).join("")}</div></div>`).join("")}
-        <div class="cs-grp"><h3 class="cs-sub">작업 과정</h3>
-          <p class="cs-grp-d">최종 펼침면이 나오기까지 바꿔 온 이전 버전들입니다.</p>
-          ${CV.map((v,i)=>`<div class="cs-ver"><div class="cs-ver-h"><b>0${i+1}</b><span>${v.ko}</span></div>
-            <p class="cs-grp-d">${v.desc}</p>
-            <div class="cs-g3 cs-cat">${v.pages.map((x,j)=>csFig(Object.assign({}, x, {l:`0${i+1}-${j+1}`, t:x.cap, vt:`${v.ko.replace(/ (시안|이전 버전|첫 버전)$/, "")} ${x.cap}`, c:"", d:x.cap, refs:"catalog"}))).join("")}</div></div>`).join("")}
-        </div>
       </div>
     </section>
 
