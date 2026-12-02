@@ -1069,6 +1069,7 @@ body.paging #desk{transform:none;opacity:.55}
   .pfa-kw{gap:0}
   .pfa-sw i{height:64px}
 }
+.vr-info{margin-top:40px}
 .vr-empty{margin-top:56px;padding:56px 24px;border:1px dashed rgba(255,255,255,.18);text-align:center;font-size:15px;color:rgba(255,255,255,.55)}
 .cs-quote{font-family:var(--kr);font-size:clamp(24px,3.2vw,40px);font-weight:700;line-height:1.4;letter-spacing:-.03em;color:#fff}
 .cs-sec .cs-end{flex-direction:column;align-items:flex-start;gap:0}
@@ -1709,7 +1710,12 @@ const csFig = x => { const n = NOTES[x.src.split("/").pop()] || {};
 function caseVR(){
   return `<article class="cs"><div class="cs-in">
     <h1 class="cs-title-ko">유니티 모델링 / VRChat</h1>
-    <p class="cs-lead">학교에 들어오기 전부터 해 온 3D 모델링과 VRChat 작업입니다.</p>
+    <p class="cs-lead">2024년부터 2026년까지 고객들의 커미션 작업물들을 모아놓은 폴더입니다.</p>
+    <ol class="cs-steps vr-info">
+      <li><b>기간</b><p>2024 – 2026</p></li>
+      <li><b>시작한 이유</b><p>처음엔 취미로 했다가, 나중에는 이 실력으로 지인이나 여러 사람에게 자신만의 “아바타”를 만들어 주면 좋을 것 같아 시작했습니다.</p></li>
+      <li><b>주로 쓴 툴</b><p>Photoshop, Unity, Blender를 썼고, 그중에서도 Unity 위주로 작업을 진행했습니다.</p></li>
+    </ol>
     <div class="vr-empty">작업물을 정리하고 있습니다.</div>
   </div></article>`;
 }
