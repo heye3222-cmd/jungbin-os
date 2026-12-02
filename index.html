@@ -573,6 +573,12 @@ body.paging #desk{transform:none;opacity:.55}
 @media (max-width:760px){
   #page,#page.max{inset:0 0 var(--tb) 0;border-radius:0;border:0}
   .w-side,.w-search,.w-sub,.w-ctrl [data-max],.w-status .r{display:none}
+  /* phones: the portfolio sidebar becomes a strip of tabs above the page */
+  #page.cs-win .w-body{flex-direction:column}
+  #page.cs-win .w-side{display:flex;width:auto;gap:4px;padding:6px 8px;overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid rgba(255,255,255,.08);scrollbar-width:none}
+  #page.cs-win .w-side p{display:none}
+  #page.cs-win .w-side button{width:auto;flex:none;white-space:nowrap;padding:6px 10px}
+  #page.cs-win .w-side button svg{width:18px;height:18px}
   .w-ctrl button{width:42px}
 }
 
@@ -819,7 +825,7 @@ body.paging #desk{transform:none;opacity:.55}
 .bc-menu button:hover{background:rgba(255,255,255,.08);color:#fff}
 .bc-menu button.cur{color:#fff;font-weight:600;box-shadow:inset 2px 0 0 var(--acid)}
 .bc-menu em{font-style:normal;font-size:12px;width:18px;color:rgba(255,255,255,.4);font-variant-numeric:tabular-nums}
-@media (max-width:640px){ .w-addr .bc-t,.w-addr [data-bc="root"]{display:none} }
+@media (max-width:640px){ .w-addr .bc-t,.w-addr [data-bc="root"],.w-addr .bc-t2,.w-addr [data-bc="pf"]{display:none} }
 @media (hover:none){ .bc-c{width:30px;height:30px;margin:0 -6px} .bc-menu button{padding:12px 18px;font-size:14.5px} }
 @media (max-width:760px){
   .xp-cmd .lb,.xp-cmd [data-c="cut"],.xp-cmd [data-c="ren"],.xp-cmd [data-c="paste"]{display:none}
@@ -945,7 +951,7 @@ body.paging #desk{transform:none;opacity:.55}
 /* =====================================================================
    PROJECT_01 — one long case-study page inside the window (scroll down to see everything)
    ===================================================================== */
-#page.cs-win .w-side,#page.cs-win .w-search{display:none}
+#page.cs-win .w-search{display:none}
 #page{--acid:#5B9DFF}   /* windows keep their navy base; accents match the blue desktop icons */
 .cs{color:#F2F2F2;font-family:var(--kr);min-height:100%}
 .cs-in{max-width:1160px;margin:0 auto;padding:clamp(36px,6vw,72px) clamp(18px,5vw,64px) 110px}
@@ -1063,6 +1069,7 @@ body.paging #desk{transform:none;opacity:.55}
   .pfa-kw{gap:0}
   .pfa-sw i{height:64px}
 }
+.vr-empty{margin-top:56px;padding:56px 24px;border:1px dashed rgba(255,255,255,.18);text-align:center;font-size:15px;color:rgba(255,255,255,.55)}
 .cs-quote{font-family:var(--kr);font-size:clamp(24px,3.2vw,40px);font-weight:700;line-height:1.4;letter-spacing:-.03em;color:#fff}
 .cs-sec .cs-end{flex-direction:column;align-items:flex-start;gap:0}
 .cs-contact{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin-top:28px;font-size:16px}
@@ -1386,7 +1393,7 @@ const appSvg = (g, inner) => `<svg viewBox="0 0 64 64"><rect x="6" y="6" width="
 const ICO = {
   me: appSvg("g-me", `<circle cx="32" cy="26" r="8" fill="#fff"/><path d="M17 47c2.5-7.5 8.5-11 15-11s12.5 3.5 15 11z" fill="#fff"/>`),
   about: `<svg viewBox="0 0 64 64"><path d="M15.5 4H39l14 14v40a2.5 2.5 0 0 1-2.5 2.5h-35A2.5 2.5 0 0 1 13 58V6.5A2.5 2.5 0 0 1 15.5 4z" fill="#F8F9FB"/><path d="M39 4v11.5a2.5 2.5 0 0 0 2.5 2.5H53z" fill="#D3D9E4"/><path d="M20 27h24M20 33h24M20 39h24M20 45h15" stroke="#A1AABA" stroke-width="2.2" stroke-linecap="round"/></svg>`,
-  p1: folderSvg("01"), p2: folderSvg("02"), p3: folderSvg("03"), p4: folderSvg("04"),
+  p1: folderSvg("01"), vr: folderSvg("02"), desk: `<svg viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="34" rx="3" fill="#2F6BD0"/><rect x="9" y="13" width="46" height="28" rx="1.5" fill="#5B9DFF"/><path d="M9 33l12-9 9 7 8-5 17 11v4H9z" fill="#B9DAFF" fill-opacity=".85"/><path d="M26 44h12l2 9H24z" fill="#9AA6BC"/><rect x="18" y="52" width="28" height="4" rx="2" fill="#C3CAD7"/></svg>`, p2: folderSvg("02"), p3: folderSvg("03"), p4: folderSvg("04"),
   taste: folderSvg().replace("</svg>", `<path d="M30 22h4v33h-4z" fill="#0F3D7A" fill-opacity=".55"/><path d="M30 26h2M32 29h2M30 32h2M32 35h2M30 38h2" stroke="#B9DAFF" stroke-width="1.4"/><rect x="27.5" y="41" width="9" height="10" rx="1.6" fill="#ECEEF2" stroke="#0F3D7A" stroke-width="1.2"/><rect x="30.5" y="44" width="3" height="4" rx=".8" fill="#0F3D7A"/></svg>`),
   music: appSvg("g-music", `<rect x="19" y="30" width="5" height="15" rx="2.5" fill="#F2F2F2"/><rect x="29.5" y="20" width="5" height="25" rx="2.5" fill="#F2F2F2"/><rect x="40" y="26" width="5" height="19" rx="2.5" fill="#F2F2F2"/>`),
   trash: `<svg viewBox="0 0 64 64"><path d="M21 15l4.5-7 6 4.5 5.5-6 5 8.5" fill="#F4F5F8" stroke="#C3CAD7"/><path d="M14 16h36l-3.2 40.5A3 3 0 0 1 43.8 59H20.2a3 3 0 0 1-3-2.5z" fill="url(#g-bin)" stroke="#DCEBFF" stroke-opacity=".7" stroke-width="1.2"/><path d="M12 14.5h40" stroke="#E6EEF8" stroke-width="3" stroke-linecap="round"/><path d="M25 24l1.2 28M32 24v28M39 24l-1.2 28" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/></svg>`,
@@ -1699,6 +1706,13 @@ const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/"/g,"
 const csFig = x => { const n = NOTES[x.src.split("/").pop()] || {};
   const hov = x.refs ? `<span class="cs-hov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span class="h-pc">클릭해서 자세히 보기</span><span class="h-tc">눌러서 자세히 보기</span></span>` : "";
   return `<figure class="cs-fig rv"><div class="cs-im"><img src="${x.src}" alt="${esc(x.t)}" loading="lazy" data-zoom="${x.src}" data-title="${esc(x.vt || x.l)}" data-what="${esc(n.what || "")}" data-concept="${esc(n.concept || x.c || "")}" data-desc="${esc(n.desc || x.d || x.t)}" data-refs="${esc(JSON.stringify(n.refs || []))}" data-meta="${esc(JSON.stringify(x.meta || []))}">${hov}</div><figcaption><b>${x.l}</b><span>${x.t}</span></figcaption></figure>`; };
+function caseVR(){
+  return `<article class="cs"><div class="cs-in">
+    <h1 class="cs-title-ko">유니티 모델링 / VRChat</h1>
+    <p class="cs-lead">학교에 들어오기 전부터 해 온 3D 모델링과 VRChat 작업입니다.</p>
+    <div class="vr-empty">작업물을 정리하고 있습니다.</div>
+  </div></article>`;
+}
 function caseP1(){
   const pick = f => P1.filter(x=>x.f===f);
   const panels = pick("01_판넬"), spreads = pick("02_도록"), posters = pick("03_포스터·모션");
@@ -2086,7 +2100,8 @@ const setRow = (ic, label, val, sub="") =>
   `<div class="set-row"><span class="ic">${GL[ic]}</span><div class="lb">${label}${sub ? `<small>${sub}</small>` : ""}</div><span class="vl">${val}</span></div>`;
 
 const ITEMS = [
-  { id:"p1", name:"Portfolio", tile:tileOf("p1"), c:PROJECTS.p1.c, path:"~/portfolio", cs:true, page:()=>caseP1()},
+  { id:"p1", name:"Portfolio", label:"PFA", tile:tileOf("p1"), c:PROJECTS.p1.c, path:"~/portfolio/pfa", cs:true, page:()=>caseP1()},
+  { id:"vr", name:"Portfolio", label:"유니티 모델링 / VRChat", sub:true, parent:"p1", c:PROJECTS.p1.c, path:"~/portfolio/vrchat", cs:true, page:()=>caseVR()},
 
   { id:"music", name:"JB.fm", app:true, c:"#5B9DFF",
     tile:tileOf("music") }
@@ -2157,10 +2172,11 @@ function place(el, cell, animate){
   if (animate){ el.classList.add("snap"); setTimeout(()=>el.classList.remove("snap"), 520); }
   el.style.left = p.x+"px"; el.style.top = p.y+"px";
 }
+const DESK_ITEMS = ITEMS.filter(x=>!x.sub);
 function arrange(reset){
   const g = grid(), taken = new Set();
   if (reset) cells = {};
-  ITEMS.forEach((it,i)=>{
+  DESK_ITEMS.forEach((it,i)=>{
     let c = g.mobile ? null : cells[it.id];   // phones always get the tidy default grid
     if (!c || c.c>=g.cols || c.r>=g.rows) c = defaultCell(g, i);
     c = freeCellNear(g, {c:Math.min(c.c,g.cols-1), r:Math.min(c.r,g.rows-1)}, taken);
@@ -2171,7 +2187,7 @@ function arrange(reset){
   if (reset) save();
 }
 
-ITEMS.forEach((it,i)=>{
+DESK_ITEMS.forEach((it,i)=>{
   const el = document.createElement("div");
   el.className="icon"; el.dataset.id=it.id; el.innerHTML = it.tile + `<span>${it.name}</span>`;
   desk.appendChild(el); ICONS[it.id] = el;
@@ -2223,7 +2239,7 @@ Object.values(ICONS).forEach(el=>{
         return;
       }
       const g = grid(), ids = new Set(group.map(x=>x.dataset.id)), taken = new Set();
-      if (g.mobile) ITEMS.forEach((it,i)=>{ if(!ids.has(it.id)) taken.add(key(nearestCell(g, ICONS[it.id].offsetLeft, ICONS[it.id].offsetTop))); });
+      if (g.mobile) DESK_ITEMS.forEach((it,i)=>{ if(!ids.has(it.id)) taken.add(key(nearestCell(g, ICONS[it.id].offsetLeft, ICONS[it.id].offsetTop))); });
       else Object.entries(cells).forEach(([id,c])=>{ if (!ids.has(id)) taken.add(key(c)); });
       group.forEach(x=>{
         const c = freeCellNear(g, nearestCell(g, x.offsetLeft, x.offsetTop), taken);
@@ -2333,6 +2349,7 @@ document.fonts && document.fonts.ready.then(layout);
 let current = null, busy = false, io = null;
 
 function iconRect(id){
+  const own = ITEMS.find(x=>x.id===id); if (own && own.parent) id = own.parent;
   const el = document.querySelector(`.icon[data-id="${id}"] .tile`);
   if (!el) return null;
   return el.getBoundingClientRect();
@@ -2347,7 +2364,7 @@ const clipFull = ()=> `inset(0px 0px 0px 0px)`;
 
 /* in-window back / forward history (like a file explorer) */
 let winHist = [], wi = -1;
-const KIND = {me:"응용 프로그램", about:"텍스트 문서", p1:"파일 폴더", p2:"파일 폴더", p3:"파일 폴더", p4:"파일 폴더", taste:"압축 폴더", trash:"휴지통", mail:"응용 프로그램"};
+const KIND = {vr:"파일 폴더", me:"응용 프로그램", about:"텍스트 문서", p1:"파일 폴더", p2:"파일 폴더", p3:"파일 폴더", p4:"파일 폴더", taste:"압축 폴더", trash:"휴지통", mail:"응용 프로그램"};
 const SVG_ARROW = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 
 function render(it){
@@ -2367,13 +2384,15 @@ function render(it){
       <button data-back title="뒤로" ${wi > 0 ? "" : "disabled"}>${SVG_ARROW("M15 18l-6-6 6-6")}</button>
       <button data-fwd title="앞으로" ${wi < winHist.length-1 ? "" : "disabled"}>${SVG_ARROW("M9 18l6-6-6-6")}</button>
       <button data-up title="바탕화면으로">${SVG_ARROW("M12 19V5M5 12l7-7 7 7")}</button>
-      <div class="w-addr"><span class="w-ic">${ICO[it.id]}</span><span class="bc-t">JUNGBIN OS</span><button class="bc-c" data-bc="root" aria-label="JUNGBIN OS 안의 항목"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M9 6l6 6-6 6"/></svg></button><span>Desktop</span><button class="bc-c" data-bc="desk" aria-label="Desktop 안의 항목"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M9 6l6 6-6 6"/></svg></button><b>${it.name}</b><button class="bc-c" data-bc="here" aria-label="${it.name} 안의 항목"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M9 6l6 6-6 6"/></svg></button></div>
+      <div class="w-addr"><span class="w-ic">${ICO[it.id]}</span><span class="bc-t">JUNGBIN OS</span><button class="bc-c" data-bc="root" aria-label="JUNGBIN OS 안의 항목"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M9 6l6 6-6 6"/></svg></button><span>Desktop</span><button class="bc-c" data-bc="desk" aria-label="Desktop 안의 항목"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M9 6l6 6-6 6"/></svg></button>${it.cs ? `<span class="bc-t2">Portfolio</span><button class="bc-c" data-bc="pf" aria-label="Portfolio 안의 항목"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M9 6l6 6-6 6"/></svg></button>` : ""}<b>${it.label || it.name}</b><button class="bc-c" data-bc="here" aria-label="${it.name} 안의 항목"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M9 6l6 6-6 6"/></svg></button></div>
       <label class="w-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="${it.name} 검색"></label>
     </div>
     <div class="w-body">
       <nav class="w-side">
         <p>바로 가기</p>
-        ${PG.map(x=>`<button data-go-win="${x.id}" class="${x.id===it.id?"on":""}">${ICO[x.id]}<span>${x.name}</span></button>`).join("")}
+        <button data-desk>${ICO.desk}<span>바탕 화면</span></button>
+        <p>Portfolio</p>
+        ${PG.map(x=>`<button data-go-win="${x.id}" class="${x.id===it.id?"on":""}">${ICO[x.id]}<span>${x.label || x.name}</span></button>`).join("")}
         <p>앱</p>
         <button data-app="music">${ICO.music}<span>JB.fm</span></button>
       </nav>
@@ -2395,7 +2414,8 @@ function render(it){
       const vwo = page.querySelector(".cs-vw.on"); if (vwo){ vwo._close(); setTimeout(go, 520); } else go(); };
     const items = k =>{
       if (k === "root") return [{t:"Desktop", cur:true, fn:()=> page.querySelector("[data-up]").click()}];
-      if (k === "desk") return [{t:"Portfolio", cur: it.id === "p1", fn:()=>{ if (it.id !== "p1") openPage("p1"); }},
+      if (k === "pf") return ITEMS.filter(x=>x.cs).map(x=>({t: x.label || x.name, cur: x.id === it.id, fn:()=>{ if (x.id !== it.id) swapPage(x.id); }}));
+      if (k === "desk") return [{t:"Portfolio", cur: it.id === "p1" || it.parent === "p1", fn:()=>{ if (it.id !== "p1") swapPage("p1"); }},
                                 {t:"JB.fm", fn:()=> page.querySelector('[data-app="music"]').click()}];
       const now = secs.filter(s=> s.offsetTop - 40 <= main.scrollTop).pop() || secs[0];
       return secs.map(s=>({n: (s.querySelector(".cs-h").firstChild.textContent || "").trim(), t: s.querySelector(".cs-h b").textContent, cur: s === now, fn:()=> jump(s)}));
@@ -2563,6 +2583,7 @@ function render(it){
   page.querySelector("[data-back]").onclick = ()=>{ if (busy || wi <= 0) return; wi--; swapPage(winHist[wi], true, true); };
   page.querySelector("[data-fwd]").onclick = ()=>{ if (busy || wi >= winHist.length-1) return; wi++; swapPage(winHist[wi], true, true); };
   page.querySelectorAll("[data-go-win]").forEach(b=> b.onclick = ()=> swapPage(b.dataset.goWin));
+  page.querySelectorAll("[data-desk]").forEach(b=> b.onclick = ()=> history.back());   // 바탕 화면 = close the window, back to the real desktop
   page.querySelector("[data-app]").onclick = ()=> openMusic();
   // files: click = select + show in the preview pane, double-click = hint
   const pv = page.querySelector(".pv");
@@ -2667,14 +2688,16 @@ const miniIcon = id => ICO[id] || "";
   b.innerHTML = `<span class="ic">${miniIcon(id)}</span>`;
   b.onclick = ()=>{
     if (id === "music"){ !musicOpen ? openMusic() : musicMini ? expandMusic() : minimizeMusic(); return; }
-    if (current === id) history.back(); else openPage(id);
+    const cur = ITEMS.find(x=>x.id===current);
+    if (current === id || (cur && cur.parent === id)) history.back(); else openPage(id);
   };
   $("tbcenter").appendChild(b);
 });
 function syncTaskbar(){
   document.querySelectorAll(".tb-btn[data-id]").forEach(b=>{
     const id = b.dataset.id;
-    b.classList.toggle("active", id === current || (id === "music" && musicOpen && !musicMini));
+    const cur = ITEMS.find(x=>x.id===current);
+    b.classList.toggle("active", id === current || (cur && cur.parent === id) || (id === "music" && musicOpen && !musicMini));
     b.classList.toggle("running", id === "music" && musicOpen);
   });
 }
@@ -2684,7 +2707,7 @@ const startEl = $("start");
 function closeStart(){ startEl.classList.remove("on"); $("startbtn").classList.remove("active"); $("power").classList.remove("on"); }
 $("startbtn").onclick = e=>{ e.stopPropagation(); const on = !startEl.classList.contains("on"); closeStart(); if (on){ startEl.classList.add("on"); $("startbtn").classList.add("active"); setTimeout(()=>$("ssearch").focus(), 50); } };
 addEventListener("pointerdown", e=>{ if (!e.target.closest("#start,#startbtn")) closeStart(); });
-$("pins").innerHTML = ITEMS.map(it=>`<button class="pin" data-pin="${it.id}">${it.tile}<span>${it.name}</span></button>`).join("");
+$("pins").innerHTML = DESK_ITEMS.map(it=>`<button class="pin" data-pin="${it.id}">${it.tile}<span>${it.name}</span></button>`).join("");
 $("pins").querySelectorAll("[data-pin]").forEach(b=> b.onclick = ()=>{ closeStart(); openPage(b.dataset.pin); });
 $("ssearch").oninput = e=>{
   const q = e.target.value.trim().toLowerCase();
