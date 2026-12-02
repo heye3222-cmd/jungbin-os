@@ -1034,11 +1034,12 @@ body.paging #desk{transform:none;opacity:.55}
 .cs-grp-d{margin:-6px 0 18px;font-size:13.5px;color:rgba(255,255,255,.6)}
 .cs-cat{align-items:start}
 /* PFA part: project info, plan, logo, colours */
-#cs-pfa,.cs-info{word-break:keep-all}
+#cs-pfa,#cs-vr,.cs-info{word-break:keep-all}
 /* PFA part: the big PFA is its own heading, so the small label next to 01 is hidden (kept for the address bar menu),
    and the big type is pulled left by the P's side bearing so its stem lines up with 01 */
-#cs-pfa .cs-h b{display:none}
+#cs-pfa .cs-h b,#cs-vr .cs-h b{display:none}
 #cs-pfa .pfa-name b{margin-left:-.071em}
+#cs-vr .pfa-name b{margin-left:-.012em}
 .pfa-name b{display:block;font-family:var(--sans);font-size:clamp(76px,12vw,168px);font-weight:800;letter-spacing:-.055em;line-height:.88;color:#fff}
 .pfa-name em{display:block;margin-top:16px;font-style:normal;font-family:var(--sans);font-size:clamp(16px,1.6vw,20px);font-weight:600;letter-spacing:-.01em;color:rgba(255,255,255,.62)}
 .pfa-name p{margin-top:22px;font-size:clamp(16px,1.7vw,20px);line-height:1.5;color:rgba(255,255,255,.82)}
@@ -1069,8 +1070,8 @@ body.paging #desk{transform:none;opacity:.55}
   .pfa-kw{gap:0}
   .pfa-sw i{height:64px}
 }
-.vr-info{margin-top:40px}
-.vr-empty{margin-top:56px;padding:56px 24px;border:1px dashed rgba(255,255,255,.18);text-align:center;font-size:15px;color:rgba(255,255,255,.55)}
+.cs-first{border-top:0;margin-top:0;padding-top:0}
+.vr-empty{margin-top:0;padding:56px 24px;border:1px dashed rgba(255,255,255,.18);text-align:center;font-size:15px;color:rgba(255,255,255,.55)}
 .cs-quote{font-family:var(--kr);font-size:clamp(24px,3.2vw,40px);font-weight:700;line-height:1.4;letter-spacing:-.03em;color:#fff}
 .cs-sec .cs-end{flex-direction:column;align-items:flex-start;gap:0}
 .cs-contact{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin-top:28px;font-size:16px}
@@ -1708,15 +1709,29 @@ const csFig = x => { const n = NOTES[x.src.split("/").pop()] || {};
   const hov = x.refs ? `<span class="cs-hov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span class="h-pc">클릭해서 자세히 보기</span><span class="h-tc">눌러서 자세히 보기</span></span>` : "";
   return `<figure class="cs-fig rv"><div class="cs-im"><img src="${x.src}" alt="${esc(x.t)}" loading="lazy" data-zoom="${x.src}" data-title="${esc(x.vt || x.l)}" data-what="${esc(n.what || "")}" data-concept="${esc(n.concept || x.c || "")}" data-desc="${esc(n.desc || x.d || x.t)}" data-refs="${esc(JSON.stringify(n.refs || []))}" data-meta="${esc(JSON.stringify(x.meta || []))}">${hov}</div><figcaption><b>${x.l}</b><span>${x.t}</span></figcaption></figure>`; };
 function caseVR(){
+  // same shape as the PFA part: number, big title, subtitle, one line, info row, then text blocks
   return `<article class="cs"><div class="cs-in">
-    <h1 class="cs-title-ko">유니티 모델링 / VRChat</h1>
-    <p class="cs-lead">2024년부터 2026년까지 고객들의 커미션 작업물들을 모아놓은 폴더입니다.</p>
-    <ol class="cs-steps vr-info">
-      <li><b>기간</b><p>2024 – 2026</p></li>
-      <li><b>시작한 이유</b><p>처음엔 취미로 했다가, 나중에는 이 실력으로 지인이나 여러 사람에게 자신만의 “아바타”를 만들어 주면 좋을 것 같아 시작했습니다.</p></li>
-      <li><b>주로 쓴 툴</b><p>Photoshop, Unity, Blender를 썼고, 그중에서도 Unity 위주로 작업을 진행했습니다.</p></li>
-    </ol>
-    <div class="vr-empty">작업물을 정리하고 있습니다.</div>
+    <section class="cs-sec cs-first" id="cs-vr">
+      <div class="cs-h">01<b>VRChat</b></div>
+      <div class="pfa-name rv"><b>VRChat</b><em>유니티 모델링</em><p>2024년부터 2026년까지 고객들의 커미션 작업물들을 모아놓은 폴더입니다.</p></div>
+      <dl class="pfa-meta cs-info rv">
+        <div><dt>기간</dt><dd>2024 – 2026</dd></div>
+        <div><dt>형태</dt><dd>고객 커미션</dd></div>
+        <div><dt>툴</dt><dd>Photoshop, Unity, Blender</dd></div>
+        <div><dt>주로 쓴 툴</dt><dd>Unity</dd></div>
+      </dl>
+      <div class="cs-full rv">
+        <h3 class="cs-sub">소개</h3>
+        <div class="pfa-plan">
+          <div><span>Why</span><h4>시작한 이유</h4><p>처음엔 취미로 했다가, 나중에는 이 실력으로 지인이나 여러 사람에게 자신만의 “아바타”를 만들어 주면 좋을 것 같아 시작했습니다.</p></div>
+          <div><span>Tools</span><h4>주로 쓴 툴</h4><p>Photoshop, Unity, Blender를 썼고, 그중에서도 Unity 위주로 작업을 진행했습니다.</p></div>
+        </div>
+      </div>
+      <div class="cs-full rv">
+        <h3 class="cs-sub">작업물</h3>
+        <div class="vr-empty">작업물을 정리하고 있습니다.</div>
+      </div>
+    </section>
   </div></article>`;
 }
 function caseP1(){
