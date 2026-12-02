@@ -1071,6 +1071,11 @@ body.paging #desk{transform:none;opacity:.55}
   .pfa-sw i{height:64px}
 }
 .cs-first{border-top:0;margin-top:0;padding-top:0}
+.vr-flow{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px}
+.vr-flow li{padding:18px 0 22px;border-top:1px solid rgba(255,255,255,.22)}
+.vr-flow i{font-style:normal;font-size:13px;font-weight:600;color:var(--acid)}
+.vr-flow b{display:block;margin-top:8px;font-size:clamp(17px,1.7vw,20px);font-weight:700;letter-spacing:-.02em;line-height:1.4;color:#fff;word-break:keep-all}
+@media (max-width:760px){ .vr-flow{grid-template-columns:1fr} .vr-flow li{padding:14px 0 16px} }
 .vr-empty{margin-top:0;padding:56px 24px;border:1px dashed rgba(255,255,255,.18);text-align:center;font-size:15px;color:rgba(255,255,255,.55)}
 .cs-quote{font-family:var(--kr);font-size:clamp(24px,3.2vw,40px);font-weight:700;line-height:1.4;letter-spacing:-.03em;color:#fff}
 .cs-sec .cs-end{flex-direction:column;align-items:flex-start;gap:0}
@@ -1726,6 +1731,17 @@ function caseVR(){
           <div><span>Why</span><h4>시작한 이유</h4><p>처음엔 취미로 했다가, 나중에는 이 실력으로 지인이나 여러 사람에게 자신만의 “아바타”를 만들어 주면 좋을 것 같아 시작했습니다.</p></div>
           <div><span>Tools</span><h4>주로 쓴 툴</h4><p>Photoshop, Unity, Blender를 썼고, 그중에서도 Unity 위주로 작업을 진행했습니다.</p></div>
         </div>
+      </div>
+      <div class="cs-full rv">
+        <h3 class="cs-sub">작업 과정</h3>
+        <ol class="vr-flow">
+          <li><i>01</i><b>고객 상담</b></li>
+          <li><i>02</i><b>레퍼런스 받기</b></li>
+          <li><i>03</i><b>퍼스널 컬러 정하기</b></li>
+          <li><i>04</i><b>BOOTH에서 캐릭터에 맞는 파츠 찾기와 구매</b></li>
+          <li><i>05</i><b>Unity 작업</b></li>
+          <li><i>06</i><b>파일 인계</b></li>
+        </ol>
       </div>
       <div class="cs-full rv">
         <h3 class="cs-sub">작업물</h3>
