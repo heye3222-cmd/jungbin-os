@@ -1712,7 +1712,7 @@ function caseVR(){
   // same shape as the PFA part: number, big title, subtitle, one line, info row, then text blocks
   return `<article class="cs"><div class="cs-in">
     <section class="cs-sec cs-first" id="cs-vr">
-      <div class="cs-h">01<b>VRChat</b></div>
+      <div class="cs-h">02<b>VRChat</b></div>
       <div class="pfa-name rv"><b>VRChat</b><em>유니티 모델링</em><p>2024년부터 2026년까지 고객들의 커미션 작업물들을 모아놓은 폴더입니다.</p></div>
       <dl class="pfa-meta cs-info rv">
         <div><dt>기간</dt><dd>2024 – 2026</dd></div>
@@ -1730,6 +1730,14 @@ function caseVR(){
       <div class="cs-full rv">
         <h3 class="cs-sub">작업물</h3>
         <div class="vr-empty">작업물을 정리하고 있습니다.</div>
+      </div>
+    </section>
+
+    <section class="cs-sec" id="cs-note">
+      <div class="cs-h"><b>마무리</b></div>
+      <div class="cs-end rv">
+        <p class="cs-quote">끝까지 한다면 뭐든 불가능하겠나,<br>계속 시도하라.</p>
+        <dl class="cs-contact"><dt>연락</dt><dd><a href="tel:${ME.phone.replace(/-/g,"")}">${ME.phone}</a></dd><dt>인스타그램</dt><dd><a href="https://www.instagram.com/${ME.insta.toLowerCase()}/" target="_blank" rel="noopener">@${ME.insta}</a></dd></dl>
       </div>
     </section>
   </div></article>`;
@@ -1855,14 +1863,6 @@ function caseP1(){
             ${v.desc ? `<p class="cs-ver-d">${v.desc}</p>` : ""}
             <div class="cs-g2 cs-cat">${v.pages.map((x,j)=>panelFig(x, `0${i+1}-${j+1}`, `판넬 ${j+1}`, {vt:`${v.ko} ${j ? "두" : "첫"} 번째 장`, meta:["판넬 시안", v.d, "2400×1200mm","Illustrator"], c:`최종까지 거쳐 온 시안 (${v.d})`, d:`${v.d}에 만든 ${v.ko} 시안의 판넬 ${j+1}입니다.`})).join("")}</div></div>`).join("")}
         </div>
-      </div>
-    </section>
-
-    <section class="cs-sec" id="cs-note">
-      <div class="cs-h">05<b>마무리</b></div>
-      <div class="cs-end rv">
-        <p class="cs-quote">끝까지 한다면 뭐든 불가능하겠나,<br>계속 시도하라.</p>
-        <dl class="cs-contact"><dt>연락</dt><dd><a href="tel:${ME.phone.replace(/-/g,"")}">${ME.phone}</a></dd><dt>인스타그램</dt><dd><a href="https://www.instagram.com/${ME.insta.toLowerCase()}/" target="_blank" rel="noopener">@${ME.insta}</a></dd></dl>
       </div>
     </section>
   </div><div class="cs-vw" aria-hidden="true"><div class="vw-top"><button class="vw-back" data-vw-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M15 18l-6-6 6-6"/></svg><span class="vw-bt">목록으로</span></button><div class="vw-tabs" role="tablist"></div><span class="vw-count"></span><button class="vw-zbtn" data-vw-zoom aria-label="확대">확대</button><i class="vw-prog"><i></i></i></div><div class="vw-body"><div class="vw-left"><div class="vw-stage"><button class="vw-nav" data-vw="-1" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M15 18l-6-6 6-6"/></svg></button><div class="vw-pic"><img alt="" draggable="false"></div><button class="vw-nav" data-vw="1" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M9 18l6-6-6-6"/></svg></button></div><div class="vw-thumbs"></div></div><div class="vw-info"><h3 class="vw-title"></h3><div class="vw-meta"></div><div class="vw-ab"><h4>소개</h4><p class="vw-what"></p></div><div class="vw-cp"><h4>콘셉트</h4><p class="vw-concept"></p><p class="vw-desc"></p></div><div class="vw-refs"><h4>레퍼런스<span class="vw-refn"></span></h4><div class="vw-rl"></div></div></div></div></div></article>`;
