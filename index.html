@@ -1087,6 +1087,51 @@ body.paging #desk{transform:none;opacity:.55}
   .vr-flow li{flex:none;min-height:0;margin:-8px 0 0;padding:20px 18px 24px;clip-path:polygon(0 0,50% 12px,100% 0,100% calc(100% - 12px),50% 100%,0 calc(100% - 12px))}
   .vr-flow li:first-child{margin-top:0;padding-top:14px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),50% 100%,0 calc(100% - 12px))}
 }
+.vr-work{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.02)}
+.tt-stage{position:relative;aspect-ratio:4/5;background:#0F1119;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none;border-right:1px solid rgba(255,255,255,.12);overflow:hidden}
+.tt-stage:focus-visible{box-shadow:inset 0 0 0 2px var(--acid)}
+.tt-stage.drag{cursor:grabbing}
+.tt-stage.zoomed{touch-action:none;cursor:move}
+.tt-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tt-load{position:absolute;left:18px;right:64px;top:18px;display:flex;align-items:center;gap:10px;font-size:12px;color:rgba(255,255,255,.55);transition:opacity .4s}
+.tt-load b{flex:1;height:2px;background:rgba(255,255,255,.12)}
+.tt-load b i{display:block;height:100%;width:0;background:var(--acid);transition:width .2s}
+.tt-load.done{opacity:0}
+.tt-tools{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:6px}
+.tt-tools button{width:36px;height:36px;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#F2F2F2;border:0;cursor:pointer;transition:background .2s}
+.tt-tools button:hover{background:rgba(255,255,255,.16)}
+.tt-tools button.on{background:var(--acid);color:#0B0D14}
+.tt-tools svg{width:18px;height:18px}
+.tt-hint{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:12.5px;color:rgba(255,255,255,.6);pointer-events:none;transition:opacity .5s}
+.tt-stage.used .tt-hint{opacity:0}
+.tt-bar{position:absolute;left:18px;right:70px;bottom:17px;height:2px;background:rgba(255,255,255,.12)}
+.tt-bar i{position:absolute;top:-3px;left:0;width:8px;height:8px;margin-left:-4px;background:var(--acid)}
+.tt-deg{position:absolute;right:18px;bottom:10px;min-width:40px;text-align:right;font-size:12.5px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.7)}
+.tt-info{padding:30px 30px 28px;display:flex;flex-direction:column;min-width:0}
+.tt-no{font-size:12.5px;color:var(--acid);font-weight:600}
+.tt-info h4{margin:6px 0 20px;font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.tt-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.14)}
+.tt-meta div{padding:12px 12px 14px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.tt-meta div:last-child{grid-column:1/-1}
+.tt-meta dt{font-size:12px;color:rgba(255,255,255,.5)}
+.tt-meta dd{margin-top:5px;font-size:13.5px;line-height:1.5}
+.tt-sub{margin:26px 0 10px;font-size:13px;font-weight:600;color:rgba(255,255,255,.85)}
+.tt-sub small{margin-left:8px;font-size:12px;font-weight:400;color:rgba(255,255,255,.45)}
+.tt-outfits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tt-outfits button{display:flex;flex-direction:column;text-align:left;padding:0 0 10px;background:rgba(255,255,255,.05);border:1px solid transparent;color:#F2F2F2;cursor:pointer;font:inherit;transition:background .2s,border-color .2s}
+.tt-outfits button:hover{background:rgba(255,255,255,.09)}
+.tt-outfits button.on{border-color:var(--acid);background:rgba(91,157,255,.1)}
+.tt-outfits img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 9%;background:#0F1119;margin-bottom:9px}
+.tt-outfits b{padding:0 10px;font-size:14px;font-weight:600}
+.tt-outfits em{padding:2px 10px 0;font-style:normal;font-size:11.5px;color:rgba(255,255,255,.5);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tt-desc{font-size:14.5px;line-height:1.8;color:rgba(255,255,255,.82);word-break:keep-all}
+.tt-credit{margin-top:auto;padding-top:24px;font-size:12px;line-height:1.7;color:rgba(255,255,255,.42);word-break:keep-all}
+@media (max-width:900px){
+  .vr-work{grid-template-columns:1fr}
+  .tt-stage{aspect-ratio:3/4;border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .tt-info{padding:22px 18px 22px}
+  .tt-info h4{font-size:24px}
+}
 .vr-empty{margin-top:0;padding:56px 24px;border:1px dashed rgba(255,255,255,.18);text-align:center;font-size:15px;color:rgba(255,255,255,.55)}
 .cs-quote{font-family:var(--kr);font-size:clamp(24px,3.2vw,40px);font-weight:700;line-height:1.4;letter-spacing:-.03em;color:#fff}
 .cs-sec .cs-end{flex-direction:column;align-items:flex-start;gap:0}
@@ -1756,7 +1801,37 @@ function caseVR(){
       </div>
       <div class="cs-full rv">
         <h3 class="cs-sub">작업물</h3>
-        <div class="vr-empty">작업물을 정리하고 있습니다.</div>
+        <div class="vr-work rv" data-tt="yukiru">
+          <div class="tt-stage" tabindex="0" aria-label="드래그하거나 화살표 키로 돌려 보기">
+            <canvas></canvas>
+            <div class="tt-load"><b><i></i></b><span>0 / 72</span></div>
+            <div class="tt-tools">
+              <button data-tt-play class="on" aria-label="자동 회전 멈추기"><svg viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg></button>
+              <button data-tt-zoom aria-label="확대"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></button>
+            </div>
+            <p class="tt-hint">드래그해서 돌려 보기 · 더블클릭으로 확대</p>
+            <div class="tt-bar"><i></i></div>
+            <span class="tt-deg">0°</span>
+          </div>
+          <div class="tt-info">
+            <span class="tt-no">Work 01</span>
+            <h4>커미션 01</h4>
+            <dl class="tt-meta">
+              <div><dt>날짜</dt><dd>2025.06</dd></div>
+              <div><dt>베이스</dt><dd>시나노</dd></div>
+              <div><dt>툴</dt><dd>Unity, lilToon, Modular Avatar</dd></div>
+            </dl>
+            <p class="tt-sub">의상 <small>누르면 바로 갈아입어요</small></p>
+            <div class="tt-outfits">
+              <button data-o="base" class="on"><img src="assets/vr/yukiru/base/s/00.jpg" alt="" loading="lazy"><b>기본복장</b><em>City Noir</em></button>
+              <button data-o="shirt"><img src="assets/vr/yukiru/shirt/s/00.jpg" alt="" loading="lazy"><b>셔츠</b><em>DAx2</em></button>
+              <button data-o="ganji"><img src="assets/vr/yukiru/ganji/s/00.jpg" alt="" loading="lazy"><b>간지</b><em>Arcane Attire</em></button>
+            </div>
+            <p class="tt-sub">작업</p>
+            <p class="tt-desc">시나노 베이스에 의상 세 벌을 입히고, 메뉴에서 기본복장·셔츠·간지로 바꿔 입을 수 있게 만들었습니다. 헤어는 WolfFloat로 교체했습니다. 의상마다 힐 높이나 골반 같은 몸 쉐이프키 값을 따로 맞췄고, 셔츠 의상의 안경 렌즈에는 Crystal Shader를 적용했습니다. 앉기나 눕기처럼 자세를 바꾸는 기믹도 넣었습니다.</p>
+            <p class="tt-credit">Unity에서 5도씩 돌려 찍은 72장을 이어 붙인 화면입니다.<br>사용 에셋 · 시나노, City Noir (Eliya Workshop), DAx2 (Glitch_Ganger), Arcane Attire · WolfFloat (Pirouette)</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2655,12 +2730,138 @@ function render(it){
     if (xp) xp._filter(q); };
   const em = page.querySelector("[data-empty]");
   if (em) em.onclick = ()=>{ toast("비울 수 없어요 — 이것도 나임"); ICONS.trash.classList.remove("wiggle"); void ICONS.trash.offsetWidth; ICONS.trash.classList.add("wiggle"); };
+  page.querySelectorAll("[data-tt]").forEach(initTurntable);
   if (io) io.disconnect();
   if (!("IntersectionObserver" in window)){ page.querySelectorAll(".rv").forEach(el=>el.classList.add("in")); return; }
   io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {root:main, threshold:.12});
   page.querySelectorAll(".rv").forEach((el,i)=>{ el.style.transitionDelay = Math.min(i,6)*60+"ms"; io.observe(el); });
   // safety net: if scroll-reveal never fires (throttled tab / odd browser), just show everything
   setTimeout(()=>{ if (!page.querySelector(".rv.in")) page.querySelectorAll(".rv").forEach(el=>{ el.style.transition = "none"; el.classList.add("in"); }); }, 1400);
+}
+/* 360° turntable: N pre-rendered frames per outfit, drawn on a canvas */
+const TT = { yukiru: { n: 72, outfits: ["base","shirt","ganji"] } };
+function initTurntable(el){
+  const cfg = TT[el.dataset.tt]; if (!cfg) return;
+  const N = cfg.n, root = `assets/vr/${el.dataset.tt}/`;
+  const stage = el.querySelector(".tt-stage"), cv = stage.querySelector("canvas"), ctx = cv.getContext("2d");
+  const loadBox = stage.querySelector(".tt-load"), loadBar = loadBox.querySelector("i"), loadTxt = loadBox.querySelector("span");
+  const barDot = stage.querySelector(".tt-bar i"), degTxt = stage.querySelector(".tt-deg");
+  const playBtn = stage.querySelector("[data-tt-play]"), zoomBtn = stage.querySelector("[data-tt-zoom]");
+  const small = Math.min(innerWidth, screen.width || innerWidth) < 700;     // phones start with the 600px set
+  const pad = i => String(i).padStart(2, "0");
+  const url = (o, i, hi) => root + o + "/" + (hi ? "" : "s/") + pad(i) + ".jpg";
+  const sets = {}, hiCache = {};
+  let outfit = cfg.outfits[0], f = 0, zoom = 1, panY = 0, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, visible = false, last = 0;
+  // every 9th frame first so turning works early, then the rest fill in
+  const order = []; [9, 3, 1].forEach(st => { for (let i = 0; i < N; i += st) if (!order.includes(i)) order.push(i); });
+  function load(o){
+    if (sets[o]) return sets[o];
+    const s = sets[o] = { imgs: new Array(N), ready: 0 };
+    let k = 0;
+    const next = () => { if (k >= order.length) return; const i = order[k++], im = new Image();
+      im.decoding = "async";
+      im.onload = () => { s.imgs[i] = im; s.ready++; if (o === outfit){ progress(); if (i === f || s.ready === 1) draw(); } next(); };
+      im.onerror = () => { s.ready++; next(); };
+      im.src = url(o, i, !small); };
+    for (let c = 0; c < 6; c++) next();
+    return s;
+  }
+  function frameImg(i){
+    const s = sets[outfit];
+    if (zoom > 1 && small){                          // zoomed on a phone: fetch the full-size frame
+      const key = outfit + i, h = hiCache[key];
+      if (h && h.complete && h.naturalWidth) return h;
+      if (!h){ const im = hiCache[key] = new Image(); im.onload = () => { if (key === outfit + f) draw(); }; im.src = url(outfit, i, true); }
+    }
+    for (let d = 0; d < N; d++){
+      const a = s.imgs[(i + d) % N]; if (a) return a;
+      const b = s.imgs[(i - d + N) % N]; if (b) return b;
+    }
+    return null;
+  }
+  function progress(){
+    const s = sets[outfit];
+    loadBar.style.width = (s.ready / N * 100) + "%";
+    loadTxt.textContent = `${s.ready} / ${N}`;
+    loadBox.classList.toggle("done", s.ready >= N);
+  }
+  function size(){
+    const r = stage.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2.5);
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); draw();
+  }
+  function clampPan(h){ const lim = Math.max(0, (h - cv.height) / 2); panY = Math.max(-lim, Math.min(lim, panY)); }
+  function draw(){
+    const im = frameImg(f);
+    ctx.fillStyle = "#0F1119"; ctx.fillRect(0, 0, cv.width, cv.height);
+    if (im){
+      const dpr = cv.width / stage.clientWidth, band = zoom > 1 ? 0 : 52 * dpr, top = zoom > 1 ? 0 : 6 * dpr;
+      const areaH = cv.height - band - top;
+      const sc = Math.min(cv.width / im.naturalWidth, areaH / im.naturalHeight) * zoom;
+      const w = im.naturalWidth * sc, h = im.naturalHeight * sc;
+      clampPan(h);
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(im, (cv.width - w) / 2, top + (areaH - h) / 2 + panY, w, h);
+    }
+    barDot.style.left = (f / N * 100) + "%";
+    degTxt.textContent = Math.round(f * 360 / N) + "°";
+  }
+  function setFrame(i){ f = ((Math.round(i) % N) + N) % N; draw(); }
+  function setPlay(on){
+    playing = on; playBtn.classList.toggle("on", on);
+    playBtn.setAttribute("aria-label", on ? "자동 회전 멈추기" : "자동 회전");
+    playBtn.innerHTML = on ? '<svg viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg>'
+                           : '<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>';
+  }
+  function setZoom(z, cy){
+    const dpr = cv.width / stage.clientWidth;
+    if (cy != null && z > zoom){ panY = (cv.height / 2 - cy * dpr) * (z - 1); }  // zoom toward the clicked height
+    zoom = z; if (z === 1) panY = 0;
+    stage.classList.toggle("zoomed", z > 1); zoomBtn.classList.toggle("on", z > 1);
+    zoomBtn.setAttribute("aria-label", z > 1 ? "축소" : "확대");
+    draw();
+  }
+  function used(){ stage.classList.add("used"); }
+  // drag: sideways turns the figure; when zoomed, up/down moves the view
+  let drag = null;
+  stage.addEventListener("pointerdown", e => {
+    if (e.target.closest("button")) return;
+    drag = { x: e.clientX, y: e.clientY, f, pan: panY, id: e.pointerId };
+    stage.setPointerCapture(e.pointerId); stage.classList.add("drag");
+    if (playing) setPlay(false); used();
+  });
+  stage.addEventListener("pointermove", e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const per = stage.clientWidth / 48;               // a full-width drag ≈ two thirds of a turn
+    setFrame(drag.f + (e.clientX - drag.x) / per);
+    if (zoom > 1){ panY = drag.pan + (e.clientY - drag.y) * (cv.width / stage.clientWidth); draw(); }
+  });
+  const end = e => { if (drag && e.pointerId === drag.id){ drag = null; stage.classList.remove("drag"); } };
+  stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
+  stage.addEventListener("dblclick", e => { if (e.target.closest("button")) return; used(); setZoom(zoom > 1 ? 1 : 2.4, e.clientY - stage.getBoundingClientRect().top); });
+  stage.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft"){ e.preventDefault(); if (playing) setPlay(false); used(); setFrame(f + (e.key === "ArrowRight" ? 1 : -1)); }
+    else if (e.key === "+" || e.key === "=") setZoom(2.4);
+    else if (e.key === "-" || e.key === "Escape") setZoom(1);
+  });
+  playBtn.onclick = () => { used(); setPlay(!playing); };
+  zoomBtn.onclick = () => { used(); setZoom(zoom > 1 ? 1 : 2.4, stage.clientHeight * .3); };
+  el.querySelectorAll("[data-o]").forEach(b => b.onclick = () => {
+    if (b.dataset.o === outfit) return;
+    outfit = b.dataset.o; load(outfit);
+    el.querySelectorAll("[data-o]").forEach(x => x.classList.toggle("on", x === b));
+    progress(); draw();
+  });
+  // slow auto-turn while on screen, until someone grabs it
+  function tick(t){
+    if (!el.isConnected) return;
+    if (playing && visible && !drag && t - last > 70 && sets[outfit].ready >= N / 3){ last = t; setFrame(f + 1); }
+    requestAnimationFrame(tick);
+  }
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => visible = e.isIntersecting), { root: null, threshold: .25 }).observe(stage);
+  else visible = true;
+  if ("ResizeObserver" in window) new ResizeObserver(size).observe(stage); else addEventListener("resize", size);
+  if (matchMedia("(pointer: coarse)").matches) stage.querySelector(".tt-hint").textContent = "옆으로 밀어서 돌려 보기 · 두 번 탭해서 확대";
+  load(outfit); setPlay(playing); size(); progress(); requestAnimationFrame(tick);
 }
 function toggleMax(){ page.classList.toggle("max"); }
 /* Web Animations with a safe fallback (very old browsers just jump) */
