@@ -1109,7 +1109,7 @@ body.paging #desk{transform:none;opacity:.55}
 .tt-deg{position:absolute;right:18px;bottom:10px;min-width:40px;text-align:right;font-size:12.5px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.7)}
 .tt-info{padding:30px 30px 28px;display:flex;flex-direction:column;min-width:0}
 .tt-no{font-size:12.5px;color:var(--acid);font-weight:600}
-.tt-info h4{margin:6px 0 20px;font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.tt-info h4{margin:6px 0 4px;font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
 .tt-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.14)}
 .tt-meta div{padding:12px 12px 14px 0;border-bottom:1px solid rgba(255,255,255,.14)}
 .tt-meta div:last-child{grid-column:1/-1}
@@ -1118,24 +1118,24 @@ body.paging #desk{transform:none;opacity:.55}
 .tt-sub{margin:26px 0 10px;font-size:13px;font-weight:600;color:rgba(255,255,255,.85)}
 .tt-sub small{margin-left:8px;font-size:12px;font-weight:400;color:rgba(255,255,255,.45)}
 .vr-works{display:grid;gap:28px}
-.tt-outfits{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:8px}
+.tt-outfits{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:8px;flex:1;min-height:0}
 .tt-outfits button{display:flex;flex-direction:column;text-align:left;padding:0 0 10px;background:rgba(255,255,255,.05);border:1px solid transparent;color:#F2F2F2;cursor:pointer;font:inherit;transition:background .2s,border-color .2s}
 .tt-outfits button:hover{background:rgba(255,255,255,.09)}
 .tt-outfits button.on{border-color:var(--acid);background:rgba(91,157,255,.1)}
-.tt-outfits img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 9%;background:#0F1119;margin-bottom:9px}
-.tt-outfits[style*="--n:2"] img{aspect-ratio:4/3}
+.tt-outfits img{display:block;width:100%;flex:1;min-height:0;object-fit:cover;object-position:50% 30%;background:#0F1119;margin-bottom:9px}
 .tt-outfits b{padding:0 10px;font-size:14px;font-weight:600}
 .tt-outfits em{padding:2px 10px 0;font-style:normal;font-size:11.5px;color:rgba(255,255,255,.5);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tt-note{grid-column:1/-1;padding:24px 30px 28px;border-top:1px solid rgba(255,255,255,.12)}
+.tt-note{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;padding:26px 30px 28px;border-top:1px solid rgba(255,255,255,.12)}
 .tt-note .tt-sub{margin-top:0}
 .tt-desc{max-width:72ch;font-size:14.5px;line-height:1.8;color:rgba(255,255,255,.82);word-break:keep-all}
-.tt-credit{margin-top:auto;padding-top:24px;font-size:12px;line-height:1.7;color:rgba(255,255,255,.42);word-break:keep-all}
+.tt-credit{padding-top:16px;font-size:12px;line-height:1.7;color:rgba(255,255,255,.42);word-break:keep-all}
 @media (max-width:900px){
   .vr-work{grid-template-columns:1fr}
   .tt-stage{aspect-ratio:3/4;min-height:0;border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}
   .tt-info{padding:22px 18px 22px}
   .tt-info h4{font-size:24px}
-  .tt-note{padding:20px 18px 22px}
+  .tt-note{grid-template-columns:1fr;gap:22px;padding:20px 18px 22px}
+  .tt-outfits img{flex:none;aspect-ratio:4/3}
 }
 .vr-empty{margin-top:0;padding:56px 24px;border:1px dashed rgba(255,255,255,.18);text-align:center;font-size:15px;color:rgba(255,255,255,.55)}
 .cs-quote{font-family:var(--kr);font-size:clamp(24px,3.2vw,40px);font-weight:700;line-height:1.4;letter-spacing:-.03em;color:#fff}
@@ -1809,19 +1809,23 @@ function vrWork(w, i){
     <div class="tt-info">
       <span class="tt-no">Work ${String(i + 1).padStart(2, "0")}</span>
       <h4>${w.title}</h4>
-      <dl class="tt-meta">
-        <div><dt>날짜</dt><dd>${w.date}</dd></div>
-        <div><dt>베이스</dt><dd>${w.base}</dd></div>
-        <div><dt>툴</dt><dd>${w.tools}</dd></div>
-      </dl>
       <p class="tt-sub">의상 <small>누르면 바로 갈아입어요</small></p>
       <div class="tt-outfits" style="--n:${Math.max(2, w.outfits.length)}">${w.outfits.map((o, k) =>
         `<button data-o="${o.k}"${k ? "" : ' class="on"'}><img src="assets/vr/${w.id}/${o.k}/s/00.jpg" alt="" loading="lazy"><b>${o.n}</b><em>${o.a}</em></button>`).join("")}</div>
-      <p class="tt-credit">Unity에서 5도씩 돌려 찍은 72장을 이어 붙인 화면입니다.<br>사용 에셋 · ${w.credit}</p>
     </div>
     <div class="tt-note">
-      <p class="tt-sub">작업</p>
-      <p class="tt-desc">${w.desc}</p>
+      <div>
+        <p class="tt-sub">작업</p>
+        <p class="tt-desc">${w.desc}</p>
+      </div>
+      <div>
+        <dl class="tt-meta">
+          <div><dt>날짜</dt><dd>${w.date}</dd></div>
+          <div><dt>베이스</dt><dd>${w.base}</dd></div>
+          <div><dt>툴</dt><dd>${w.tools}</dd></div>
+        </dl>
+        <p class="tt-credit">Unity에서 5도씩 돌려 찍은 72장을 이어 붙인 화면입니다.<br>사용 에셋 · ${w.credit}</p>
+      </div>
     </div>
   </div>`;
 }
