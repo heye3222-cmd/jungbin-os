@@ -1117,11 +1117,13 @@ body.paging #desk{transform:none;opacity:.55}
 .tt-meta dd{margin-top:5px;font-size:13.5px;line-height:1.5}
 .tt-sub{margin:26px 0 10px;font-size:13px;font-weight:600;color:rgba(255,255,255,.85)}
 .tt-sub small{margin-left:8px;font-size:12px;font-weight:400;color:rgba(255,255,255,.45)}
-.tt-outfits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vr-works{display:grid;gap:28px}
+.tt-outfits{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:8px}
 .tt-outfits button{display:flex;flex-direction:column;text-align:left;padding:0 0 10px;background:rgba(255,255,255,.05);border:1px solid transparent;color:#F2F2F2;cursor:pointer;font:inherit;transition:background .2s,border-color .2s}
 .tt-outfits button:hover{background:rgba(255,255,255,.09)}
 .tt-outfits button.on{border-color:var(--acid);background:rgba(91,157,255,.1)}
-.tt-outfits img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 9%;background:#0F1119;margin-bottom:9px}
+.tt-outfits img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 9%;background:#0F1119;margin-bottom:9px}
+.tt-outfits[style*="--n:2"] img{aspect-ratio:4/3}
 .tt-outfits b{padding:0 10px;font-size:14px;font-weight:600}
 .tt-outfits em{padding:2px 10px 0;font-style:normal;font-size:11.5px;color:rgba(255,255,255,.5);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tt-desc{font-size:14.5px;line-height:1.8;color:rgba(255,255,255,.82);word-break:keep-all}
@@ -1769,6 +1771,51 @@ const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/"/g,"
 const csFig = x => { const n = NOTES[x.src.split("/").pop()] || {};
   const hov = x.refs ? `<span class="cs-hov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span class="h-pc">클릭해서 자세히 보기</span><span class="h-tc">눌러서 자세히 보기</span></span>` : "";
   return `<figure class="cs-fig rv"><div class="cs-im"><img src="${x.src}" alt="${esc(x.t)}" loading="lazy" data-zoom="${x.src}" data-title="${esc(x.vt || x.l)}" data-what="${esc(n.what || "")}" data-concept="${esc(n.concept || x.c || "")}" data-desc="${esc(n.desc || x.d || x.t)}" data-refs="${esc(JSON.stringify(n.refs || []))}" data-meta="${esc(JSON.stringify(x.meta || []))}">${hov}</div><figcaption><b>${x.l}</b><span>${x.t}</span></figcaption></figure>`; };
+/* VRChat commission works: each one is a 72-frame turntable per outfit (assets/vr/<id>/<outfit>/NN.jpg) */
+const VR_WORKS = [
+  { id:"yukiru", title:"커미션 01", date:"2025.06", base:"시나노", tools:"Unity, lilToon, Modular Avatar",
+    outfits:[{k:"base", n:"기본복장", a:"City Noir"}, {k:"shirt", n:"셔츠", a:"DAx2"}],
+    desc:"시나노 베이스에 의상을 입히고, 메뉴에서 기본복장과 셔츠로 바꿔 입을 수 있게 만들었습니다. 헤어는 WolfFloat로 교체했습니다. 의상마다 힐 높이나 골반 같은 몸 쉐이프키 값을 따로 맞췄고, 셔츠 의상의 안경 렌즈에는 Crystal Shader를 적용했습니다. 앉기나 눕기처럼 자세를 바꾸는 기믹도 넣었습니다.",
+    credit:"시나노, City Noir (Eliya Workshop), DAx2 (Glitch_Ganger), WolfFloat (Pirouette)" },
+  { id:"backdo", title:"커미션 02", date:"2025.08", base:"시나노", tools:"Unity, lilToon, Modular Avatar",
+    outfits:[{k:"hood", n:"후드", a:"NoemHoodie"}, {k:"swan", n:"화이트 스완", a:"White Swan"}],
+    desc:"시나노 베이스에 의상을 입히고 메뉴에서 갈아입을 수 있게 구성했습니다. 헤어는 프린세스로즈로 바꾸고 Sakura Crystal 헤어핀을 달았어요. 의상마다 팔과 팔꿈치 쉐이프키를 따로 줄였고, 화이트 스완에는 힐 쉐이프키도 넣었습니다.",
+    credit:"시나노, NoemHoodie, White Swan (BoutiqueSerina), プリンセスローズ (きりはら製作所), Sakura Crystal, リボンサンダル (マシュマロマンション)" },
+  { id:"dragon", title:"커미션 03", date:"2026.04", base:"시나노", tools:"Unity, lilToon, Modular Avatar",
+    outfits:[{k:"office", n:"오피스룩", a:"City Noir"}, {k:"hoodie", n:"후드티", a:"NoemHoodie"}],
+    desc:"시나노 베이스에 의상을 입히고, 메뉴로 오피스룩과 후드티를 오갈 수 있게 했습니다. 헤어는 MushroomHush를 썼습니다. 오피스룩은 힐 높이와 허리 쉐이프키를, 후드티는 팔꿈치 쉐이프키를 맞춰 두었어요.",
+    credit:"시나노, City Noir (Eliya Workshop), NoemHoodie, MushroomHush (dakang)" }
+];
+function vrWork(w, i){
+  return `<div class="vr-work rv" data-tt="${w.id}">
+    <div class="tt-stage" tabindex="0" aria-label="드래그하거나 화살표 키로 돌려 보기">
+      <canvas></canvas>
+      <div class="tt-load"><b><i></i></b><span>0 / 72</span></div>
+      <div class="tt-tools">
+        <button data-tt-play class="on" aria-label="자동 회전 멈추기"><svg viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg></button>
+        <button data-tt-zoom aria-label="확대"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></button>
+      </div>
+      <p class="tt-hint">드래그해서 돌려 보기 · 더블클릭으로 확대</p>
+      <div class="tt-bar"><i></i></div>
+      <span class="tt-deg">0°</span>
+    </div>
+    <div class="tt-info">
+      <span class="tt-no">Work ${String(i + 1).padStart(2, "0")}</span>
+      <h4>${w.title}</h4>
+      <dl class="tt-meta">
+        <div><dt>날짜</dt><dd>${w.date}</dd></div>
+        <div><dt>베이스</dt><dd>${w.base}</dd></div>
+        <div><dt>툴</dt><dd>${w.tools}</dd></div>
+      </dl>
+      <p class="tt-sub">의상 <small>누르면 바로 갈아입어요</small></p>
+      <div class="tt-outfits" style="--n:${Math.max(2, w.outfits.length)}">${w.outfits.map((o, k) =>
+        `<button data-o="${o.k}"${k ? "" : ' class="on"'}><img src="assets/vr/${w.id}/${o.k}/s/00.jpg" alt="" loading="lazy"><b>${o.n}</b><em>${o.a}</em></button>`).join("")}</div>
+      <p class="tt-sub">작업</p>
+      <p class="tt-desc">${w.desc}</p>
+      <p class="tt-credit">Unity에서 5도씩 돌려 찍은 72장을 이어 붙인 화면입니다.<br>사용 에셋 · ${w.credit}</p>
+    </div>
+  </div>`;
+}
 function caseVR(){
   // same shape as the PFA part: number, big title, subtitle, one line, info row, then text blocks
   return `<article class="cs"><div class="cs-in">
@@ -1801,36 +1848,7 @@ function caseVR(){
       </div>
       <div class="cs-full rv">
         <h3 class="cs-sub">작업물</h3>
-        <div class="vr-work rv" data-tt="yukiru">
-          <div class="tt-stage" tabindex="0" aria-label="드래그하거나 화살표 키로 돌려 보기">
-            <canvas></canvas>
-            <div class="tt-load"><b><i></i></b><span>0 / 72</span></div>
-            <div class="tt-tools">
-              <button data-tt-play class="on" aria-label="자동 회전 멈추기"><svg viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg></button>
-              <button data-tt-zoom aria-label="확대"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></button>
-            </div>
-            <p class="tt-hint">드래그해서 돌려 보기 · 더블클릭으로 확대</p>
-            <div class="tt-bar"><i></i></div>
-            <span class="tt-deg">0°</span>
-          </div>
-          <div class="tt-info">
-            <span class="tt-no">Work 01</span>
-            <h4>커미션 01</h4>
-            <dl class="tt-meta">
-              <div><dt>날짜</dt><dd>2025.06</dd></div>
-              <div><dt>베이스</dt><dd>시나노</dd></div>
-              <div><dt>툴</dt><dd>Unity, lilToon, Modular Avatar</dd></div>
-            </dl>
-            <p class="tt-sub">의상 <small>누르면 바로 갈아입어요</small></p>
-            <div class="tt-outfits">
-              <button data-o="base" class="on"><img src="assets/vr/yukiru/base/s/00.jpg" alt="" loading="lazy"><b>기본복장</b><em>City Noir</em></button>
-              <button data-o="shirt"><img src="assets/vr/yukiru/shirt/s/00.jpg" alt="" loading="lazy"><b>셔츠</b><em>DAx2</em></button>
-            </div>
-            <p class="tt-sub">작업</p>
-            <p class="tt-desc">시나노 베이스에 의상을 입히고, 메뉴에서 기본복장과 셔츠로 바꿔 입을 수 있게 만들었습니다. 헤어는 WolfFloat로 교체했습니다. 의상마다 힐 높이나 골반 같은 몸 쉐이프키 값을 따로 맞췄고, 셔츠 의상의 안경 렌즈에는 Crystal Shader를 적용했습니다. 앉기나 눕기처럼 자세를 바꾸는 기믹도 넣었습니다.</p>
-            <p class="tt-credit">Unity에서 5도씩 돌려 찍은 72장을 이어 붙인 화면입니다.<br>사용 에셋 · 시나노, City Noir (Eliya Workshop), DAx2 (Glitch_Ganger), WolfFloat (Pirouette)</p>
-          </div>
-        </div>
+        <div class="vr-works">${VR_WORKS.map(vrWork).join("")}</div>
       </div>
     </section>
 
@@ -2738,7 +2756,7 @@ function render(it){
   setTimeout(()=>{ if (!page.querySelector(".rv.in")) page.querySelectorAll(".rv").forEach(el=>{ el.style.transition = "none"; el.classList.add("in"); }); }, 1400);
 }
 /* 360° turntable: N pre-rendered frames per outfit, drawn on a canvas */
-const TT = { yukiru: { n: 72, outfits: ["base","shirt"] } };
+const TT = Object.fromEntries(VR_WORKS.map(w => [w.id, { n: 72, outfits: w.outfits.map(o => o.k) }]));
 function initTurntable(el){
   const cfg = TT[el.dataset.tt]; if (!cfg) return;
   const N = cfg.n, root = `assets/vr/${el.dataset.tt}/`;
