@@ -1812,7 +1812,7 @@ function vrWork(w, i){
       <canvas></canvas>
       <div class="tt-load"><b><i></i></b><span>0 / 72</span></div>
       <div class="tt-tools">
-        <button data-tt-play class="on" aria-label="자동 회전 멈추기"><svg viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg></button>
+        <button data-tt-play aria-label="자동 회전"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>
         <button data-tt-zoom aria-label="확대"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></button>
       </div>
       <p class="tt-tag">베이스 모델 · ${w.base} 원본</p>
@@ -2796,7 +2796,7 @@ function initTurntable(el){
   // "@slug" = the untouched base avatar, shared by every work on that base
   const url = (o, i, hi) => (o[0] === "@" ? `assets/vr/${o.slice(1)}/base/` : root + o + "/") + (hi ? "" : "s/") + pad(i) + ".jpg";
   const sets = {}, hiCache = {};
-  let outfit = cfg.outfits[0], f = 0, zoom = 1, panY = 0, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, visible = false, last = 0;
+  let outfit = cfg.outfits[0], f = 0, zoom = 1, panY = 0, playing = false, visible = false, last = 0;
   // every 9th frame first so turning works early, then the rest fill in
   const order = []; [9, 3, 1].forEach(st => { for (let i = 0; i < N; i += st) if (!order.includes(i)) order.push(i); });
   function load(o){
@@ -2915,7 +2915,7 @@ function initTurntable(el){
       if (sc && sc !== document.body) sc.scrollTop += dy; else scrollBy(0, dy);
     }
   };
-  // slow auto-turn while on screen, until someone grabs it
+  // slow auto-turn only after the play button is pressed
   function tick(t){
     if (!el.isConnected) return;
     if (playing && visible && !drag && t - last > 70 && sets[outfit].ready >= N / 3){ last = t; setFrame(f + 1); }
