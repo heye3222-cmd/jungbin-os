@@ -1843,7 +1843,12 @@ const VR_WORKS = [
   { id:"nam", title:"커미션 05", date:"2026.11", base:"시나노", tools:"Unity, lilToon, Modular Avatar",
     outfits:[{k:"dress", n:"드레스", a:"Shirring Dress"}, {k:"suit", n:"정장", a:"♥SCORPIO♥"}],
     desc:"보라색 그라데이션이 들어간 긴 웨이브 헤어에 블랙 의상을 맞춘 성숙한 분위기가 콘셉트입니다. 드레스는 검은 미니 원피스 위에 비치는 흰 셔츠를 묶어 걸치고 초커로 마무리했어요. 정장은 하트 단추가 달린 더블 재킷과 미니스커트, 플랫폼 힐로 시크하게 맞췄습니다.",
-    credit:"시나노, Shirring Dress (relee), ♥SCORPIO♥ (ピンク♡プリン), Kiriri hair (hamanosis), Stellar Hairpin, hav_choker, 四つ葉パンプス (ヤツメマート)" }
+    credit:"시나노, Shirring Dress (relee), ♥SCORPIO♥ (ピンク♡プリン), Kiriri hair (hamanosis), Stellar Hairpin, hav_choker, 四つ葉パンプス (ヤツメマート)" },
+  { id:"cinnabon", title:"내 아바타 · 시나번", date:"2025.03", base:"시나노", tools:"Unity, lilToon, Modular Avatar", own:true,
+    outfits:[{k:"capmas", n:"캠퍼스", a:"Campus Rebel"}, {k:"tights", n:"쫄쫄이", a:"Kitty Comfy"}, {k:"dazzling", n:"Dazzling", a:"Dazzling"},
+             {k:"shirt", n:"셔츠", a:"DAx2"}],
+    desc:"주황빛 단발에 강아지 귀와 크림색 꼬리, 파란 선바이저를 단 제 아바타예요. 캠퍼스는 노란 야구 점퍼와 찢어진 청바지로 캐주얼하게, 쫄쫄이는 검은 트레이닝복으로 편하게 입혔어요. Dazzling은 퍼프 소매 블라우스에 흰 플리츠스커트로 귀엽게, 셔츠는 흰 셔츠에 넥타이와 검은 바지로 단정하게 맞춘 버전입니다.",
+    credit:"시나노, Campus Rebel (ILE'S SHOP), Kitty Comfy (fimitiki_shop), Dazzling (! BunnyHugs !), DAx2 (Glitch_Ganger), Mamehinata (MOCHIYAMA), bosabosa bob (mochipun), ChokerCollar (0001cacao)" }
 ];
 // worlds: walk-through of the real scene (assets/vr/<id>/ = world.json + world.bin + textures + lightmaps, exported from Unity)
 const WORLDS = [
@@ -1905,10 +1910,10 @@ function vrWork(w, i){
       <span class="tt-deg">0°</span>
     </div>
     <div class="tt-info">
-      <span class="tt-no">Work ${String(i + 1).padStart(2, "0")}</span>
+      <span class="tt-no">${w.own ? "My Avatar" : `Work ${String(i + 1).padStart(2, "0")}`}</span>
       <h4>${w.title}</h4>
       <p class="tt-sub">의상 <small>누르면 바로 갈아입어요</small></p>
-      <div class="tt-outfits" style="--n:${Math.max(2, w.outfits.length)}">${w.outfits.map((o, k) =>
+      <div class="tt-outfits" style="--n:${w.outfits.length === 3 || w.outfits.length > 4 ? 3 : 2}">${w.outfits.map((o, k) =>
         `<button data-o="${o.k}"${k ? "" : ' class="on"'}><img src="assets/vr/${w.id}/${o.k}/s/00.jpg" alt="" loading="lazy"><b>의상 ${k + 1}</b><em>${o.a}</em></button>`).join("")}</div>
     </div>
     <div class="tt-note">
@@ -1932,11 +1937,11 @@ function caseVR(){
   return `<article class="cs"><div class="cs-in">
     <section class="cs-sec cs-first" id="cs-vr">
       <div class="cs-h">02<b>VRChat</b></div>
-      <div class="pfa-name rv"><b>VRChat</b><em>유니티 모델링</em><p>2024년부터 2026년까지 맡은 VRChat 아바타 커미션과 월드를 모았습니다.</p></div>
+      <div class="pfa-name rv"><b>VRChat</b><em>유니티 모델링</em><p>2024년부터 2026년까지 맡은 VRChat 아바타 커미션과 제 아바타, 월드를 모았습니다.</p></div>
       <dl class="pfa-meta cs-info rv">
         <div><dt>기간</dt><dd>2024 – 2026</dd></div>
-        <div><dt>형태</dt><dd>고객 커미션</dd></div>
-        <div><dt>작업</dt><dd>아바타 ${VR_WORKS.length}, 월드 ${WORLDS.length}</dd></div>
+        <div><dt>형태</dt><dd>고객 커미션, 개인 작업</dd></div>
+        <div><dt>작업</dt><dd>커미션 ${VR_WORKS.filter(w => !w.own).length}, 내 아바타 ${VR_WORKS.filter(w => w.own).length}, 월드 ${WORLDS.length}</dd></div>
         <div><dt>툴</dt><dd>Unity (주), Blender, Photoshop</dd></div>
       </dl>
       <div class="cs-full rv">
@@ -2047,7 +2052,7 @@ function caseP1(){
         <p class="cs-txt">평소엔 잘 들춰보지 않던 ‘안전’이란 것이, 불을 비추면 잘 드러난다는 의미를 가진 포스터입니다. 같은 장면을 8초 모션포스터로도 만들어 AR 전시에 사용했습니다.</p></div>
       <div class="cs-full cs-g2 cs-posters">
         ${csFig(Object.assign({}, posters.find(x=>x.n==="PFA_poster.jpg"), {l:"UNDER LIGHT", t:"포스터", vt:"UNDER LIGHT", meta:["포스터","594×841mm"], c:"평소엔 잘 들춰보지 않던 ‘안전’이란 것이, 불을 비추면 잘 드러난다는 의미를 가진 포스터입니다.", d:"빛과 그림자로 읽히는 포스터. 같은 장면을 8초 모션포스터로도 만들어 AR 전시에 사용했습니다."}))}
-        <figure class="cs-fig rv"><video src="assets/p1/poster/motion_poster.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>UNDER LIGHT MOTION</b><span>8초 모션포스터 (AR 전시용)</span></figcaption></figure>
+        <figure class="cs-fig rv"><video data-src="assets/p1/poster/motion_poster.mp4" muted loop playsinline preload="none"></video><figcaption><b>UNDER LIGHT MOTION</b><span>8초 모션포스터 (AR 전시용)</span></figcaption></figure>
       </div>
     </section>
 
@@ -2861,6 +2866,10 @@ function render(it){
   const em = page.querySelector("[data-empty]");
   if (em) em.onclick = ()=>{ toast("비울 수 없어요 — 이것도 나임"); ICONS.trash.classList.remove("wiggle"); void ICONS.trash.offsetWidth; ICONS.trash.classList.add("wiggle"); };
   page.querySelectorAll("[data-tt]").forEach(initTurntable);
+  // videos load and play only while they are on screen
+  page.querySelectorAll("video[data-src]").forEach(v => onScreen(v, main, 0, on => {
+    if (on){ if (!v.getAttribute("src")) v.src = v.dataset.src; v.play().catch(() => {}); } else if (v.getAttribute("src")) v.pause();
+  }));
   page.querySelectorAll("[data-world]").forEach(el => el.querySelector("[data-wd-enter]").onclick = () => enterWorld(el.dataset.world));
   if (io) io.disconnect();
   if (!("IntersectionObserver" in window)){ page.querySelectorAll(".rv").forEach(el=>el.classList.add("in")); return; }
@@ -2868,6 +2877,19 @@ function render(it){
   page.querySelectorAll(".rv").forEach((el,i)=>{ el.style.transitionDelay = Math.min(i,6)*60+"ms"; io.observe(el); });
   // safety net: if scroll-reveal never fires (throttled tab / odd browser), just show everything
   setTimeout(()=>{ if (!page.querySelector(".rv.in")) page.querySelectorAll(".rv").forEach(el=>{ el.style.transition = "none"; el.classList.add("in"); }); }, 1400);
+}
+/* calls fn(true/false) when el comes within `margin` px of its scroll box (IntersectionObserver, plus a slow position check as backup) */
+function onScreen(el, root, margin, fn){
+  let st = null;
+  const set = v => { if (v !== st){ st = v; fn(v); } };
+  const check = () => {
+    if (!el.isConnected){ clearInterval(tm); return; }
+    const r = el.getBoundingClientRect(), b = root ? root.getBoundingClientRect() : { top: 0, bottom: innerHeight };
+    if (r.height) set(r.bottom > b.top - margin && r.top < b.bottom + margin);
+  };
+  const tm = setInterval(check, 700);
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => set(e.isIntersecting)), { root, rootMargin: margin + "px 0px" }).observe(el);
+  check();
 }
 /* 360° turntable: N pre-rendered frames per outfit, drawn on a canvas */
 const TT = Object.fromEntries(VR_WORKS.map(w => [w.id, { n: 72, outfits: w.outfits.map(o => o.k) }]));
@@ -2878,7 +2900,8 @@ function initTurntable(el){
   const loadBox = stage.querySelector(".tt-load"), loadBar = loadBox.querySelector("i"), loadTxt = loadBox.querySelector("span");
   const barDot = stage.querySelector(".tt-bar i"), degTxt = stage.querySelector(".tt-deg");
   const playBtn = stage.querySelector("[data-tt-play]"), zoomBtn = stage.querySelector("[data-tt-zoom]");
-  const small = Math.min(innerWidth, screen.width || innerWidth) < 700;     // phones start with the 600px set
+  // the 600×900 set is enough unless the stage is drawn taller than ~1000 device pixels
+  const small = () => stage.getBoundingClientRect().height * Math.min(devicePixelRatio || 1, 2.5) < 1000;
   const pad = i => String(i).padStart(2, "0");
   // "@slug" = the untouched base avatar, shared by every work on that base
   const url = (o, i, hi) => (o[0] === "@" ? `assets/vr/${o.slice(1)}/base/` : root + o + "/") + (hi ? "" : "s/") + pad(i) + ".jpg";
@@ -2888,19 +2911,19 @@ function initTurntable(el){
   const order = []; [9, 3, 1].forEach(st => { for (let i = 0; i < N; i += st) if (!order.includes(i)) order.push(i); });
   function load(o){
     if (sets[o]) return sets[o];
-    const s = sets[o] = { imgs: new Array(N), ready: 0 };
+    const s = sets[o] = { imgs: new Array(N), ready: 0, hi: !small() };
     let k = 0;
     const next = () => { if (k >= order.length) return; const i = order[k++], im = new Image();
       im.decoding = "async";
       im.onload = () => { s.imgs[i] = im; s.ready++; if (o === outfit){ progress(); if (i === f || s.ready === 1) draw(); } next(); };
       im.onerror = () => { s.ready++; next(); };
-      im.src = url(o, i, !small); };
+      im.src = url(o, i, s.hi); };
     for (let c = 0; c < 6; c++) next();
     return s;
   }
   function frameImg(i){
-    const s = sets[outfit];
-    if (zoom > 1 && small){                          // zoomed on a phone: fetch the full-size frame
+    const s = sets[outfit]; if (!s) return null;
+    if (zoom > 1 && !s.hi){                          // zoomed: fetch the full-size frame
       const key = outfit + i, h = hiCache[key];
       if (h && h.complete && h.naturalWidth) return h;
       if (!h){ const im = hiCache[key] = new Image(); im.onload = () => { if (key === outfit + f) draw(); }; im.src = url(outfit, i, true); }
@@ -2912,7 +2935,7 @@ function initTurntable(el){
     return null;
   }
   function progress(){
-    const s = sets[outfit];
+    const s = sets[outfit]; if (!s) return;
     loadBar.style.width = (s.ready / N * 100) + "%";
     loadTxt.textContent = `${s.ready} / ${N}`;
     loadBox.classList.toggle("done", s.ready >= N);
@@ -2981,7 +3004,7 @@ function initTurntable(el){
   let work = outfit;                                 // the outfit to return to from the base model
   function show(o){
     if (o === outfit) return;
-    outfit = o; load(o);
+    outfit = o; load(o);   // also starts the first load if the card was never scrolled to
     const isBase = o[0] === "@";
     if (!isBase) work = o;
     el.querySelectorAll("[data-o]").forEach(x => x.classList.toggle("on", x.dataset.o === o));
@@ -3005,14 +3028,16 @@ function initTurntable(el){
   // slow auto-turn only after the play button is pressed
   function tick(t){
     if (!el.isConnected) return;
-    if (playing && visible && !drag && t - last > 70 && sets[outfit].ready >= N / 3){ last = t; setFrame(f + 1); }
+    if (playing && visible && !drag && t - last > 70 && sets[outfit] && sets[outfit].ready >= N / 3){ last = t; setFrame(f + 1); }
     requestAnimationFrame(tick);
   }
   if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => visible = e.isIntersecting), { root: null, threshold: .25 }).observe(stage);
   else visible = true;
   if ("ResizeObserver" in window) new ResizeObserver(size).observe(stage); else addEventListener("resize", size);
   if (matchMedia("(pointer: coarse)").matches) stage.querySelector(".tt-hint").textContent = "옆으로 밀어서 돌려 보기 · 두 번 탭해서 확대";
-  load(outfit); setPlay(playing); size(); progress(); requestAnimationFrame(tick);
+  setPlay(playing); size(); progress(); requestAnimationFrame(tick);
+  let started = false;
+  onScreen(stage, el.closest(".w-main"), 700, near => { if (near && !started){ started = true; load(outfit); progress(); draw(); } });
 }
 /* world walk-through: the Unity scene's meshes + baked lightmaps drawn with WebGL, WASD / touch stick, walkable grid for collision */
 function enterWorld(id){
