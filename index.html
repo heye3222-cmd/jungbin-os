@@ -1128,6 +1128,13 @@ body.paging #desk{transform:none;opacity:.55}
 .tt-note{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;padding:26px 30px 28px;border-top:1px solid rgba(255,255,255,.12)}
 .tt-note .tt-sub{margin-top:0}
 .tt-desc{max-width:72ch;font-size:14.5px;line-height:1.8;color:rgba(255,255,255,.82);word-break:keep-all}
+.tt-base{display:inline-flex;align-items:baseline;gap:8px;padding:0;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.tt-base b{font-weight:600;color:var(--acid);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.tt-base span{font-size:11.5px;color:rgba(255,255,255,.5);transition:color .2s}
+.tt-base:hover span,.tt-base[aria-pressed="true"] span{color:var(--acid)}
+.tt-tag{position:absolute;left:14px;top:14px;padding:6px 10px;background:var(--acid);color:#0B0D14;font-size:12px;font-weight:600;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s;pointer-events:none}
+.tt-stage.base .tt-tag{opacity:1;transform:none}
+.tt-stage.base .tt-load{top:52px}
 .tt-credit{padding-top:16px;font-size:12px;line-height:1.7;color:rgba(255,255,255,.42);word-break:keep-all}
 @media (max-width:900px){
   .vr-work{grid-template-columns:1fr}
@@ -1797,6 +1804,8 @@ const VR_WORKS = [
     desc:"보라색 그라데이션이 들어간 긴 웨이브 헤어에 블랙 의상을 맞춘 성숙한 분위기가 콘셉트입니다. 드레스는 검은 미니 원피스 위에 비치는 흰 셔츠를 묶어 걸치고 초커로 마무리했어요. 정장은 하트 단추가 달린 더블 재킷과 미니스커트, 플랫폼 힐로 시크하게 맞췄습니다.",
     credit:"시나노, Shirring Dress (relee), ♥SCORPIO♥ (ピンク♡プリン), Kiriri hair (hamanosis), Stellar Hairpin, hav_choker, 四つ葉パンプス (ヤツメマート)" }
 ];
+// base avatars with their own turntable (assets/vr/<slug>/base/)
+const BASES = { "시나노": "shinano" };
 function vrWork(w, i){
   return `<div class="vr-work rv" data-tt="${w.id}">
     <div class="tt-stage" tabindex="0" aria-label="드래그하거나 화살표 키로 돌려 보기">
@@ -1806,6 +1815,7 @@ function vrWork(w, i){
         <button data-tt-play class="on" aria-label="자동 회전 멈추기"><svg viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg></button>
         <button data-tt-zoom aria-label="확대"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></button>
       </div>
+      <p class="tt-tag">베이스 모델 · ${w.base} 원본</p>
       <p class="tt-hint">드래그해서 돌려 보기 · 더블클릭으로 확대</p>
       <div class="tt-bar"><i></i></div>
       <span class="tt-deg">0°</span>
@@ -1825,7 +1835,7 @@ function vrWork(w, i){
       <div>
         <dl class="tt-meta">
           <div><dt>날짜</dt><dd>${w.date}</dd></div>
-          <div><dt>베이스</dt><dd>${w.base}</dd></div>
+          <div><dt>베이스</dt><dd>${BASES[w.base] ? `<button class="tt-base" data-base="${BASES[w.base]}" aria-pressed="false"><b>${w.base}</b><span>원본 모델 보기</span></button>` : w.base}</dd></div>
           <div><dt>툴</dt><dd>${w.tools}</dd></div>
         </dl>
         <p class="tt-credit">Unity에서 5도씩 돌려 찍은 72장을 이어 붙인 화면입니다.<br>사용 에셋 · ${w.credit}</p>
@@ -2783,7 +2793,8 @@ function initTurntable(el){
   const playBtn = stage.querySelector("[data-tt-play]"), zoomBtn = stage.querySelector("[data-tt-zoom]");
   const small = Math.min(innerWidth, screen.width || innerWidth) < 700;     // phones start with the 600px set
   const pad = i => String(i).padStart(2, "0");
-  const url = (o, i, hi) => root + o + "/" + (hi ? "" : "s/") + pad(i) + ".jpg";
+  // "@slug" = the untouched base avatar, shared by every work on that base
+  const url = (o, i, hi) => (o[0] === "@" ? `assets/vr/${o.slice(1)}/base/` : root + o + "/") + (hi ? "" : "s/") + pad(i) + ".jpg";
   const sets = {}, hiCache = {};
   let outfit = cfg.outfits[0], f = 0, zoom = 1, panY = 0, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, visible = false, last = 0;
   // every 9th frame first so turning works early, then the rest fill in
@@ -2879,12 +2890,31 @@ function initTurntable(el){
   });
   playBtn.onclick = () => { used(); setPlay(!playing); };
   zoomBtn.onclick = () => { used(); setZoom(zoom > 1 ? 1 : 2.4, stage.clientHeight * .3); };
-  el.querySelectorAll("[data-o]").forEach(b => b.onclick = () => {
-    if (b.dataset.o === outfit) return;
-    outfit = b.dataset.o; load(outfit);
-    el.querySelectorAll("[data-o]").forEach(x => x.classList.toggle("on", x === b));
+  const baseBtn = el.querySelector("[data-base]");
+  let work = outfit;                                 // the outfit to return to from the base model
+  function show(o){
+    if (o === outfit) return;
+    outfit = o; load(o);
+    const isBase = o[0] === "@";
+    if (!isBase) work = o;
+    el.querySelectorAll("[data-o]").forEach(x => x.classList.toggle("on", x.dataset.o === o));
+    stage.classList.toggle("base", isBase);
+    if (baseBtn){ baseBtn.setAttribute("aria-pressed", isBase); baseBtn.querySelector("span").textContent = isBase ? "작업본으로 돌아가기" : "원본 모델 보기"; }
     progress(); draw();
-  });
+  }
+  el.querySelectorAll("[data-o]").forEach(b => b.onclick = () => show(b.dataset.o));
+  if (baseBtn) baseBtn.onclick = () => {
+    show(outfit[0] === "@" ? work : "@" + baseBtn.dataset.base);
+    // the stage sits above the info row: scroll its window pane so the whole stage shows
+    let sc = stage.parentElement;
+    while (sc && sc !== document.body && !(sc.scrollHeight > sc.clientHeight && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+    const r = stage.getBoundingClientRect();
+    const box = sc && sc !== document.body ? sc.getBoundingClientRect() : { top: 0, bottom: innerHeight };
+    if (r.top < box.top || r.bottom > box.bottom){
+      const dy = r.top - box.top - Math.max(8, (box.bottom - box.top - r.height) / 2);
+      if (sc && sc !== document.body) sc.scrollTop += dy; else scrollBy(0, dy);
+    }
+  };
   // slow auto-turn while on screen, until someone grabs it
   function tick(t){
     if (!el.isConnected) return;
