@@ -1015,6 +1015,8 @@ body.paging #desk{transform:none;opacity:.55}
 .cs-card p{margin-top:10px;font-size:14px;line-height:1.75;color:rgba(255,255,255,.75)}
 .cs-sub{display:flex;align-items:baseline;gap:14px;margin:8px 0 16px;font-size:15px;font-weight:600}
 .cs-sub span{font-size:13px;font-weight:400;color:rgba(255,255,255,.45)}
+.pfa-plan.pfa-one{grid-template-columns:minmax(0,1fr)!important}
+.pfa-one p{max-width:64ch}
 .cs-sub::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.1)}
 .cs-stack{display:grid;gap:28px}
 .cs-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
@@ -1081,6 +1083,13 @@ body.paging #desk{transform:none;opacity:.55}
 .vr-flow i{font-style:normal;font-size:12.5px;font-weight:600;color:var(--acid)}
 .vr-flow li:last-child i{color:rgba(255,255,255,.8)}
 .vr-flow b{display:block;margin-top:6px;font-size:15px;font-weight:700;letter-spacing:-.02em;line-height:1.4;color:#fff;word-break:keep-all}
+.vr-flow p{margin-top:6px;font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.62);word-break:keep-all}
+.vr-flow li:last-child p{color:rgba(255,255,255,.88)}
+.vr-flow li{justify-content:flex-start!important}
+.tt-meta div.tt-wide,.tt-meta div:last-child{grid-column:1/-1}
+.tt-tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tt-tags li{display:inline-flex;align-items:baseline;gap:6px;padding:4px 9px;border:1px solid rgba(255,255,255,.14);font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.85)}
+.tt-tags small{font-size:11px;color:rgba(255,255,255,.45)}
 @media (max-width:900px){
   /* narrow screens: the steps stack and point downwards */
   .vr-flow{flex-direction:column}
@@ -1870,13 +1879,15 @@ function vrWorld(w, i){
         <dl class="tt-meta">
           <div><dt>날짜</dt><dd>${w.date}</dd></div>
           <div><dt>둘러보기</dt><dd>1인칭 걷기</dd></div>
-          <div><dt>툴</dt><dd>${w.tools}</dd></div>
+          <div class="tt-wide"><dt>툴</dt><dd>${w.tools}</dd></div>
+          <div><dt>사용 에셋</dt><dd>${assetTags(w.credit)}</dd></div>
         </dl>
-        <p class="tt-credit">Unity 씬의 모델과 구워 둔 조명을 그대로 옮겨 웹에서 걸어 볼 수 있게 한 화면입니다. 영상 플레이어나 펜 같은 기믹은 동작하지 않아요.<br>사용 에셋 · ${w.credit}</p>
       </div>
     </div>
   </div>`;
 }
+// "a (b), c, d (e, f)" -> tags; commas inside brackets stay with their name
+const assetTags = s => `<ul class="tt-tags">${s.split(/,\s*(?![^()]*\))/).map(x => x.trim()).filter(Boolean).map(x => { const m = x.match(/^(.*?)\s*\((.+)\)$/); return `<li>${m ? `${m[1]}<small>${m[2]}</small>` : x}</li>`; }).join("")}</ul>`;
 // base avatars with their own turntable (assets/vr/<slug>/base/)
 const BASES = { "시나노": "shinano" };
 function vrWork(w, i){
@@ -1909,9 +1920,9 @@ function vrWork(w, i){
         <dl class="tt-meta">
           <div><dt>날짜</dt><dd>${w.date}</dd></div>
           <div><dt>베이스</dt><dd>${BASES[w.base] ? `<button class="tt-base" data-base="${BASES[w.base]}" aria-pressed="false"><b>${w.base}</b><span>원본 모델 보기</span></button>` : w.base}</dd></div>
-          <div><dt>툴</dt><dd>${w.tools}</dd></div>
+          <div class="tt-wide"><dt>툴</dt><dd>${w.tools}</dd></div>
+          <div><dt>사용 에셋</dt><dd>${assetTags(w.credit)}</dd></div>
         </dl>
-        <p class="tt-credit">Unity에서 5도씩 돌려 찍은 72장을 이어 붙인 화면입니다.<br>사용 에셋 · ${w.credit}</p>
       </div>
     </div>
   </div>`;
@@ -1921,37 +1932,39 @@ function caseVR(){
   return `<article class="cs"><div class="cs-in">
     <section class="cs-sec cs-first" id="cs-vr">
       <div class="cs-h">02<b>VRChat</b></div>
-      <div class="pfa-name rv"><b>VRChat</b><em>유니티 모델링</em><p>2024년부터 2026년까지 고객들의 커미션 작업물들을 모아놓은 포트폴리오입니다.</p></div>
+      <div class="pfa-name rv"><b>VRChat</b><em>유니티 모델링</em><p>2024년부터 2026년까지 맡은 VRChat 아바타 커미션과 월드를 모았습니다.</p></div>
       <dl class="pfa-meta cs-info rv">
         <div><dt>기간</dt><dd>2024 – 2026</dd></div>
         <div><dt>형태</dt><dd>고객 커미션</dd></div>
-        <div><dt>툴</dt><dd>Photoshop, Unity, Blender</dd></div>
-        <div><dt>주로 쓴 툴</dt><dd>Unity</dd></div>
+        <div><dt>작업</dt><dd>아바타 ${VR_WORKS.length}, 월드 ${WORLDS.length}</dd></div>
+        <div><dt>툴</dt><dd>Unity (주), Blender, Photoshop</dd></div>
       </dl>
       <div class="cs-full rv">
         <h3 class="cs-sub">소개</h3>
         <div class="pfa-plan">
           <div><span>Why</span><h4>시작한 이유</h4><p>처음엔 취미로 했다가, 나중에는 이 실력으로 지인이나 여러 사람에게 자신만의 “아바타”를 만들어 주면 좋을 것 같아 시작했습니다.</p></div>
-          <div><span>Tools</span><h4>주로 쓴 툴</h4><p>Photoshop, Unity, Blender를 썼고, 그중에서도 Unity 위주로 작업을 진행했습니다.</p></div>
+          <div><span>What</span><h4>하는 일</h4><p>베이스 아바타에 BOOTH에서 고른 의상과 헤어, 소품을 맞춰 입히고 색을 조정해, 고객만의 아바타로 완성합니다. 작업은 대부분 Unity에서 하고, Blender와 Photoshop은 필요할 때 함께 씁니다.</p></div>
         </div>
       </div>
       <div class="cs-full rv">
         <h3 class="cs-sub">작업 과정</h3>
         <ol class="vr-flow">
-          <li><i>01</i><b>고객 상담</b></li>
-          <li><i>02</i><b>레퍼런스 받기</b></li>
-          <li><i>03</i><b>퍼스널 컬러 정하기</b></li>
-          <li><i>04</i><b>BOOTH에서 캐릭터에 맞는 파츠 찾기와 구매</b></li>
-          <li><i>05</i><b>Unity 작업</b></li>
-          <li><i>06</i><b>파일 인계</b></li>
+          <li><i>01</i><b>고객 상담</b><p>원하는 캐릭터와 분위기를 듣습니다</p></li>
+          <li><i>02</i><b>레퍼런스</b><p>참고 이미지를 받아 방향을 맞춥니다</p></li>
+          <li><i>03</i><b>퍼스널 컬러</b><p>머리와 눈, 의상의 색 조합을 정합니다</p></li>
+          <li><i>04</i><b>파츠 구매</b><p>BOOTH에서 캐릭터에 맞는 파츠를 찾아 삽니다</p></li>
+          <li><i>05</i><b>Unity 작업</b><p>베이스에 파츠를 입히고 색을 맞춥니다</p></li>
+          <li><i>06</i><b>파일 인계</b><p>완성한 아바타 파일을 전달합니다</p></li>
         </ol>
       </div>
       <div class="cs-full rv">
-        <h3 class="cs-sub">작업물</h3>
+        <h3 class="cs-sub">작업물<span>${VR_WORKS.length}</span></h3>
+        <p class="cs-grp-d">Unity에서 5도씩 돌려 찍은 72장을 이어 붙인 360° 화면입니다. 드래그해서 돌려 보고, 오른쪽에서 의상을 바꿔 볼 수 있어요.</p>
         <div class="vr-works">${VR_WORKS.map(vrWork).join("")}</div>
       </div>
       <div class="cs-full rv">
-        <h3 class="cs-sub">월드</h3>
+        <h3 class="cs-sub">월드<span>${WORLDS.length}</span></h3>
+        <p class="cs-grp-d">Unity 씬의 모델과 구워 둔 조명을 그대로 옮겨, 웹에서 직접 걸어 볼 수 있게 했습니다. 영상 플레이어나 펜 같은 기믹은 동작하지 않아요.</p>
         <div class="vr-works">${WORLDS.map(vrWorld).join("")}</div>
       </div>
     </section>
@@ -1992,7 +2005,7 @@ function caseP1(){
         <div><dt>프로젝트</dt><dd>PFA 리브랜딩, 졸업전시</dd></div>
         <div><dt>형태</dt><dd>5인 팀 프로젝트</dd></div>
         <div><dt>맡은 작업</dt><dd>도록과 판넬 레이아웃, 포스터</dd></div>
-        <div><dt>디자인 팀</dt><dd>고태우, 이상훈, 누구치미레이, 황현지, 박정빈</dd></div>
+        <div><dt>디자인 팀</dt><dd>고태우, 이상훈, 노구치미레이, 황현지, 박정빈</dd></div>
       </dl>
       <div class="cs-full rv">
         <h3 class="cs-sub">키워드</h3>
@@ -2006,17 +2019,16 @@ function caseP1(){
         <h3 class="cs-sub">기획</h3>
         <div class="pfa-plan">
           <div><span>About PFA</span><h4>회사 소개</h4><p>방폭분야를 전문으로 하는 기업으로, 산업현장의 위험 환경에 적합한 방폭 제품과 맞춤형 솔루션을 제공합니다. 설계부터 제작, 조립, 기술지원까지 현장에 필요한 안전을 구현합니다.</p></div>
-          <div><span>Background</span><h4>배경</h4><p>폭발은 눈에 보이지 않는 가스와 분진, 작은 불꽃에서 시작된다. PFA는 방폭 기술로 위험을 허용범위 안에 묶어 둔다.</p></div>
+          <div><span>Background</span><h4>배경</h4><p>폭발은 눈에 보이지 않는 가스와 분진, 작은 불꽃에서 시작됩니다. PFA는 방폭 기술로 이 위험을 허용 범위 안에 묶어 둡니다.</p></div>
           <div><span>Concept</span><h4>UNDER CONTROL</h4><p>UNDER CONTROL은 모든 것이 통제되고 있는 상태, 곧 PFA가 현장에 만들어내는 안전을 뜻합니다. 드러나지 않는 기준과 통제를 하나의 질서 있는 형태로 보여줍니다.</p></div>
-          <div><span>System</span><h4>시스템</h4><p>수평선과 단차의 그래픽 모티프가 명함부터 물류 트럭까지, 매체가 달라져도 모든 접점에서 하나의 질서를 유지한다.</p></div>
+          <div><span>System</span><h4>시스템</h4><p>수평선과 단차로 된 그래픽 모티프가 명함부터 물류 트럭까지, 매체가 달라져도 같은 질서를 유지합니다.</p></div>
         </div>
       </div>
       <div class="cs-full rv">
         <h3 class="cs-sub">로고</h3>
         <div class="pfa-logo"><img src="assets/p1/pfa/pfa_logo_orange.png" alt="PFA 로고, 길이가 다른 열두 개의 막대" loading="lazy"></div>
-        <div class="pfa-plan pfa-lc">
-          <div><span>Twelve Bars</span><h4>열두 개의 막대</h4><p>서로 다른 길이와 끝점을 가진 열두 개의 선이 일정한 방향과 간격 안에서 하나의 형태를 이루며, 눈에 드러나지 않는 기준을 시각적 언어로 옮깁니다.</p></div>
-          <div><span>Logo Concept</span><h4>수많은 기준을, 하나의 질서로.</h4><p>길이가 다른 수평선이 같은 방향과 간격 안에서 하나의 형태를 이룬다.</p></div>
+        <div class="pfa-plan pfa-lc pfa-one">
+          <div><span>Twelve Bars</span><h4>수많은 기준을, 하나의 질서로.</h4><p>서로 다른 길이와 끝점을 가진 열두 개의 막대가 같은 방향과 간격 안에서 하나의 형태를 이룹니다. 눈에 드러나지 않는 기준을 시각 언어로 옮긴 로고입니다.</p></div>
         </div>
       </div>
       <div class="cs-full rv">
@@ -2032,8 +2044,7 @@ function caseP1(){
     <section class="cs-sec" id="cs-poster">
       <div class="cs-h">02<b>포스터</b></div>
       <div class="rv"><h3 class="cs-pname">UNDER LIGHT</h3>
-        <p class="cs-txt">평소엔 잘 들춰보지 않던 ‘안전’이란 것이, 불을 비추면 잘 드러난다는 의미를 가진 포스터입니다.</p>
-        <p class="cs-txt cs-dim">이 포스터를 빛이 들어왔다 빠지며 그림자가 길어지는 8초 모션포스터로 움직여 AR 전시에 사용했습니다.</p></div>
+        <p class="cs-txt">평소엔 잘 들춰보지 않던 ‘안전’이란 것이, 불을 비추면 잘 드러난다는 의미를 가진 포스터입니다. 같은 장면을 8초 모션포스터로도 만들어 AR 전시에 사용했습니다.</p></div>
       <div class="cs-full cs-g2 cs-posters">
         ${csFig(Object.assign({}, posters.find(x=>x.n==="PFA_poster.jpg"), {l:"UNDER LIGHT", t:"포스터", vt:"UNDER LIGHT", meta:["포스터","594×841mm"], c:"평소엔 잘 들춰보지 않던 ‘안전’이란 것이, 불을 비추면 잘 드러난다는 의미를 가진 포스터입니다.", d:"빛과 그림자로 읽히는 포스터. 같은 장면을 8초 모션포스터로도 만들어 AR 전시에 사용했습니다."}))}
         <figure class="cs-fig rv"><video src="assets/p1/poster/motion_poster.mp4" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>UNDER LIGHT MOTION</b><span>8초 모션포스터 (AR 전시용)</span></figcaption></figure>
@@ -2054,7 +2065,6 @@ function caseP1(){
            ["업무 인쇄물","OFFICE",office,"명함, 레터헤드, 봉투, 회사 소개서를 담은 펼침면 4장"],
            ["산업현장 적용","INDUSTRY",ind,"트레일러, 박스, 가림막, 사인 적용을 담은 펼침면 4장"]].map(([ko,en,list,desc])=>
           `<div class="cs-grp"><h3 class="cs-sub">${ko}</h3>
-           <p class="cs-grp-d">${desc}</p>
            <div class="cs-g2 cs-cat">${list.map(x=>{ const i = spreads.indexOf(x) + 1;
              return csFig(Object.assign({}, x, {l: `${String(i).padStart(2,"0")} / ${String(spreads.length).padStart(2,"0")}`, vt: ko, c: desc, d: x.t, refs:"catalog", meta:["도록","420×230mm 펼침면","레이아웃","Illustrator"]})); }).join("")}</div></div>`).join("")}
         <div class="cs-grp rv"><h3 class="cs-sub">작업 과정</h3>
@@ -2081,7 +2091,6 @@ function caseP1(){
           <p class="cs-ver-d">정보는 위쪽 띠에, 장면은 가운데에 크게, 적용 사례는 맨 아래 띠에 두었습니다. 두 장은 같은 구조로 맞췄습니다.</p>
           <div class="cs-g2 cs-cat">${panels.map((x,i)=>panelFig(x, `FINAL 0${i+1}`, i ? "배경, 시스템, 로고 콘셉트, 슬로건" : "브랜드 소개와 현장 장면", {vt:`최종 판넬 ${i+1}`, meta:["최종 판넬","11.19","2400×1200mm","레이아웃","Illustrator"], c:"졸업전시에 실제로 걸린 최종 판넬 (11.19)", d: i ? "배경, 시스템, 로고 콘셉트, 슬로건을 한 장에 정리했습니다." : "브랜드 소개와 현장 적용 이미지를 한 장에 담았습니다."})).join("")}</div></div>
         <div class="cs-grp"><h3 class="cs-sub">작업 과정</h3>
-          <p class="cs-grp-d">최종까지 거쳐 온 시안들을 날짜 순서대로 놓았습니다.</p>
           ${PV.map((v,i)=>`<div class="cs-ver"><div class="cs-ver-h"><b>0${i+1}</b><span>${v.ko}</span><em>${v.d}</em></div>
             ${v.desc ? `<p class="cs-ver-d">${v.desc}</p>` : ""}
             <div class="cs-g2 cs-cat">${v.pages.map((x,j)=>panelFig(x, `0${i+1}-${j+1}`, `판넬 ${j+1}`, {vt:`${v.ko} ${j ? "두" : "첫"} 번째 장`, meta:["판넬 시안", v.d, "2400×1200mm","Illustrator"], c:`최종까지 거쳐 온 시안 (${v.d})`, d:`${v.d}에 만든 ${v.ko} 시안의 판넬 ${j+1}입니다.`})).join("")}</div></div>`).join("")}
@@ -3072,12 +3081,20 @@ function enterWorld(id){
   const prog = (vs, fs) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
     const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++){ const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); } return { p, u }; };
   const LIFT = "c=pow(max(c,0.),vec3(1./2.2));c=pow(c,vec3(.8));";   // night scene: same gentle shadow lift as before
-  const M = prog(`attribute vec3 aP;attribute vec2 aU,aL;attribute vec3 aC;uniform vec3 uE,uR,uUp,uF;uniform vec4 uPr;varying vec2 vU,vL;varying vec3 vC;
-    void main(){vec3 d=aP-uE;float z=dot(d,uF);gl_Position=vec4(dot(d,uR)*uPr.x,dot(d,uUp)*uPr.y,z*uPr.z+uPr.w,z);vU=aU;vL=aL;vC=aC;}`,
-    `precision highp float;varying vec2 vU,vL;varying vec3 vC;uniform sampler2D uT,uLm,uEt;uniform vec4 uCol;uniform vec3 uEm;uniform float uLs,uHasLm,uHasT,uHasEt,uCut,uMode;
+  const M = prog(`attribute vec3 aP,aN;attribute vec2 aU,aL;attribute vec3 aC;uniform vec3 uE,uR,uUp,uF;uniform vec4 uPr;varying vec2 vU,vL;varying vec3 vC,vP,vN;
+    void main(){vec3 d=aP-uE;float z=dot(d,uF);gl_Position=vec4(dot(d,uR)*uPr.x,dot(d,uUp)*uPr.y,z*uPr.z+uPr.w,z);vU=aU;vL=aL;vC=aC;vP=aP;vN=aN;}`,
+    `precision highp float;varying vec2 vU,vL;varying vec3 vC,vP,vN;uniform sampler2D uT,uLm,uEt;uniform vec4 uCol;uniform vec3 uEm;uniform float uLs,uHasLm,uHasT,uHasEt,uCut,uMode;
+    uniform int uLN;uniform vec4 uLP[4],uLC[4],uLD[4];
+    vec3 rt(){vec3 s=vec3(0.),n=normalize(vN);
+      for(int i=0;i<4;i++){if(i>=uLN)break;vec3 l;float at=1.;
+        if(uLP[i].w<.5)l=-uLD[i].xyz;
+        else{vec3 v=uLP[i].xyz-vP;float q=dot(v,v)/(uLC[i].w*uLC[i].w);l=normalize(v);at=clamp(1.-q,0.,1.)/(1.+25.*q);
+          if(uLP[i].w>1.5)at*=smoothstep(uLD[i].w,mix(uLD[i].w,1.,.2),dot(-l,uLD[i].xyz));}
+        s+=uLC[i].rgb*at*max(dot(n,l),0.);}
+      return s;}
     void main(){vec4 t=uHasT>.5?texture2D(uT,vU):vec4(1.);vec3 alb=pow(t.rgb,vec3(2.2))*uCol.rgb;float a=t.a*uCol.a;
       if(uMode>.5&&uMode<1.5&&a<uCut)discard;
-      vec4 lq=texture2D(uLm,vL);vec3 L=uHasLm>.5?lq.rgb*lq.rgb*lq.a*lq.a*uLs:max(vC,vec3(0.));
+      vec4 lq=texture2D(uLm,vL);vec3 L=(uHasLm>.5?lq.rgb*lq.rgb*lq.a*lq.a*uLs:max(vC,vec3(0.)))+rt();
       vec3 c=alb*L+uEm*(uHasEt>.5?pow(texture2D(uEt,vU).rgb,vec3(2.2)):vec3(1.));${LIFT}
       gl_FragColor=vec4(c,uMode>1.5?a:1.);}`);
   const S = prog(`attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,.9999,1.);}`,
@@ -3130,7 +3147,8 @@ function enterWorld(id){
       // one vertex buffer for everything, one index buffer
       const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, bin, gl.STATIC_DRAW);
       const icount = D.groups.reduce((s, g) => s + g.ic, 0), idx = new Uint32Array(icount); let io = 0;
-      groups = D.groups.map(g => { const o = g.o + g.vc * 40; idx.set(new Uint32Array(bin, o, g.ic), io); const r = { ...g, io, vb }; io += g.ic; return r; });
+      const stride = D.v === 2 ? 52 : 40;
+      groups = D.groups.map(g => { const o = g.o + g.vc * stride; idx.set(new Uint32Array(bin, o, g.ic), io); const r = { ...g, io, vb }; io += g.ic; return r; });
       const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
       grid = D.grid; pos = [D.spawn[0], D.spawn[1], D.spawn[2]]; yaw = D.spawn[3] * Math.PI / 180;
       loadBox.classList.add("done"); size(); raf = requestAnimationFrame(frame);
@@ -3181,7 +3199,12 @@ function enterWorld(id){
     gl.uniform3fv(u.uE, E); gl.uniform3fv(u.uR, R); gl.uniform3fv(u.uUp, Up); gl.uniform3fv(u.uF, F);
     gl.uniform4f(u.uPr, 1 / (th * asp), 1 / th, (fa + n) / (fa - n), -2 * fa * n / (fa - n));
     gl.uniform1i(u.uT, 0); gl.uniform1i(u.uLm, 1); gl.uniform1i(u.uEt, 2);
-    const A = ["aP", "aU", "aL", "aC"].map(a => gl.getAttribLocation(M.p, a)); A.forEach(a => a >= 0 && gl.enableVertexAttribArray(a));
+    const Ls = (D.lights || []).slice(0, 4), lp = new Float32Array(16), lc = new Float32Array(16), ld = new Float32Array(16);
+    Ls.forEach((l, i) => { lp.set([...l.p, l.t], i * 4); lc.set([...l.c, l.r || 1], i * 4); ld.set([...l.d, l.co || 0], i * 4); });
+    gl.uniform1i(u.uLN, Ls.length); gl.uniform4fv(u["uLP[0]"], lp); gl.uniform4fv(u["uLC[0]"], lc); gl.uniform4fv(u["uLD[0]"], ld);
+    const hasN = D.v === 2;
+    const A = ["aP", "aU", "aL", "aC", "aN"].map(a => gl.getAttribLocation(M.p, a)); A.forEach((a, i) => a >= 0 && (i < 4 || hasN) && gl.enableVertexAttribArray(a));
+    if (!hasN && A[4] >= 0) gl.vertexAttrib3f(A[4], 0, 1, 0);
     gl.bindBuffer(gl.ARRAY_BUFFER, groups[0].vb);
     const trans = groups.filter(g => D.mats[g.m].mode === 2)
       .map(g => [g, (g.c[0] - E[0]) ** 2 + (g.c[1] - E[1]) ** 2 + (g.c[2] - E[2]) ** 2]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
@@ -3195,6 +3218,7 @@ function enterWorld(id){
       gl.vertexAttribPointer(A[1], 2, gl.FLOAT, false, 0, o + vc * 12);
       gl.vertexAttribPointer(A[2], 2, gl.FLOAT, false, 0, o + vc * 20);
       gl.vertexAttribPointer(A[3], 3, gl.FLOAT, false, 0, o + vc * 28);
+      if (hasN && A[4] >= 0) gl.vertexAttribPointer(A[4], 3, gl.FLOAT, false, 0, o + vc * 40);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, m.t >= 0 ? texs[m.t] : white);
       const lm = g.lm >= 0 ? lms[g.lm] : null;
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, lm || white);
