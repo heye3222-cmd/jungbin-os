@@ -1778,20 +1778,24 @@ const csFig = x => { const n = NOTES[x.src.split("/").pop()] || {};
 const VR_WORKS = [
   { id:"yukiru", title:"커미션 01", date:"2025.06", base:"시나노", tools:"Unity, lilToon, Modular Avatar",
     outfits:[{k:"base", n:"기본복장", a:"City Noir"}, {k:"shirt", n:"셔츠", a:"DAx2"}],
-    desc:"시나노 베이스에 의상을 입히고, 메뉴에서 기본복장과 셔츠로 바꿔 입을 수 있게 만들었습니다. 헤어는 WolfFloat로 교체했습니다. 의상마다 힐 높이나 골반 같은 몸 쉐이프키 값을 따로 맞췄고, 셔츠 의상의 안경 렌즈에는 Crystal Shader를 적용했습니다. 앉기나 눕기처럼 자세를 바꾸는 기믹도 넣었습니다.",
+    desc:"검은 머리에 붉은 브릿지를 넣어 차갑지만 강렬한 인상을 잡았습니다. 기본복장은 흰 셔츠와 검은 숏팬츠에 빨간 재킷과 부츠로 포인트를 줬고, 셔츠 의상은 베레모와 안경, 넥타이로 단정하게 정리한 버전이에요.",
     credit:"시나노, City Noir (Eliya Workshop), DAx2 (Glitch_Ganger), WolfFloat (Pirouette)" },
   { id:"backdo", title:"커미션 02", date:"2025.08", base:"시나노", tools:"Unity, lilToon, Modular Avatar",
     outfits:[{k:"hood", n:"후드", a:"NoemHoodie"}, {k:"kimono", n:"기모노", a:"Embroidered Prelude"}],
-    desc:"시나노 베이스에 의상을 입히고 메뉴에서 갈아입을 수 있게 구성했습니다. 헤어는 프린세스로즈로 바꾸고 Sakura Crystal 헤어핀을 달았어요. 후드는 팔과 팔꿈치 쉐이프키를 줄였고, 기모노에는 힐 쉐이프키를 맞춰 넣었습니다.",
+    desc:"핑크 헤어를 중심에 두고 분위기가 전혀 다른 두 벌을 맞췄어요. 후드는 검은 후드집업에 은빛 셔츠를 매치한 캐주얼한 룩이고, 기모노는 레이스와 리본이 가득한 연핑크로 화사하게 꾸몄습니다.",
     credit:"시나노, NoemHoodie, Embroidered Prelude (BUGAISYA), プリンセスローズ (きりはら製作所), Sakura Crystal, リボンサンダル (マシュマロマンション)" },
   { id:"dragon", title:"커미션 03", date:"2026.04", base:"시나노", tools:"Unity, lilToon, Modular Avatar",
     outfits:[{k:"office", n:"오피스룩", a:"City Noir"}, {k:"hoodie", n:"후드티", a:"NoemHoodie"}],
-    desc:"시나노 베이스에 의상을 입히고, 메뉴로 오피스룩과 후드티를 오갈 수 있게 했습니다. 헤어는 MushroomHush를 썼습니다. 오피스룩은 힐 높이와 허리 쉐이프키를, 후드티는 팔꿈치 쉐이프키를 맞춰 두었어요.",
+    desc:"보랏빛이 도는 단발 흑발에 블랙 톤으로 통일한 도시적인 무드입니다. 오피스룩은 흰 셔츠에 재킷을 어깨에 걸치고 스타킹을 신겨 차분하게, 후드티는 넥타이와 레그워머로 스트리트 느낌을 살렸어요.",
     credit:"시나노, City Noir (Eliya Workshop), NoemHoodie, MushroomHush (dakang)" },
   { id:"ryra", title:"커미션 04", date:"2025.02", base:"시나노", tools:"Unity, lilToon, Modular Avatar",
     outfits:[{k:"pink1", n:"핑크 1", a:"Be My Addiction"}, {k:"pink2", n:"핑크 2", a:"Honmei Knit"}],
-    desc:"시나노 베이스에 의상을 입히고 메뉴에서 핑크 1과 핑크 2로 갈아입게 만들었습니다. 헤어도 메뉴로 트윈테일 두 종류를 오갈 수 있게 넣었어요. 두 의상 모두 허리와 가슴 쉐이프키를 맞추고, 신발 높이에 맞게 힐 쉐이프키를 따로 조정했습니다. 담배 소품을 입이나 손에 들게 하는 메뉴도 만들었습니다.",
-    credit:"시나노, Be My Addiction · Honmei Knit (てんぱすおおもり), P♡P.Hair 11, Cute Earring (LovePoint), heart nail (siro_puppy)" }
+    desc:"연한 핑크빛 트윈테일에 핑크와 블랙을 섞은 러블리한 지뢰계 스타일이 콘셉트예요. 핑크 1은 프릴과 리본이 들어간 원피스로 귀엽게, 핑크 2는 하트 니트에 체인 스커트와 망사 스타킹을 더해 조금 더 강한 느낌을 냈습니다.",
+    credit:"시나노, Be My Addiction · Honmei Knit (てんぱすおおもり), P♡P.Hair 11, Cute Earring (LovePoint), heart nail (siro_puppy)" },
+  { id:"nam", title:"커미션 05", date:"2026.11", base:"시나노", tools:"Unity, lilToon, Modular Avatar",
+    outfits:[{k:"dress", n:"드레스", a:"Shirring Dress"}, {k:"suit", n:"정장", a:"♥SCORPIO♥"}],
+    desc:"보라색 그라데이션이 들어간 긴 웨이브 헤어에 블랙 의상을 맞춘 성숙한 분위기가 콘셉트입니다. 드레스는 검은 미니 원피스 위에 비치는 흰 셔츠를 묶어 걸치고 초커로 마무리했어요. 정장은 하트 단추가 달린 더블 재킷과 미니스커트, 플랫폼 힐로 시크하게 맞췄습니다.",
+    credit:"시나노, Shirring Dress (relee), ♥SCORPIO♥ (ピンク♡プリン), Kiriri hair (hamanosis), Stellar Hairpin, hav_choker, 四つ葉パンプス (ヤツメマート)" }
 ];
 function vrWork(w, i){
   return `<div class="vr-work rv" data-tt="${w.id}">
@@ -1815,7 +1819,7 @@ function vrWork(w, i){
     </div>
     <div class="tt-note">
       <div>
-        <p class="tt-sub">작업</p>
+        <p class="tt-sub">콘셉트</p>
         <p class="tt-desc">${w.desc}</p>
       </div>
       <div>
