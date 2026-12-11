@@ -3112,9 +3112,13 @@ function enterWorld(id){
       // geometry, with download progress
       const res = await fetch(root + "world.bin"); const len = +res.headers.get("content-length") || 0;
       let bin;
-      if (res.body && len){ const rd = res.body.getReader(), out = new Uint8Array(len); let got = 0;
-        for (;;){ const { done: d, value } = await rd.read(); if (d) break; out.set(value, got); got += value.length; done = got / len * 8; step(); }
-        bin = out.buffer; }
+      if (!res.ok) throw new Error("world.bin " + res.status);
+      if (res.body && res.body.getReader){
+        // chunks are collected as they come: the server may gzip, so content-length is only a hint for the bar
+        const rd = res.body.getReader(), parts = []; let got = 0;
+        for (;;){ const { done: d, value } = await rd.read(); if (d) break; parts.push(value); got += value.length; done = Math.min(8, len ? got / Math.max(len, got) * 8 : 4); step(); }
+        const out = new Uint8Array(got); let at = 0; for (const c of parts){ out.set(c, at); at += c.length; }
+        bin = out.buffer; done = 8; step(); }
       else { bin = await res.arrayBuffer(); done = 8; step(); }
       if (!alive) return;
       const ims = await Promise.all(files.map(f => img(f).then(i => { done++; step(); return i; })));
