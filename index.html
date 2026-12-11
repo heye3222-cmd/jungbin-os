@@ -1144,20 +1144,38 @@ body.paging #desk{transform:none;opacity:.55}
   .tt-note{grid-template-columns:1fr;gap:22px;padding:20px 18px 22px}
   .tt-outfits img{flex:none;aspect-ratio:4/3}
 }
-.vw-stage{touch-action:none}
-.vw-stage:fullscreen{min-height:0;border:0}
-.vw-hot{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.vw-hot button{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;transform:scale(var(--s,1))}
-.vw-hot i{position:absolute;inset:4px;border:3px solid rgba(255,255,255,.92);border-radius:50%;background:rgba(11,13,20,.45);box-shadow:0 2px 10px rgba(0,0,0,.5);transition:background .2s,border-color .2s}
-.vw-hot button:hover i{background:var(--acid);border-color:var(--acid)}
-.vw-hot b{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.vw-map{position:relative;flex:1;min-height:0;max-height:100%;width:100%;align-self:center;background:#0F1119;overflow:hidden}
-.vw-map img{display:block;width:100%;height:100%;object-fit:fill;filter:brightness(1.6)}
-.vw-map button{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;padding:0;border:2px solid #fff;border-radius:50%;background:rgba(11,13,20,.75);color:#fff;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
-.vw-map button i{display:none}
-.vw-map button:hover{background:rgba(91,157,255,.5)}
-.vw-map button.on{background:var(--acid);border-color:var(--acid);color:#0B0D14}
-.vw-fail{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:rgba(255,255,255,.6)}
+.wd-card{display:block;width:100%;padding:0;border:0;border-right:1px solid rgba(255,255,255,.12);cursor:pointer;color:#fff;font:inherit}
+.wd-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(1.25);transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .4s}
+.wd-card:hover img{transform:scale(1.03);filter:brightness(1.4)}
+.wd-go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;padding:12px 22px 12px 12px;background:rgba(11,13,20,.72);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);transition:background .2s,border-color .2s}
+.wd-go i{width:40px;height:40px;display:grid;place-items:center;background:var(--acid);color:#0B0D14}
+.wd-go svg{width:20px;height:20px}
+.wd-go b{font-size:16px;font-weight:700;white-space:nowrap}
+.wd-card:hover .wd-go{border-color:var(--acid)}
+.wd-keys{display:grid;gap:10px;margin:0}
+.wd-keys div{display:flex;align-items:center;gap:14px}
+.wd-keys dt{display:flex;gap:4px;flex:none;min-width:132px}
+.wd-keys dd{font-size:13.5px;color:rgba(255,255,255,.75)}
+.wd-keys kbd{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 7px;border:1px solid rgba(255,255,255,.25);border-bottom-width:2px;font:inherit;font-size:12.5px;font-weight:600;color:#fff}
+.wd-tc{display:none!important}
+@media (pointer:coarse){ .wd-pc{display:none!important} .wd-tc{display:flex!important} }
+.wd-play{position:fixed;inset:0;z-index:2147483000;background:#05060A;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.wd-play.lock{cursor:none}
+.wd-play canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wd-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:12px;padding:14px 16px;pointer-events:none}
+.wd-top b{font-size:15px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.wd-top button{margin-left:auto;pointer-events:auto;display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;background:rgba(11,13,20,.7);border:1px solid rgba(255,255,255,.22);color:#fff;font:inherit;font-size:13.5px;cursor:pointer}
+.wd-top button:hover{background:var(--acid);border-color:var(--acid);color:#0B0D14}
+.wd-dot{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:rgba(255,255,255,.8);opacity:0;pointer-events:none}
+.wd-play.lock .wd-dot{opacity:1}
+.wd-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);padding:8px 14px;background:rgba(11,13,20,.65);font-size:13px;color:rgba(255,255,255,.85);white-space:nowrap;pointer-events:none;transition:opacity .6s}
+.wd-hint.off{opacity:0}
+.wd-load{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;font-size:13px;color:rgba(255,255,255,.7);background:#05060A;transition:opacity .5s}
+.wd-load b{display:block;width:220px;height:2px;background:rgba(255,255,255,.12)}
+.wd-load b i{display:block;height:100%;width:0;background:var(--acid);transition:width .2s}
+.wd-load.done{opacity:0;pointer-events:none}
+.wd-stick{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border:2px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(255,255,255,.06);pointer-events:none;display:none}
+.wd-stick i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:rgba(255,255,255,.55)}
 .vr-empty{margin-top:0;padding:56px 24px;border:1px dashed rgba(255,255,255,.18);text-align:center;font-size:15px;color:rgba(255,255,255,.55)}
 .cs-quote{font-family:var(--kr);font-size:clamp(24px,3.2vw,40px);font-weight:700;line-height:1.4;letter-spacing:-.03em;color:#fff}
 .cs-sec .cs-end{flex-direction:column;align-items:flex-start;gap:0}
@@ -1818,34 +1836,30 @@ const VR_WORKS = [
     desc:"보라색 그라데이션이 들어간 긴 웨이브 헤어에 블랙 의상을 맞춘 성숙한 분위기가 콘셉트입니다. 드레스는 검은 미니 원피스 위에 비치는 흰 셔츠를 묶어 걸치고 초커로 마무리했어요. 정장은 하트 단추가 달린 더블 재킷과 미니스커트, 플랫폼 힐로 시크하게 맞췄습니다.",
     credit:"시나노, Shirring Dress (relee), ♥SCORPIO♥ (ピンク♡プリン), Kiriri hair (hamanosis), Stellar Hairpin, hav_choker, 四つ葉パンプス (ヤツメマート)" }
 ];
-// worlds: 360° panoramas shot in Unity at walkable spots (assets/vr/<id>/p<n>.jpg, s/ = 2048 wide, map.jpg = top view)
+// worlds: walk-through of the real scene (assets/vr/<id>/ = world.json + world.bin + textures + lightmaps, exported from Unity)
 const WORLDS = [
   { id:"world1", title:"월드 01", date:"2025.03", tools:"Unity, UdonSharp, lilToon",
     desc:"도시 야경이 보이는 밤의 원룸이 콘셉트예요. 스탠드 조명만 켜 둔 어두운 분위기에 소파와 빈백, 침대를 두어 친구들과 모여 쉬는 공간으로 꾸몄고, 테이블 위 위스키와 과자, 주사위 같은 소품으로 같이 노는 느낌을 더했습니다.",
-    credit:"iwaSync3 (HoshinoLabs), QvPen, Lura's Switch (VirtualFoxDesignStudio), DigitalClock (MIKI), Yodo PotatoChips (Yodokorochan), (AKI) BedMade, T_skybox_neon (つきのすとあ), 棚セット, Crystal Shader",
-    data: {"eye":1.45,"spawnYaw":0,"map":{"x0":-5.095,"x1":2.505,"z0":-4.064,"z1":3.036,"w":1600,"h":1495},"spots":[[-1.795,-0.003,-2.764],[-0.795,-0.006,2.236],[1.705,0.011,-3.264],[0.705,0.003,-0.264],[-3.795,-0.013,-0.764],[-1.795,-0.007,0.236]],"links":[[0,2],[0,3],[0,4],[0,5],[1,2],[1,5],[2,3],[2,4],[2,5],[3,4],[3,5],[4,5]]} }
+    credit:"iwaSync3 (HoshinoLabs), QvPen, Lura's Switch (VirtualFoxDesignStudio), DigitalClock (MIKI), Yodo PotatoChips (Yodokorochan), (AKI) BedMade, T_skybox_neon (つきのすとあ), 棚セット, Crystal Shader" }
 ];
 function vrWorld(w, i){
-  const m = w.data.map;
-  return `<div class="vr-work vw rv" data-world="${w.id}">
-    <div class="tt-stage vw-stage" tabindex="0" aria-label="드래그해서 둘러보기">
-      <canvas></canvas>
-      <div class="vw-hot"></div>
-      <div class="tt-load"><b><i></i></b><span>불러오는 중</span></div>
-      <div class="tt-tools">
-        <button data-vw-full aria-label="전체 화면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-      </div>
-      <p class="tt-hint">드래그해서 둘러보기 · 바닥의 동그라미를 누르면 이동</p>
-      <span class="tt-deg vw-at">1 / ${w.data.spots.length}</span>
-    </div>
+  return `<div class="vr-work wd rv" data-world="${w.id}">
+    <button class="tt-stage wd-card" data-wd-enter aria-label="${w.title} 들어가기">
+      <img src="assets/vr/${w.id}/thumb.jpg" alt="" loading="lazy">
+      <span class="wd-go"><i><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></i><b>월드 들어가기</b></span>
+    </button>
     <div class="tt-info">
       <span class="tt-no">World ${String(i + 1).padStart(2, "0")}</span>
       <h4>${w.title}</h4>
-      <p class="tt-sub">지점 <small>누르면 그 자리로 이동해요</small></p>
-      <div class="vw-map" style="aspect-ratio:${m.w}/${m.h}">
-        <img src="assets/vr/${w.id}/map.jpg" alt="" loading="lazy">
-        ${w.data.spots.map((s, k) => `<button data-spot="${k}" style="left:${((s[0] - m.x0) / (m.x1 - m.x0) * 100).toFixed(2)}%;top:${((m.z1 - s[2]) / (m.z1 - m.z0) * 100).toFixed(2)}%" aria-label="지점 ${k + 1}"><i></i><b>${k + 1}</b></button>`).join("")}
-      </div>
+      <p class="tt-sub">조작 방법</p>
+      <dl class="wd-keys">
+        <div class="wd-pc"><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>걷기</dd></div>
+        <div class="wd-pc"><dt><kbd>마우스</kbd></dt><dd>둘러보기</dd></div>
+        <div class="wd-pc"><dt><kbd>Shift</kbd></dt><dd>달리기</dd></div>
+        <div class="wd-pc"><dt><kbd>ESC</kbd></dt><dd>마우스 풀기 · 한 번 더 누르면 나가기</dd></div>
+        <div class="wd-tc"><dt><kbd>왼쪽 엄지</kbd></dt><dd>걷기</dd></div>
+        <div class="wd-tc"><dt><kbd>오른쪽 밀기</kbd></dt><dd>둘러보기</dd></div>
+      </dl>
     </div>
     <div class="tt-note">
       <div>
@@ -1855,10 +1869,10 @@ function vrWorld(w, i){
       <div>
         <dl class="tt-meta">
           <div><dt>날짜</dt><dd>${w.date}</dd></div>
-          <div><dt>지점</dt><dd>${w.data.spots.length}곳</dd></div>
+          <div><dt>둘러보기</dt><dd>1인칭 걷기</dd></div>
           <div><dt>툴</dt><dd>${w.tools}</dd></div>
         </dl>
-        <p class="tt-credit">Unity에서 사람 눈높이로 찍은 360° 사진들을 이어 둔 화면입니다.<br>사용 에셋 · ${w.credit}</p>
+        <p class="tt-credit">Unity 씬의 모델과 구워 둔 조명을 그대로 옮겨 웹에서 걸어 볼 수 있게 한 화면입니다. 영상 플레이어나 펜 같은 기믹은 동작하지 않아요.<br>사용 에셋 · ${w.credit}</p>
       </div>
     </div>
   </div>`;
@@ -2838,7 +2852,7 @@ function render(it){
   const em = page.querySelector("[data-empty]");
   if (em) em.onclick = ()=>{ toast("비울 수 없어요 — 이것도 나임"); ICONS.trash.classList.remove("wiggle"); void ICONS.trash.offsetWidth; ICONS.trash.classList.add("wiggle"); };
   page.querySelectorAll("[data-tt]").forEach(initTurntable);
-  page.querySelectorAll("[data-world]").forEach(initWorld);
+  page.querySelectorAll("[data-world]").forEach(el => el.querySelector("[data-wd-enter]").onclick = () => enterWorld(el.dataset.world));
   if (io) io.disconnect();
   if (!("IntersectionObserver" in window)){ page.querySelectorAll(".rv").forEach(el=>el.classList.add("in")); return; }
   io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {root:main, threshold:.12});
@@ -2991,144 +3005,204 @@ function initTurntable(el){
   if (matchMedia("(pointer: coarse)").matches) stage.querySelector(".tt-hint").textContent = "옆으로 밀어서 돌려 보기 · 두 번 탭해서 확대";
   load(outfit); setPlay(playing); size(); progress(); requestAnimationFrame(tick);
 }
-/* 360° world viewer: WebGL equirect lookup per pixel; spots link by line of sight */
-function initWorld(el){
-  const w = WORLDS.find(x => x.id === el.dataset.world); if (!w) return;
-  const D = w.data, root = `assets/vr/${w.id}/`;
-  const stage = el.querySelector(".vw-stage"), cv = stage.querySelector("canvas"), hot = stage.querySelector(".vw-hot");
-  const loadBox = stage.querySelector(".tt-load"), loadBar = loadBox.querySelector("i"), at = stage.querySelector(".vw-at");
-  const gl = cv.getContext("webgl", { antialias: false, preserveDrawingBuffer: false });
-  if (!gl){ stage.insertAdjacentHTML("beforeend", '<p class="vw-fail">이 브라우저에서는 360° 화면을 열 수 없어요.</p>'); return; }
-  const small = Math.min(innerWidth, screen.width || innerWidth) < 700;
-  const maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE);
-  const url = k => root + (small || maxTex < 4096 ? "s/" : "") + "p" + k + ".jpg";
-  const vs = "attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}";
-  const fs = `precision highp float;varying vec2 v;uniform sampler2D t;uniform float yaw,pitch,th,asp,mix_;uniform sampler2D t2;
-    const float PI=3.14159265;
-    vec2 uv(vec3 d){return vec2(.5+atan(d.x,d.z)/(2.*PI),.5-asin(clamp(d.y,-1.,1.))/PI);}
-    void main(){
-      vec3 d=normalize(vec3(v.x*th*asp,v.y*th,1.));
-      float cp=cos(pitch),sp=sin(pitch);d=vec3(d.x,d.y*cp+d.z*sp,-d.y*sp+d.z*cp);
-      float cy=cos(yaw),sy=sin(yaw);d=vec3(d.x*cy+d.z*sy,d.y,-d.x*sy+d.z*cy);
-      vec2 u=uv(d);
-      vec3 a=texture2D(t,u).rgb,b=texture2D(t2,u).rgb;
-      vec3 c=mix(b,a,mix_);
-      gl_FragColor=vec4(pow(c,vec3(.8)),1.);   /* the room is lit for night: lift the shadows a little */
-    }`;
-  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
-  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
-  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const U = n => gl.getUniformLocation(pr, n);
-  const uYaw = U("yaw"), uPitch = U("pitch"), uTh = U("th"), uAsp = U("asp"), uMix = U("mix_");
-  gl.uniform1i(U("t"), 0); gl.uniform1i(U("t2"), 1);
-  function mkTex(){ const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([15,17,25])); return x; }
-  let texA = mkTex(), texB = mkTex();             // A = current, B = the one fading out
-  const imgs = {};
-  function getImg(k, cb){
-    if (imgs[k] && imgs[k].complete && imgs[k].naturalWidth) return cb(imgs[k]);
-    const im = imgs[k] || (imgs[k] = new Image()); im.decoding = "async";
-    im.addEventListener("load", () => cb(im), { once: true });
-    if (!im.src) im.src = url(k);
+/* world walk-through: the Unity scene's meshes + baked lightmaps drawn with WebGL, WASD / touch stick, walkable grid for collision */
+function enterWorld(id){
+  const w = WORLDS.find(x => x.id === id); if (!w || document.querySelector(".wd-play")) return;
+  const root = `assets/vr/${w.id}/`, touch = matchMedia("(pointer: coarse)").matches;
+  const box = document.createElement("div"); box.className = "wd-play";
+  box.innerHTML = `<canvas></canvas><span class="wd-dot"></span><div class="wd-stick"><i></i></div>
+    <div class="wd-top"><b>${w.title}</b><button data-wd-exit><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>나가기</button></div>
+    <p class="wd-hint">${touch ? "왼쪽 엄지로 걷고 · 오른쪽을 밀어서 둘러보기" : "화면을 누르면 마우스로 둘러보기 · WASD 걷기 · Shift 달리기"}</p>
+    <div class="wd-load"><span>월드 불러오는 중</span><b><i></i></b></div>`;
+  document.body.appendChild(box);
+  const cv = box.querySelector("canvas"), hint = box.querySelector(".wd-hint"), loadBox = box.querySelector(".wd-load"), bar = loadBox.querySelector("i");
+  let alive = true, raf = 0;
+  const fail = msg => { loadBox.querySelector("span").textContent = msg; bar.parentNode.style.display = "none"; };
+  const gl = cv.getContext("webgl2", { antialias: true }) || cv.getContext("webgl", { antialias: true });
+  const isGL2 = typeof WebGL2RenderingContext !== "undefined" && gl instanceof WebGL2RenderingContext;
+  if (!gl || (!isGL2 && !gl.getExtension("OES_element_index_uint"))){ fail("이 브라우저에서는 월드를 열 수 없어요."); }
+  function exit(){
+    if (!alive) return; alive = false; cancelAnimationFrame(raf);
+    if (document.pointerLockElement) document.exitPointerLock();
+    removeEventListener("keydown", kd, true); removeEventListener("keyup", ku, true); removeEventListener("resize", size);
+    document.removeEventListener("pointerlockchange", plc);
+    const lose = gl && gl.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext();
+    box.remove();
   }
-  let spot = -1, yaw = (D.spawnYaw || 0) * Math.PI / 180, pitch = 0, fov = small ? 85 : 75, mixv = 1, visible = false, dirty = true;
-  const links = D.spots.map((_, i) => D.links.filter(l => l.includes(i)).map(l => l[0] === i ? l[1] : l[0]));
-  // floor markers for the spots you can see from here
-  function markers(){
-    hot.innerHTML = spot < 0 ? "" : links[spot].map(j => `<button data-go-spot="${j}" aria-label="지점 ${j + 1}로 이동"><i></i><b>${j + 1}</b></button>`).join("");
-    hot.querySelectorAll("[data-go-spot]").forEach(b => b.onclick = e => { e.stopPropagation(); go(+b.dataset.goSpot); });
-    dirty = true;
+  box.querySelector("[data-wd-exit]").onclick = exit;
+  // ---- input ----
+  const keys = new Set();
+  const kd = e => {
+    if (e.key === "Escape"){ e.preventDefault(); e.stopImmediatePropagation(); if (!document.pointerLockElement && performance.now() - unlockT > 400) exit(); return; }
+    const k = e.code; if (/^(Key[WASD]|Arrow(Up|Down|Left|Right)|Shift(Left|Right))$/.test(k)){ keys.add(k); e.preventDefault(); hideHint(); }
+  };
+  const ku = e => keys.delete(e.code);
+  addEventListener("keydown", kd, true); addEventListener("keyup", ku, true);
+  let hintT = 0; const hideHint = () => { if (!hintT) hintT = setTimeout(() => hint.classList.add("off"), 2500); };
+  let unlockT = 0;
+  const plc = () => { const on = document.pointerLockElement === cv; if (!on) unlockT = performance.now(); box.classList.toggle("lock", on);
+    if (on){ hint.textContent = "ESC: 마우스 풀기"; hint.classList.remove("off"); clearTimeout(hintT); hintT = 0; hideHint(); }
+    else if (alive && !touch){ hint.textContent = "화면을 누르면 다시 둘러보기 · ESC 한 번 더 누르면 나가기"; hint.classList.remove("off"); clearTimeout(hintT); hintT = 0; } };
+  document.addEventListener("pointerlockchange", plc);
+  let yaw = 0, pitch = 0;
+  const look = (dx, dy, k) => { yaw += dx * k; pitch = Math.max(-1.45, Math.min(1.45, pitch - dy * k)); };
+  cv.addEventListener("mousemove", e => { if (document.pointerLockElement === cv) look(e.movementX, e.movementY, .0022); });
+  const ptr = new Map(); let stick = null; const stickEl = box.querySelector(".wd-stick"), knob = stickEl.querySelector("i");
+  cv.addEventListener("pointerdown", e => {
+    if (document.pointerLockElement === cv) return;
+    try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+    const left = e.pointerType === "touch" && e.clientX < innerWidth * .45 && !stick;
+    ptr.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, stick: left });
+    if (left){ stick = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0 }; stickEl.style.display = "block"; stickEl.style.left = e.clientX + "px"; stickEl.style.top = e.clientY + "px"; knob.style.transform = ""; }
+    box.style.cursor = "grabbing"; hideHint();
+  });
+  cv.addEventListener("pointermove", e => {
+    const p = ptr.get(e.pointerId); if (!p) return;
+    if (p.stick){ let dx = e.clientX - stick.x, dy = e.clientY - stick.y; const l = Math.hypot(dx, dy), m = 45; if (l > m){ dx *= m / l; dy *= m / l; }
+      stick.dx = dx / m; stick.dy = dy / m; knob.style.transform = `translate(${dx}px,${dy}px)`; return; }
+    look(-(e.clientX - p.x), -(e.clientY - p.y), (touch ? .006 : .004)); p.x = e.clientX; p.y = e.clientY;
+  });
+  const up = e => { const p = ptr.get(e.pointerId); if (!p) return; ptr.delete(e.pointerId); box.style.cursor = "";
+    if (p.stick){ stick = null; stickEl.style.display = "none"; return; }
+    if (!touch && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) < 5 && cv.requestPointerLock) { try { const r = cv.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch (_) {} } };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  if (!gl || (!isGL2 && !gl.getExtension("OES_element_index_uint"))) return;
+  // ---- gl setup ----
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); return s; };
+  const prog = (vs, fs) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
+    const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++){ const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); } return { p, u }; };
+  const LIFT = "c=pow(max(c,0.),vec3(1./2.2));c=pow(c,vec3(.8));";   // night scene: same gentle shadow lift as before
+  const M = prog(`attribute vec3 aP;attribute vec2 aU,aL;attribute vec3 aC;uniform vec3 uE,uR,uUp,uF;uniform vec4 uPr;varying vec2 vU,vL;varying vec3 vC;
+    void main(){vec3 d=aP-uE;float z=dot(d,uF);gl_Position=vec4(dot(d,uR)*uPr.x,dot(d,uUp)*uPr.y,z*uPr.z+uPr.w,z);vU=aU;vL=aL;vC=aC;}`,
+    `precision highp float;varying vec2 vU,vL;varying vec3 vC;uniform sampler2D uT,uLm,uEt;uniform vec4 uCol;uniform vec3 uEm;uniform float uLs,uHasLm,uHasT,uHasEt,uCut,uMode;
+    void main(){vec4 t=uHasT>.5?texture2D(uT,vU):vec4(1.);vec3 alb=pow(t.rgb,vec3(2.2))*uCol.rgb;float a=t.a*uCol.a;
+      if(uMode>.5&&uMode<1.5&&a<uCut)discard;
+      vec4 lq=texture2D(uLm,vL);vec3 L=uHasLm>.5?lq.rgb*lq.rgb*lq.a*lq.a*uLs:max(vC,vec3(0.));
+      vec3 c=alb*L+uEm*(uHasEt>.5?pow(texture2D(uEt,vU).rgb,vec3(2.2)):vec3(1.));${LIFT}
+      gl_FragColor=vec4(c,uMode>1.5?a:1.);}`);
+  const S = prog(`attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,.9999,1.);}`,
+    `precision highp float;varying vec2 v;uniform sampler2D uS;uniform vec3 uR,uUp,uF;uniform vec2 uK;
+    void main(){vec3 d=normalize(uF+v.x*uK.x*uR+v.y*uK.y*uUp);vec2 u=vec2(.5+atan(d.x,d.z)/6.2831853,.5-asin(clamp(d.y,-1.,1.))/3.1415927);
+      gl_FragColor=vec4(texture2D(uS,u).rgb,1.);}`);
+  const tri = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, tri); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  const white = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, white); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255,255,255,255]));
+  const aniso = gl.getExtension("EXT_texture_filter_anisotropic");
+  function tex(im, { flip = true, repeat = true, mip = true, raw = false } = {}){
+    const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, flip);
+    gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, raw ? gl.NONE : gl.BROWSER_DEFAULT_WEBGL);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    const wrap = repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE;
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    if (mip){ gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 4); }
+    else gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    return x;
   }
-  function placeMarkers(){
-    if (spot < 0) return;
-    const r = stage.getBoundingClientRect(), th = Math.tan(fov * Math.PI / 360), asp = r.width / r.height;
-    const s = D.spots[spot], ey = s[1] + D.eye;
-    hot.querySelectorAll("[data-go-spot]").forEach(b => {
-      const t = D.spots[+b.dataset.goSpot];
-      let x = t[0] - s[0], y = t[1] + 0.05 - ey, z = t[2] - s[2];
-      // world -> camera: undo yaw, then pitch
-      const cy = Math.cos(-yaw), sy = Math.sin(-yaw); [x, z] = [x * cy + z * sy, -x * sy + z * cy];
-      const cp = Math.cos(-pitch), sp = Math.sin(-pitch); [y, z] = [y * cp + z * sp, -y * sp + z * cp];
-      if (z <= 0.05){ b.style.display = "none"; return; }
-      const px = (x / z) / (th * asp), py = (y / z) / th;
-      if (Math.abs(px) > 1.2 || Math.abs(py) > 1.2){ b.style.display = "none"; return; }
-      const d = Math.hypot(t[0] - s[0], t[2] - s[2]);
-      b.style.display = ""; b.style.left = ((px + 1) / 2 * 100) + "%"; b.style.top = ((1 - py) / 2 * 100) + "%";
-      b.style.setProperty("--s", Math.max(.6, Math.min(1.15, 2.4 / d)).toFixed(2));
-    });
+  const img = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = root + src; });
+  let D, groups = [], texs = [], lms = [], sky = null, grid;
+  let pos = [0, 0, 0], vy = 0;
+  (async () => {
+    try {
+      D = await (await fetch(root + "world.json")).json();
+      const files = [...D.tex, ...D.lm.filter(Boolean), "sky.jpg"];
+      let done = 0; const total = files.length + 8;
+      const step = () => { bar.style.width = (done / total * 100).toFixed(1) + "%"; };
+      // geometry, with download progress
+      const res = await fetch(root + "world.bin"); const len = +res.headers.get("content-length") || 0;
+      let bin;
+      if (res.body && len){ const rd = res.body.getReader(), out = new Uint8Array(len); let got = 0;
+        for (;;){ const { done: d, value } = await rd.read(); if (d) break; out.set(value, got); got += value.length; done = got / len * 8; step(); }
+        bin = out.buffer; }
+      else { bin = await res.arrayBuffer(); done = 8; step(); }
+      if (!alive) return;
+      const ims = await Promise.all(files.map(f => img(f).then(i => { done++; step(); return i; })));
+      if (!alive) return;
+      texs = D.tex.map((f, k) => tex(ims[k]));
+      let k = D.tex.length; lms = D.lm.map(f => f ? tex(ims[k++], { repeat: false, mip: false, raw: true }) : null);
+      sky = tex(ims[ims.length - 1], { flip: false, repeat: true, mip: false });
+      gl.bindTexture(gl.TEXTURE_2D, sky); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      // one vertex buffer for everything, one index buffer
+      const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, bin, gl.STATIC_DRAW);
+      const icount = D.groups.reduce((s, g) => s + g.ic, 0), idx = new Uint32Array(icount); let io = 0;
+      groups = D.groups.map(g => { const o = g.o + g.vc * 40; idx.set(new Uint32Array(bin, o, g.ic), io); const r = { ...g, io, vb }; io += g.ic; return r; });
+      const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+      grid = D.grid; pos = [D.spawn[0], D.spawn[1], D.spawn[2]]; yaw = D.spawn[3] * Math.PI / 180;
+      loadBox.classList.add("done"); size(); raf = requestAnimationFrame(frame);
+    } catch (e){ console.error(e); fail("월드를 불러오지 못했어요."); }
+  })();
+  function size(){ const dpr = Math.min(devicePixelRatio || 1, touch ? 1.5 : 2); cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); }
+  addEventListener("resize", size);
+  // walkable grid: height of the floor cell under (x, z), or null for walls / furniture
+  const floor = (x, z) => { const i = Math.round((x - grid.x0) / grid.step), j = Math.round((z - grid.z0) / grid.step);
+    if (i < 0 || j < 0 || i >= grid.nx || j >= grid.nz) return null; return grid.h[j * grid.nx + i]; };
+  let last = 0;
+  function frame(t){
+    if (!alive) return;
+    const dt = Math.min(.05, last ? (t - last) / 1000 : 0); last = t;
+    // movement
+    let f = 0, s = 0;
+    if (keys.has("KeyW") || keys.has("ArrowUp")) f += 1; if (keys.has("KeyS") || keys.has("ArrowDown")) f -= 1;
+    if (keys.has("KeyD")) s += 1; if (keys.has("KeyA")) s -= 1;
+    if (keys.has("ArrowLeft")) yaw -= 1.8 * dt; if (keys.has("ArrowRight")) yaw += 1.8 * dt;
+    if (stick){ f -= stick.dy; s += stick.dx; }
+    const l = Math.hypot(f, s); if (l > 1){ f /= l; s /= l; }
+    const sp = (keys.has("ShiftLeft") || keys.has("ShiftRight") ? 3.6 : 1.8) * dt;
+    const sy = Math.sin(yaw), cy = Math.cos(yaw);
+    const mx = (sy * f + cy * s) * sp, mz = (cy * f - sy * s) * sp;
+    const tryMove = (nx, nz) => { const h = floor(nx, nz); if (h === null || Math.abs(h - pos[1]) > .4) return false; pos[0] = nx; pos[2] = nz; vy = h; return true; };
+    if (mx || mz){ tryMove(pos[0] + mx, pos[2] + mz) || tryMove(pos[0] + mx, pos[2]) || tryMove(pos[0], pos[2] + mz); }
+    pos[1] += (vy - pos[1]) * Math.min(1, dt * 12);
+    draw(); raf = requestAnimationFrame(frame);
   }
   function draw(){
-    const r = stage.getBoundingClientRect();
-    gl.viewport(0, 0, cv.width, cv.height);
-    gl.uniform1f(uYaw, yaw); gl.uniform1f(uPitch, pitch); gl.uniform1f(uTh, Math.tan(fov * Math.PI / 360)); gl.uniform1f(uAsp, r.width / r.height); gl.uniform1f(uMix, mixv);
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texA);
-    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texB);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    placeMarkers(); dirty = false;
+    const W = cv.width, H = cv.height; gl.viewport(0, 0, W, H);
+    const fov = (touch && innerWidth < innerHeight ? 80 : 72) * Math.PI / 180, th = Math.tan(fov / 2), asp = W / H;
+    const cp = Math.cos(pitch), sp = Math.sin(pitch), sy = Math.sin(yaw), cy = Math.cos(yaw);
+    const F = [cp * sy, sp, cp * cy], R = [cy, 0, -sy], Up = [F[1] * R[2] - F[2] * R[1], F[2] * R[0] - F[0] * R[2], F[0] * R[1] - F[1] * R[0]];
+    const E = [pos[0], pos[1] + D.eye, pos[2]], n = .05, fa = 400;
+    gl.clearColor(.02, .02, .04, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    // sky
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
+    gl.useProgram(S.p); gl.bindBuffer(gl.ARRAY_BUFFER, tri);
+    for (let i = 0; i < 4; i++) gl.disableVertexAttribArray(i);
+    const sl = gl.getAttribLocation(S.p, "p"); gl.enableVertexAttribArray(sl); gl.vertexAttribPointer(sl, 2, gl.FLOAT, false, 0, 0);
+    gl.uniform3fv(S.u.uR, R); gl.uniform3fv(S.u.uUp, Up); gl.uniform3fv(S.u.uF, F); gl.uniform2f(S.u.uK, th * asp, th);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, sky); gl.uniform1i(S.u.uS, 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disableVertexAttribArray(sl);
+    // scene
+    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.frontFace(gl.CW);
+    gl.useProgram(M.p); const u = M.u;
+    gl.uniform3fv(u.uE, E); gl.uniform3fv(u.uR, R); gl.uniform3fv(u.uUp, Up); gl.uniform3fv(u.uF, F);
+    gl.uniform4f(u.uPr, 1 / (th * asp), 1 / th, (fa + n) / (fa - n), -2 * fa * n / (fa - n));
+    gl.uniform1i(u.uT, 0); gl.uniform1i(u.uLm, 1); gl.uniform1i(u.uEt, 2);
+    const A = ["aP", "aU", "aL", "aC"].map(a => gl.getAttribLocation(M.p, a)); A.forEach(a => a >= 0 && gl.enableVertexAttribArray(a));
+    gl.bindBuffer(gl.ARRAY_BUFFER, groups[0].vb);
+    const trans = groups.filter(g => D.mats[g.m].mode === 2)
+      .map(g => [g, (g.c[0] - E[0]) ** 2 + (g.c[1] - E[1]) ** 2 + (g.c[2] - E[2]) ** 2]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+    const list = groups.filter(g => D.mats[g.m].mode !== 2).concat(trans);
+    for (const g of list){
+      const m = D.mats[g.m];
+      if (m.mode === 2){ gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); } else { gl.disable(gl.BLEND); gl.depthMask(true); }
+      if (m.two) gl.disable(gl.CULL_FACE); else { gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); }
+      const o = g.o, vc = g.vc;
+      gl.vertexAttribPointer(A[0], 3, gl.FLOAT, false, 0, o);
+      gl.vertexAttribPointer(A[1], 2, gl.FLOAT, false, 0, o + vc * 12);
+      gl.vertexAttribPointer(A[2], 2, gl.FLOAT, false, 0, o + vc * 20);
+      gl.vertexAttribPointer(A[3], 3, gl.FLOAT, false, 0, o + vc * 28);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, m.t >= 0 ? texs[m.t] : white);
+      const lm = g.lm >= 0 ? lms[g.lm] : null;
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, lm || white);
+      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, m.et >= 0 ? texs[m.et] : white);
+      gl.uniform4fv(u.uCol, m.c); gl.uniform3fv(u.uEm, m.e);
+      gl.uniform1f(u.uLs, lm ? D.lms[g.lm] : 0); gl.uniform1f(u.uHasLm, lm ? 1 : 0); gl.uniform1f(u.uHasT, m.t >= 0 ? 1 : 0); gl.uniform1f(u.uHasEt, m.et >= 0 ? 1 : 0);
+      gl.uniform1f(u.uCut, m.cut); gl.uniform1f(u.uMode, m.mode);
+      gl.drawElements(gl.TRIANGLES, g.ic, gl.UNSIGNED_INT, g.io * 4);
+    }
+    gl.depthMask(true); gl.disable(gl.BLEND);
+    A.forEach(a => a >= 0 && gl.disableVertexAttribArray(a));
   }
-  function size(){
-    const r = stage.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
-    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr)); dirty = true;
-  }
-  function go(k){
-    if (k === spot) return;
-    loadBox.classList.remove("done"); loadBar.style.width = "30%";
-    getImg(k, im => {
-      [texA, texB] = [texB, texA];                 // old picture moves to B and fades out
-      gl.bindTexture(gl.TEXTURE_2D, texA); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
-      spot = k; mixv = 0; fadeT = performance.now();
-      loadBar.style.width = "100%"; loadBox.classList.add("done");
-      at.textContent = `${k + 1} / ${D.spots.length}`;
-      el.querySelectorAll("[data-spot]").forEach(b => b.classList.toggle("on", +b.dataset.spot === k));
-      markers();
-      links[k].forEach(j => getImg(j, () => {}));   // warm up the next ones
-    });
-  }
-  let fadeT = 0;
-  function tick(t){
-    if (!el.isConnected) return;
-    if (mixv < 1){ mixv = Math.min(1, (t - fadeT) / 450); dirty = true; }
-    if (dirty && visible) draw();
-    requestAnimationFrame(tick);
-  }
-  // look around: drag, wheel/pinch to zoom, arrow keys
-  let drag = null; const ptrs = new Map();
-  stage.addEventListener("pointerdown", e => {
-    if (e.target.closest("button")) return;
-    ptrs.set(e.pointerId, e); stage.setPointerCapture(e.pointerId);
-    drag = { x: e.clientX, y: e.clientY, yaw, pitch, fov, d: ptrs.size === 2 ? pinchD() : 0 };
-    stage.classList.add("drag", "used");
-  });
-  const pinchD = () => { const [a, b] = [...ptrs.values()]; return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); };
-  stage.addEventListener("pointermove", e => {
-    if (!drag || !ptrs.has(e.pointerId)) return;
-    ptrs.set(e.pointerId, e);
-    if (ptrs.size === 2){ if (!drag.d) drag.d = pinchD(); fov = Math.max(35, Math.min(100, drag.fov * drag.d / pinchD())); dirty = true; return; }
-    const k = fov / stage.clientHeight * Math.PI / 180;
-    yaw = drag.yaw - (e.clientX - drag.x) * k; pitch = Math.max(-1.35, Math.min(1.35, drag.pitch + (e.clientY - drag.y) * k)); dirty = true;
-  });
-  const end = e => { ptrs.delete(e.pointerId); if (!ptrs.size){ drag = null; stage.classList.remove("drag"); } else drag = null; };
-  stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
-  stage.addEventListener("wheel", e => { if (!document.fullscreenElement && !e.ctrlKey) return;   // plain wheel keeps scrolling the page
-    e.preventDefault(); fov = Math.max(35, Math.min(100, fov + Math.sign(e.deltaY) * 5)); dirty = true; }, { passive: false });
-  stage.addEventListener("keydown", e => {
-    const k = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, -.1], ArrowDown: [0, .1] }[e.key];
-    if (!k) return; e.preventDefault(); stage.classList.add("used");
-    yaw += k[0]; pitch = Math.max(-1.35, Math.min(1.35, pitch + k[1])); dirty = true;
-  });
-  el.querySelectorAll("[data-spot]").forEach(b => b.onclick = () => go(+b.dataset.spot));
-  stage.querySelector("[data-vw-full]").onclick = () => {
-    if (document.fullscreenElement) document.exitFullscreen(); else if (stage.requestFullscreen) stage.requestFullscreen();
-  };
-  document.addEventListener("fullscreenchange", () => { size(); });
-  if (matchMedia("(pointer: coarse)").matches) stage.querySelector(".tt-hint").textContent = "밀어서 둘러보기 · 바닥의 동그라미를 누르면 이동";
-  if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; if (visible){ dirty = true; if (spot < 0) go(0); } }), { threshold: .1 }).observe(stage);
-  else { visible = true; go(0); }
-  if ("ResizeObserver" in window) new ResizeObserver(size).observe(stage); else addEventListener("resize", size);
-  size(); requestAnimationFrame(tick);
 }
 function toggleMax(){ page.classList.toggle("max"); }
 /* Web Animations with a safe fallback (very old browsers just jump) */
@@ -3178,6 +3252,7 @@ addEventListener("popstate", e=>{
   if (id && ITEMS.some(x=>x.id===id && x.page)) openPage(id, false); else closePage();
 });
 addEventListener("keydown", e=>{
+  if (e.key === "Escape" && document.querySelector(".wd-play")) return;   // the world viewer handles its own Esc
   if (e.key !== "Escape" || !current) return;
   const vwo = page.querySelector(".cs-vw.on");
   if (vwo){ const zp = vwo.querySelector(".vw-pic.z"); if (zp) vwo.querySelector("[data-vw-zoom]").click(); else vwo._close(); return; }
