@@ -1873,13 +1873,13 @@ const VR_WORKS = [
     outfits:[{k:"sweat", n:"스웨트", a:"CREPSCOLO"}, {k:"cargo", n:"카고", a:"Attention Cargo"}],
     desc:"연보라색 긴 웨이브 머리에 맞춰 부드러운 색으로 꾸민 캐릭터입니다. 스웨트는 큰 리본이 달린 라벤더 니트에 토끼 인형을 달아 포근하게, 카고는 흰 크롭 니트에 연청 카고 스커트를 매치해 가볍게 입혔어요.",
     credit:"시오 (Chocolate rice), CREPSCOLO (MIRUKURU SHOP), Attention Cargo (Chocolate rice), Point long wave hair (ROSI atelier), Ain Soph" },
-  { id:"cinnabon", title:"내 아바타 · 시나번", date:"2025.03", base:"시나노", tools:"Unity, lilToon, Modular Avatar", own:true,
+  { id:"cinnabon", title:"커미션 09", date:"2025.03", base:"시나노", tools:"Unity, lilToon, Modular Avatar",
     outfits:[{k:"capmas", n:"캠퍼스", a:"Campus Rebel"}, {k:"tights", n:"쫄쫄이", a:"Kitty Comfy"}, {k:"shirt", n:"셔츠", a:"DAx2"}],
-    desc:"주황빛 단발에 강아지 귀와 크림색 꼬리, 파란 선바이저를 단 제 아바타예요. 캠퍼스는 노란 야구 점퍼와 찢어진 청바지로 캐주얼하게, 쫄쫄이는 검은 트레이닝복으로 편하게 입혔어요. 셔츠는 흰 셔츠에 넥타이와 검은 바지로 단정하게 맞춘 버전입니다.",
+    desc:"주황빛 단발에 강아지 귀와 크림색 꼬리, 파란 선바이저를 단 캐릭터예요. 캠퍼스는 노란 야구 점퍼와 찢어진 청바지로 캐주얼하게, 쫄쫄이는 검은 트레이닝복으로 편하게 입혔어요. 셔츠는 흰 셔츠에 넥타이와 검은 바지로 단정하게 맞춘 버전입니다.",
     credit:"시나노, Campus Rebel (ILE'S SHOP), Kitty Comfy (fimitiki_shop), DAx2 (Glitch_Ganger), Mamehinata (MOCHIYAMA), bosabosa bob (mochipun), ChokerCollar (0001cacao)" },
-  { id:"student", title:"내 아바타 · 학생시오", date:"2025.02", base:"시오", tools:"Unity, lilToon, Modular Avatar", own:true,
+  { id:"student", title:"커미션 10", date:"2025.02", base:"시오", tools:"Unity, lilToon, Modular Avatar",
     outfits:[{k:"uniform", n:"교복", a:"Denim Daze"}, {k:"casual", n:"일상복", a:"summer casual"}],
-    desc:"학생을 콘셉트로 꾸민 제 아바타예요. 긴 금발 끝을 양쪽으로 땋고 작은 꽃 장식을 달았습니다. 교복은 흰 크롭 재킷에 빨간 체크 넥타이와 검은 주름치마를 맞추고 크로스백을 멨고, 일상복은 흰 티셔츠와 청바지에 샌들을 신겨 편하게 입혔어요.",
+    desc:"학생을 콘셉트로 꾸민 캐릭터예요. 긴 금발 끝을 양쪽으로 땋고 작은 꽃 장식을 달았습니다. 교복은 흰 크롭 재킷에 빨간 체크 넥타이와 검은 주름치마를 맞추고 크로스백을 멨고, 일상복은 흰 티셔츠와 청바지에 샌들을 신겨 편하게 입혔어요.",
     credit:"시오 (Chocolate rice), Denim Daze (cherry neru), summer casual (Natelier), Daisy (ななは), Free choke (Twin TUSK INC)" }
 ];
 // worlds: walk-through of the real scene (assets/vr/<id>/ = world.json + world.bin + textures + lightmaps, exported from Unity)
@@ -1956,7 +1956,7 @@ function vrWork(w, i){
       <span class="tt-deg">0°</span>
     </div>
     <div class="tt-info">
-      <span class="tt-no">${w.own ? "My Avatar" : `Work ${String(i + 1).padStart(2, "0")}`}</span>
+      <span class="tt-no">Work ${String(i + 1).padStart(2, "0")}</span>
       <h4>${w.title}</h4>
       <p class="tt-sub">의상 <small>누르면 바로 갈아입어요</small></p>
       <div class="tt-outfits" style="--n:${w.outfits.length === 3 || w.outfits.length > 4 ? 3 : 2}">${w.outfits.map((o, k) =>
@@ -1983,11 +1983,11 @@ function caseVR(){
   return `<article class="cs"><div class="cs-in">
     <section class="cs-sec cs-first" id="cs-vr">
       <div class="cs-h">02<b>VRChat</b></div>
-      <div class="pfa-name rv"><b>VRChat</b><em>유니티 모델링</em><p>2024년부터 2026년까지 맡은 VRChat 아바타 커미션과 제 아바타, 월드를 모았습니다.</p></div>
+      <div class="pfa-name rv"><b>VRChat</b><em>유니티 모델링</em><p>2024년부터 2026년까지 작업한 VRChat 아바타 커미션과 월드를 모았습니다.</p></div>
       <dl class="pfa-meta cs-info rv">
         <div><dt>기간</dt><dd>2024 – 2026</dd></div>
         <div><dt>형태</dt><dd>고객 커미션, 개인 작업</dd></div>
-        <div><dt>작업</dt><dd>커미션 ${VR_WORKS.filter(w => !w.own).length}, 내 아바타 ${VR_WORKS.filter(w => w.own).length}, 월드 ${WORLDS.length}</dd></div>
+        <div><dt>작업</dt><dd>커미션 ${VR_WORKS.length}, 월드 ${WORLDS.length}</dd></div>
         <div><dt>툴</dt><dd>Unity (주), Blender, Photoshop</dd></div>
       </dl>
       <div class="cs-full rv">
