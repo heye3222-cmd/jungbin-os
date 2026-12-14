@@ -1895,7 +1895,7 @@ const WD_THINGS = {
   bowl:["감자칩 그릇", "위에 놓인 감자칩을 한 조각씩 집어 보세요."], bowlm:["명란맛 감자칩 그릇", "위에 놓인 감자칩을 한 조각씩 집어 보세요."]
 };
 function vrWorld(w, i){
-  return `<div class="vr-work wd rv" data-world="${w.id}">
+  return `<div class="vr-work wd" data-world="${w.id}">
     <button class="tt-stage wd-card" data-wd-enter aria-label="${w.title} 들어가기">
       <img src="assets/vr/${w.id}/thumb.jpg" alt="" loading="lazy">
       <span class="wd-go"><i><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></i><b>월드 들어가기</b></span>
@@ -1936,9 +1936,9 @@ function vrWorld(w, i){
 // "a (b), c, d (e, f)" -> tags; commas inside brackets stay with their name
 const assetTags = s => `<ul class="tt-tags">${s.split(/,\s*(?![^()]*\))/).map(x => x.trim()).filter(Boolean).map(x => { const m = x.match(/^(.*?)\s*\((.+)\)$/); return `<li>${m ? `${m[1]}<small>${m[2]}</small>` : x}</li>`; }).join("")}</ul>`;
 // base avatars with their own turntable (assets/vr/<slug>/base/)
-const BASES = { "시나노": "shinano" };
+const BASES = { "시나노": "shinano", "시오": "sio" };
 function vrWork(w, i){
-  return `<div class="vr-work rv" data-tt="${w.id}">
+  return `<div class="vr-work" data-tt="${w.id}">
     <div class="tt-stage" tabindex="0" aria-label="드래그하거나 화살표 키로 돌려 보기">
       <canvas></canvas>
       <div class="tt-load"><b><i></i></b><span>0 / 72</span></div>
@@ -1956,7 +1956,7 @@ function vrWork(w, i){
       <h4>${w.title}</h4>
       <p class="tt-sub">의상 <small>누르면 바로 갈아입어요</small></p>
       <div class="tt-outfits" style="--n:${w.outfits.length === 3 || w.outfits.length > 4 ? 3 : 2}">${w.outfits.map((o, k) =>
-        `<button data-o="${o.k}"${k ? "" : ' class="on"'}><img src="assets/vr/${w.id}/${o.k}/s/00.jpg" alt="" loading="lazy"><b>의상 ${k + 1}</b><em>${o.a}</em></button>`).join("")}</div>
+        `<button data-o="${o.k}"${k ? "" : ' class="on"'}><img src="assets/vr/${w.id}/${o.k}/0.webp" alt="" loading="lazy"><b>의상 ${k + 1}</b><em>${o.a}</em></button>`).join("")}</div>
     </div>
     <div class="tt-note">
       <div>
@@ -2933,6 +2933,15 @@ function onScreen(el, root, margin, fn){
   if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => set(e.isIntersecting)), { root, rootMargin: margin + "px 0px" }).observe(el);
   check();
 }
+/* turntable downloads: two at a time, whatever is closest to the middle of the screen first */
+const ttJobs = []; let ttBusy = 0;
+function ttQueue(job){ if (job) ttJobs.push(job);
+  while (ttBusy < 2 && ttJobs.length){
+    for (let i = ttJobs.length - 1; i >= 0; i--) if (!ttJobs[i].live()) ttJobs.splice(i, 1);
+    if (!ttJobs.length) return;
+    const far = ttJobs.map(j => j.far()), j = ttJobs.splice(far.indexOf(Math.min(...far)), 1)[0];
+    ttBusy++; j.run().finally(() => { ttBusy--; ttQueue(); });
+  } }
 /* 360° turntable: N pre-rendered frames per outfit, drawn on a canvas */
 const TT = Object.fromEntries(VR_WORKS.map(w => [w.id, { n: 72, outfits: w.outfits.map(o => o.k) }]));
 function initTurntable(el){
@@ -2942,33 +2951,56 @@ function initTurntable(el){
   const loadBox = stage.querySelector(".tt-load"), loadBar = loadBox.querySelector("i"), loadTxt = loadBox.querySelector("span");
   const barDot = stage.querySelector(".tt-bar i"), degTxt = stage.querySelector(".tt-deg");
   const playBtn = stage.querySelector("[data-tt-play]"), zoomBtn = stage.querySelector("[data-tt-zoom]");
-  // the 600×900 set is enough unless the stage is drawn taller than ~1000 device pixels
-  const small = () => stage.getBoundingClientRect().height * Math.min(devicePixelRatio || 1, 2.5) < 1000;
   const pad = i => String(i).padStart(2, "0");
   // "@slug" = the untouched base avatar, shared by every work on that base
-  const url = (o, i, hi) => (o[0] === "@" ? `assets/vr/${o.slice(1)}/base/` : root + o + "/") + (hi ? "" : "s/") + pad(i) + ".jpg";
-  const sets = {}, hiCache = {};
+  const dir = o => o[0] === "@" ? `assets/vr/${o.slice(1)}/base/` : root + o + "/";
+  let sets = {}, hiT = 0; const hiCache = new Map();
   let outfit = cfg.outfits[0], f = 0, zoom = 1, panY = 0, playing = false, visible = false, last = 0;
-  // every 9th frame first so turning works early, then the rest fill in
-  const order = []; [9, 3, 1].forEach(st => { for (let i = 0; i < N; i += st) if (!order.includes(i)) order.push(i); });
+  /* One file per outfit: <dir>/t.bin = "TTP1", uint32 length, json [[frame, bytes],...], then the 72 WebP frames, every 9th first.
+     <dir>/0.webp shows the avatar right away while that file is on its way. */
   function load(o){
     if (sets[o]) return sets[o];
-    const s = sets[o] = { imgs: new Array(N), ready: 0, hi: !small() };
-    let k = 0;
-    const next = () => { if (k >= order.length) return; const i = order[k++], im = new Image();
-      im.decoding = "async";
-      im.onload = () => { s.imgs[i] = im; s.ready++; if (o === outfit){ progress(); if (i === f || s.ready === 1) draw(); } next(); };
-      im.onerror = () => { s.ready++; next(); };
-      im.src = url(o, i, s.hi); };
-    for (let c = 0; c < 6; c++) next();
+    const s = sets[o] = { imgs: new Array(N), ready: 0, ctl: "AbortController" in window ? new AbortController() : null };
+    const put = (i, src, done) => { const im = new Image(); im.decoding = "async";
+      im.onload = () => { done && done(); if (sets[o] !== s) return; const had = s.imgs[f]; s.imgs[i] = im; if (o === outfit && (i === f || !had)) draw(); };
+      im.onerror = () => done && done(); im.src = src; };
+    put(0, dir(o) + "0.webp");
+    const live = () => sets[o] === s && el.isConnected;
+    let tries = 0;
+    const job = { live, far: () => { const r = stage.getBoundingClientRect(); return Math.abs((r.top + r.bottom) / 2 - innerHeight / 2) + (o === outfit ? 0 : 1e5); }, run: async () => {
+      try {
+        const res = await fetch(dir(o) + "t.bin", s.ctl ? { signal: s.ctl.signal } : undefined); if (!res.ok) throw new Error(res.status);
+        let buf = new Uint8Array(1 << 20), got = 0, list = null, at = 0, k = 0;
+        const eat = part => {
+          if (got + part.length > buf.length){ const n = new Uint8Array(Math.max(buf.length * 2, got + part.length)); n.set(buf.subarray(0, got)); buf = n; }
+          buf.set(part, got); got += part.length;
+          if (!list && got >= 8){ const n = new DataView(buf.buffer).getUint32(4, true); if (got >= 8 + n){ list = JSON.parse(new TextDecoder().decode(buf.subarray(8, 8 + n))); at = 8 + n; } }
+          while (list && k < list.length && got >= at + list[k][1]){
+            const [i, n] = list[k++], u = URL.createObjectURL(new Blob([buf.slice(at, at + n)], { type: "image/webp" })); at += n;
+            put(i, u, () => { URL.revokeObjectURL(u); s.ready++; if (o === outfit) progress(); });
+          }
+        };
+        if (res.body && res.body.getReader){ const rd = res.body.getReader(); for (;;){ const { done, value } = await rd.read(); if (done) break; if (!live()){ rd.cancel(); return; } eat(value); } }
+        else eat(new Uint8Array(await res.arrayBuffer()));
+        if (!list || k < list.length) throw new Error("short file");
+      } catch (e){
+        if (!live() || e.name === "AbortError") return;
+        if (++tries < 4) setTimeout(() => live() && ttQueue(job), 900 * tries);      // network hiccup: try again a few times
+        else { s.fail = true; if (o === outfit) progress(); }
+      }
+    } };
+    ttQueue(job);
     return s;
   }
+  // scrolled far away: let go of the frames (they come back from the browser cache)
+  function unload(){ for (const o in sets) if (sets[o].ctl) sets[o].ctl.abort(); sets = {}; hiCache.clear(); clearTimeout(hiT); }
   function frameImg(i){
     const s = sets[outfit]; if (!s) return null;
-    if (zoom > 1 && !s.hi){                          // zoomed: fetch the full-size frame
-      const key = outfit + i, h = hiCache[key];
-      if (h && h.complete && h.naturalWidth) return h;
-      if (!h){ const im = hiCache[key] = new Image(); im.onload = () => { if (key === outfit + f) draw(); }; im.src = url(outfit, i, true); }
+    if (zoom > 1 || cv.height > 1000){               // big or zoomed: once the figure rests, swap in the full-size frame
+      const key = outfit + i, h = hiCache.get(key); if (h && h.complete && h.naturalWidth) return h;
+      clearTimeout(hiT);
+      if (!h && !playing) hiT = setTimeout(() => { const im = new Image(); hiCache.set(key, im); if (hiCache.size > 10) hiCache.delete(hiCache.keys().next().value);
+        im.onload = () => { if (key === outfit + f) draw(); }; im.onerror = () => hiCache.delete(key); im.src = dir(outfit) + pad(i) + ".webp"; }, zoom > 1 ? 80 : 260);
     }
     for (let d = 0; d < N; d++){
       const a = s.imgs[(i + d) % N]; if (a) return a;
@@ -2980,6 +3012,7 @@ function initTurntable(el){
     const s = sets[outfit]; if (!s) return;
     loadBar.style.width = (s.ready / N * 100) + "%";
     loadTxt.textContent = `${s.ready} / ${N}`;
+    if (s.fail) loadTxt.textContent = "불러오지 못했어요 · 눌러서 다시";
     loadBox.classList.toggle("done", s.ready >= N);
   }
   function size(){
@@ -3022,6 +3055,7 @@ function initTurntable(el){
   let drag = null;
   stage.addEventListener("pointerdown", e => {
     if (e.target.closest("button")) return;
+    if (sets[outfit] && sets[outfit].fail){ delete sets[outfit]; load(outfit); progress(); }
     drag = { x: e.clientX, y: e.clientY, f, pan: panY, id: e.pointerId };
     stage.setPointerCapture(e.pointerId); stage.classList.add("drag");
     if (playing) setPlay(false); used();
@@ -3078,8 +3112,8 @@ function initTurntable(el){
   if ("ResizeObserver" in window) new ResizeObserver(size).observe(stage); else addEventListener("resize", size);
   if (matchMedia("(pointer: coarse)").matches) stage.querySelector(".tt-hint").textContent = "옆으로 밀어서 돌려 보기 · 두 번 탭해서 확대";
   setPlay(playing); size(); progress(); requestAnimationFrame(tick);
-  let started = false;
-  onScreen(stage, el.closest(".w-main"), 700, near => { if (near && !started){ started = true; load(outfit); progress(); draw(); } });
+  onScreen(stage, el.closest(".w-main"), 900, near => { if (near && !sets[outfit]){ load(outfit); progress(); draw(); } });
+  onScreen(stage, el.closest(".w-main"), 2600, near => { if (!near){ setPlay(false); unload(); } });
 }
 /* world walk-through: the Unity scene's meshes + baked lightmaps drawn with WebGL, WASD / touch stick, walkable grid for collision */
 function enterWorld(id){
