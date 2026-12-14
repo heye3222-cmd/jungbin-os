@@ -1174,14 +1174,29 @@ body.paging #desk{transform:none;opacity:.55}
 .wd-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:12px;padding:14px 16px;pointer-events:none}
 .wd-top b{font-size:15px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .wd-top button{margin-left:auto;pointer-events:auto;display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;background:rgba(11,13,20,.7);border:1px solid rgba(255,255,255,.22);color:#fff;font:inherit;font-size:13.5px;cursor:pointer}
-.wd-top button:hover{background:var(--acid);border-color:var(--acid);color:#0B0D14}
+.wd-top button:hover{background:#5B9DFF;border-color:#5B9DFF;color:#0B0D14}
 .wd-dot{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:rgba(255,255,255,.8);opacity:0;pointer-events:none}
-.wd-play.lock .wd-dot{opacity:1}
+.wd-play.lock .wd-dot,.wd-play.touch .wd-dot{opacity:1}
+.wd-play.aim .wd-dot{width:8px;height:8px;margin:-4px;background:#5B9DFF}
 .wd-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);padding:8px 14px;background:rgba(11,13,20,.65);font-size:13px;color:rgba(255,255,255,.85);white-space:nowrap;pointer-events:none;transition:opacity .6s}
 .wd-hint.off{opacity:0}
+.wd-top .wd-back{display:none}
+.wd-play.moved .wd-top .wd-back{display:flex}
+.wd-top .wd-back+button{margin-left:auto}
+.wd-play.moved .wd-top .wd-back+button{margin-left:0}
+.wd-tip{position:absolute;left:50%;top:50%;transform:translate(-50%,26px);max-width:min(320px,calc(100vw - 32px));padding:9px 14px 10px;background:rgba(11,13,20,.78);border-left:2px solid #5B9DFF;pointer-events:none;opacity:0;transition:opacity .15s;word-break:keep-all}
+.wd-tip.on{opacity:1}
+.wd-tip b{display:block;font-size:14px;font-weight:700;color:#fff}
+.wd-tip span{display:block;margin-top:2px;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.75)}
+.wd-tip em{display:block;margin-top:4px;font-style:normal;font-size:12px;font-weight:600;color:#5B9DFF}
+.wd-act{position:absolute;right:16px;bottom:72px;display:none;gap:8px}
+.wd-play.hold.touch .wd-act{display:flex}
+.wd-act button{height:48px;padding:0 20px;background:rgba(11,13,20,.78);border:1px solid rgba(255,255,255,.28);color:#fff;font:inherit;font-size:15px;font-weight:600}
+.wd-act button:last-child{background:#5B9DFF;border-color:#5B9DFF;color:#0B0D14}
+.wd-play.point{cursor:pointer}
 .wd-load{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;font-size:13px;color:rgba(255,255,255,.7);background:#05060A;transition:opacity .5s}
 .wd-load b{display:block;width:220px;height:2px;background:rgba(255,255,255,.12)}
-.wd-load b i{display:block;height:100%;width:0;background:var(--acid);transition:width .2s}
+.wd-load b i{display:block;height:100%;width:0;background:#5B9DFF;transition:width .2s}
 .wd-load.done{opacity:0;pointer-events:none}
 .wd-stick{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border:2px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(255,255,255,.06);pointer-events:none;display:none}
 .wd-stick i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:rgba(255,255,255,.55)}
@@ -1856,6 +1871,16 @@ const WORLDS = [
     desc:"도시 야경이 보이는 밤의 원룸이 콘셉트예요. 스탠드 조명만 켜 둔 어두운 분위기에 소파와 빈백, 침대를 두어 친구들과 모여 쉬는 공간으로 꾸몄고, 테이블 위 위스키와 과자, 주사위 같은 소품으로 같이 노는 느낌을 더했습니다.",
     credit:"iwaSync3 (HoshinoLabs), QvPen, Lura's Switch (VirtualFoxDesignStudio), DigitalClock (MIKI), Yodo PotatoChips (Yodokorochan), (AKI) BedMade, T_skybox_neon (つきのすとあ), 棚セット, Crystal Shader" }
 ];
+// what the viewer says about each kind of thing in a world: [name, one line]; which ones can be moved comes from world.json
+const WD_THINGS = {
+  dice:["주사위", "놓으면 데굴데굴 굴러가요."], whiskey:["위스키 병", "테이블에 놓아둔 위스키예요."], glass:["위스키 잔", "얼음이 든 잔이에요."],
+  vodka:["보드카 병", "서랍장 위에 모아 둔 병이에요."], chip:["감자칩", "한 조각씩 집을 수 있어요."], chipm:["명란맛 감자칩", "한 조각씩 집을 수 있어요."],
+  laptop:["노트북", "다른 자리로 옮겨 보세요."], beanbag:["빈백", "마음에 드는 자리로 옮겨 보세요."],
+  pen:["펜", "VRChat에서는 집어서 공중에 그림을 그릴 수 있어요."], eraser:["지우개", "VRChat에서는 펜으로 그린 선을 지울 수 있어요."],
+  screen:["영상 플레이어", "VRChat에서는 친구들과 같은 영상을 함께 볼 수 있어요."], mirror:["거울 스위치", "VRChat에서는 누르면 큰 거울이 켜져요."],
+  bedswitch:["침대 스위치", "VRChat에서는 누르면 침대에 누울 수 있어요."], clock:["디지털 시계", "VRChat에서는 지금 시각이 표시돼요."],
+  bowl:["감자칩 그릇", "위에 놓인 감자칩을 한 조각씩 집어 보세요."], bowlm:["명란맛 감자칩 그릇", "위에 놓인 감자칩을 한 조각씩 집어 보세요."]
+};
 function vrWorld(w, i){
   return `<div class="vr-work wd rv" data-world="${w.id}">
     <button class="tt-stage wd-card" data-wd-enter aria-label="${w.title} 들어가기">
@@ -1870,9 +1895,13 @@ function vrWorld(w, i){
         <div class="wd-pc"><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>걷기</dd></div>
         <div class="wd-pc"><dt><kbd>마우스</kbd></dt><dd>둘러보기</dd></div>
         <div class="wd-pc"><dt><kbd>Shift</kbd></dt><dd>달리기</dd></div>
+        <div class="wd-pc"><dt><kbd>클릭</kbd></dt><dd>물건 집기 · 놓기</dd></div>
+        <div class="wd-pc"><dt><kbd>휠</kbd><kbd>R</kbd></dt><dd>든 물건 거리 · 돌리기</dd></div>
+        <div class="wd-pc"><dt><kbd>T</kbd></dt><dd>물건 모두 제자리로</dd></div>
         <div class="wd-pc"><dt><kbd>ESC</kbd></dt><dd>마우스 풀기 · 한 번 더 누르면 나가기</dd></div>
         <div class="wd-tc"><dt><kbd>왼쪽 엄지</kbd></dt><dd>걷기</dd></div>
         <div class="wd-tc"><dt><kbd>오른쪽 밀기</kbd></dt><dd>둘러보기</dd></div>
+        <div class="wd-tc"><dt><kbd>물건 탭</kbd></dt><dd>집기 · 놓기</dd></div>
       </dl>
     </div>
     <div class="tt-note">
@@ -1883,7 +1912,7 @@ function vrWorld(w, i){
       <div>
         <dl class="tt-meta">
           <div><dt>날짜</dt><dd>${w.date}</dd></div>
-          <div><dt>둘러보기</dt><dd>1인칭 걷기</dd></div>
+          <div><dt>둘러보기</dt><dd>1인칭 걷기, 물건 옮기기</dd></div>
           <div class="tt-wide"><dt>툴</dt><dd>${w.tools}</dd></div>
           <div><dt>사용 에셋</dt><dd>${assetTags(w.credit)}</dd></div>
         </dl>
@@ -1969,7 +1998,7 @@ function caseVR(){
       </div>
       <div class="cs-full rv">
         <h3 class="cs-sub">월드<span>${WORLDS.length}</span></h3>
-        <p class="cs-grp-d">Unity 씬의 모델과 구워 둔 조명을 그대로 옮겨, 웹에서 직접 걸어 볼 수 있게 했습니다. 영상 플레이어나 펜 같은 기믹은 동작하지 않아요.</p>
+        <p class="cs-grp-d">Unity 씬의 모델과 구워 둔 조명을 그대로 옮겨, 웹에서 직접 걸어 볼 수 있게 했습니다. 주사위나 위스키 잔 같은 물건은 집어서 옮길 수 있고, 웹에서 동작하지 않는 기믹은 가까이서 바라보면 설명이 나와요.</p>
         <div class="vr-works">${WORLDS.map(vrWorld).join("")}</div>
       </div>
     </section>
@@ -3043,10 +3072,11 @@ function initTurntable(el){
 function enterWorld(id){
   const w = WORLDS.find(x => x.id === id); if (!w || document.querySelector(".wd-play")) return;
   const root = `assets/vr/${w.id}/`, touch = matchMedia("(pointer: coarse)").matches;
-  const box = document.createElement("div"); box.className = "wd-play";
+  const box = document.createElement("div"); box.className = "wd-play" + (touch ? " touch" : "");
   box.innerHTML = `<canvas></canvas><span class="wd-dot"></span><div class="wd-stick"><i></i></div>
-    <div class="wd-top"><b>${w.title}</b><button data-wd-exit><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>나가기</button></div>
-    <p class="wd-hint">${touch ? "왼쪽 엄지로 걷고 · 오른쪽을 밀어서 둘러보기" : "화면을 누르면 마우스로 둘러보기 · WASD 걷기 · Shift 달리기"}</p>
+    <div class="wd-tip"><b></b><span></span><em></em></div><div class="wd-act"><button data-wd-turn>돌리기</button><button data-wd-put>놓기</button></div>
+    <div class="wd-top"><b>${w.title}</b><button class="wd-back" data-wd-back>물건 제자리로</button><button data-wd-exit><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>나가기</button></div>
+    <p class="wd-hint">${touch ? "왼쪽 엄지로 걷고 · 오른쪽을 밀어서 둘러보기 · 물건을 탭하면 집기" : "화면을 누르면 마우스로 둘러보기 · WASD 걷기 · 물건 클릭하면 집기"}</p>
     <div class="wd-load"><span>월드 불러오는 중</span><b><i></i></b></div>`;
   document.body.appendChild(box);
   const cv = box.querySelector("canvas"), hint = box.querySelector(".wd-hint"), loadBox = box.querySelector(".wd-load"), bar = loadBox.querySelector("i");
@@ -3068,25 +3098,32 @@ function enterWorld(id){
   const keys = new Set();
   const kd = e => {
     if (e.key === "Escape"){ e.preventDefault(); e.stopImmediatePropagation(); if (!document.pointerLockElement && performance.now() - unlockT > 400) exit(); return; }
-    const k = e.code; if (/^(Key[WASD]|Arrow(Up|Down|Left|Right)|Shift(Left|Right))$/.test(k)){ keys.add(k); e.preventDefault(); hideHint(); }
+    const k = e.code; if (k === "KeyR" && !e.repeat){ turn(); e.preventDefault(); return; } if (k === "KeyT" && !e.repeat){ allBack(); e.preventDefault(); return; }
+    if (/^(Key[WASD]|Arrow(Up|Down|Left|Right)|Shift(Left|Right))$/.test(k)){ keys.add(k); e.preventDefault(); hideHint(); }
   };
   const ku = e => keys.delete(e.code);
   addEventListener("keydown", kd, true); addEventListener("keyup", ku, true);
   let hintT = 0; const hideHint = () => { if (!hintT) hintT = setTimeout(() => hint.classList.add("off"), 2500); };
   let unlockT = 0;
   const plc = () => { const on = document.pointerLockElement === cv; if (!on) unlockT = performance.now(); box.classList.toggle("lock", on);
-    if (on){ hint.textContent = "ESC: 마우스 풀기"; hint.classList.remove("off"); clearTimeout(hintT); hintT = 0; hideHint(); }
+    if (held) holdHint();
+    else if (on){ hint.textContent = "물건 클릭: 집기 · ESC: 마우스 풀기"; hint.classList.remove("off"); clearTimeout(hintT); hintT = 0; hideHint(); }
     else if (alive && !touch){ hint.textContent = "화면을 누르면 다시 둘러보기 · ESC 한 번 더 누르면 나가기"; hint.classList.remove("off"); clearTimeout(hintT); hintT = 0; } };
   document.addEventListener("pointerlockchange", plc);
   let yaw = 0, pitch = 0;
   const look = (dx, dy, k) => { yaw += dx * k; pitch = Math.max(-1.45, Math.min(1.45, pitch - dy * k)); };
   cv.addEventListener("mousemove", e => { if (document.pointerLockElement === cv) look(e.movementX, e.movementY, .0022); });
   const ptr = new Map(); let stick = null; const stickEl = box.querySelector(".wd-stick"), knob = stickEl.querySelector("i");
+  let cur = null;                                     // mouse position while the pointer isn't locked
+  cv.addEventListener("pointermove", e => { if (e.pointerType === "mouse") cur = [e.clientX, e.clientY]; });
+  cv.addEventListener("wheel", e => { e.preventDefault(); if (held) held.dist = Math.max(.35, Math.min(2.6, held.dist - Math.sign(e.deltaY) * .12)); }, { passive: false });
+  cv.addEventListener("contextmenu", e => e.preventDefault());
+  box.querySelector("[data-wd-turn]").onclick = () => turn(); box.querySelector("[data-wd-put]").onclick = () => put(); box.querySelector("[data-wd-back]").onclick = () => allBack();
   cv.addEventListener("pointerdown", e => {
-    if (document.pointerLockElement === cv) return;
+    if (document.pointerLockElement === cv){ if (e.button === 0) act(null); return; }
     try { cv.setPointerCapture(e.pointerId); } catch (_) {}
     const left = e.pointerType === "touch" && e.clientX < innerWidth * .45 && !stick;
-    ptr.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, stick: left });
+    ptr.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t0: performance.now(), stick: left });
     if (left){ stick = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0 }; stickEl.style.display = "block"; stickEl.style.left = e.clientX + "px"; stickEl.style.top = e.clientY + "px"; knob.style.transform = ""; }
     box.style.cursor = "grabbing"; hideHint();
   });
@@ -3097,8 +3134,10 @@ function enterWorld(id){
     look(-(e.clientX - p.x), -(e.clientY - p.y), (touch ? .006 : .004)); p.x = e.clientX; p.y = e.clientY;
   });
   const up = e => { const p = ptr.get(e.pointerId); if (!p) return; ptr.delete(e.pointerId); box.style.cursor = "";
-    if (p.stick){ stick = null; stickEl.style.display = "none"; return; }
-    if (!touch && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) < 5 && cv.requestPointerLock) { try { const r = cv.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch (_) {} } };
+    const tap = e.type === "pointerup" && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) < (e.pointerType === "mouse" ? 5 : 12) && performance.now() - p.t0 < 400 && !e.button;
+    if (p.stick){ stick = null; stickEl.style.display = "none"; }
+    if (tap) act([e.clientX, e.clientY]);
+    if (tap && e.pointerType === "mouse" && cv.requestPointerLock) { try { const r = cv.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch (_) {} } };
   cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
   if (!gl || (!isGL2 && !gl.getExtension("OES_element_index_uint"))) return;
   // ---- gl setup ----
@@ -3106,9 +3145,11 @@ function enterWorld(id){
   const prog = (vs, fs) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
     const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++){ const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); } return { p, u }; };
   const LIFT = "c=pow(max(c,0.),vec3(1./2.2));c=pow(c,vec3(.8));";   // night scene: same gentle shadow lift as before
-  const M = prog(`attribute vec3 aP,aN;attribute vec2 aU,aL;attribute vec3 aC;uniform vec3 uE,uR,uUp,uF;uniform vec4 uPr;varying vec2 vU,vL;varying vec3 vC,vP,vN;
-    void main(){vec3 d=aP-uE;float z=dot(d,uF);gl_Position=vec4(dot(d,uR)*uPr.x,dot(d,uUp)*uPr.y,z*uPr.z+uPr.w,z);vU=aU;vL=aL;vC=aC;vP=aP;vN=aN;}`,
-    `precision highp float;varying vec2 vU,vL;varying vec3 vC,vP,vN;uniform sampler2D uT,uLm,uEt;uniform vec4 uCol;uniform vec3 uEm;uniform float uLs,uHasLm,uHasT,uHasEt,uCut,uMode;
+  const M = prog(`attribute vec3 aP,aN;attribute vec2 aU,aL;attribute vec3 aC;uniform vec3 uE,uR,uUp,uF,uIc,uIt;uniform mat3 uIm;uniform float uGl;uniform vec4 uPr;varying vec2 vU,vL;varying vec3 vC,vP,vN;
+    void main(){vec3 P=uIm*(aP-uIc)+uIc+uIt;vec3 d=P-uE;float z=dot(d,uF);gl_Position=vec4(dot(d,uR)*uPr.x,dot(d,uUp)*uPr.y,z*uPr.z+uPr.w,z);vU=aU;vL=aL;vC=aC;vP=P;
+      vec3 N=aN;if(uGl>.5){N=vec3(aL.x,1.-abs(aL.x)-abs(aL.y),aL.y);if(N.y<0.)N.xz=(1.-abs(N.zx))*vec2(N.x>=0.?1.:-1.,N.z>=0.?1.:-1.);}   // glass keeps its normal in the lightmap slot
+      vN=uIm*N;}`,
+    `precision highp float;varying vec2 vU,vL;varying vec3 vC,vP,vN;uniform sampler2D uT,uLm,uEt;uniform vec4 uCol;uniform vec3 uEm,uHi,uE;uniform float uGl;uniform float uLs,uHasLm,uHasT,uHasEt,uCut,uMode;
     uniform int uLN;uniform vec4 uLP[4],uLC[4],uLD[4];
     vec3 rt(){vec3 s=vec3(0.),n=normalize(vN);
       for(int i=0;i<4;i++){if(i>=uLN)break;vec3 l;float at=1.;
@@ -3117,11 +3158,19 @@ function enterWorld(id){
           if(uLP[i].w>1.5)at*=smoothstep(uLD[i].w,mix(uLD[i].w,1.,.2),dot(-l,uLD[i].xyz));}
         s+=uLC[i].rgb*at*max(dot(n,l),0.);}
       return s;}
-    void main(){vec4 t=uHasT>.5?texture2D(uT,vU):vec4(1.);vec3 alb=pow(t.rgb,vec3(2.2))*uCol.rgb;float a=t.a*uCol.a;
+    void main(){
+      if(uGl>.5){float f=pow(1.-abs(dot(normalize(vN),normalize(uE-vP))),2.2);vec3 c=vec3(.82,.9,1.)*(max(vC,vec3(0.))*5.+.012);${LIFT}
+        gl_FragColor=vec4(c*(.7+.6*f)+uHi*.8,.07+.62*f);return;}
+      vec4 t=uHasT>.5?texture2D(uT,vU):vec4(1.);vec3 alb=pow(t.rgb,vec3(2.2))*uCol.rgb;float a=t.a*uCol.a;
       if(uMode>.5&&uMode<1.5&&a<uCut)discard;
       vec4 lq=texture2D(uLm,vL);vec3 L=(uHasLm>.5?lq.rgb*lq.rgb*lq.a*lq.a*uLs:max(vC,vec3(0.)))+rt();
       vec3 c=alb*L+uEm*(uHasEt>.5?pow(texture2D(uEt,vU).rgb,vec3(2.2)):vec3(1.));${LIFT}
-      gl_FragColor=vec4(c,uMode>1.5?a:1.);}`);
+      gl_FragColor=vec4(c+uHi*(.4+c),uMode>1.5?a:1.);}`);
+  // soft ring on the surface where the held thing will land
+  const K = prog(`attribute vec2 p;uniform vec3 uE,uR,uUp,uF,uO;uniform float uRad;uniform vec4 uPr;varying vec2 v;
+    void main(){v=p;vec3 d=uO+vec3(p.x*uRad,0.,p.y*uRad)-uE;float z=dot(d,uF);gl_Position=vec4(dot(d,uR)*uPr.x,dot(d,uUp)*uPr.y,z*uPr.z+uPr.w,z);}`,
+    `precision highp float;varying vec2 v;void main(){float r=length(v);float a=smoothstep(1.,.86,r)*(.16+.5*smoothstep(.66,.86,r));gl_FragColor=vec4(.36,.61,1.,a);}`);
+  const quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
   const S = prog(`attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,.9999,1.);}`,
     `precision highp float;varying vec2 v;uniform sampler2D uS;uniform vec3 uR,uUp,uF;uniform vec2 uK;
     void main(){vec3 d=normalize(uF+v.x*uK.x*uR+v.y*uK.y*uUp);vec2 u=vec2(.5+atan(d.x,d.z)/6.2831853,.5-asin(clamp(d.y,-1.,1.))/3.1415927);
@@ -3145,6 +3194,161 @@ function enterWorld(id){
   const img = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = root + src; });
   let D, groups = [], texs = [], lms = [], sky = null, grid;
   let pos = [0, 0, 0], vy = 0;
+  // ---- things: pick up, carry, put down ----
+  const tipEl = box.querySelector(".wd-tip"), tipB = tipEl.querySelector("b"), tipS = tipEl.querySelector("span"), tipE = tipEl.querySelector("em");
+  let things = [], solid = null, held = null, hover = null, tipKey = "";
+  const qMul = (a, b) => [a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1], a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0], a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3], a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];
+  const qAxis = (x, y, z, a) => { const s = Math.sin(a / 2); return [x * s, y * s, z * s, Math.cos(a / 2)]; };
+  const qMix = (a, b, k) => { const s = a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3] < 0 ? -1 : 1, r = a.map((v, i) => v * (1 - k) + s * b[i] * k), l = Math.hypot(...r) || 1; return r.map(v => v / l); };
+  const qMat = q => { const [x, y, z, w] = q; return [1-2*(y*y+z*z), 2*(x*y-z*w), 2*(x*z+y*w), 2*(x*y+z*w), 1-2*(x*x+z*z), 2*(y*z-x*w), 2*(x*z-y*w), 2*(y*z+x*w), 1-2*(x*x+y*y)]; };   // rows
+  const ID = [0, 0, 0, 1];
+  // triangle tree for rays: tri = 9 floats per triangle; returns cast(origin, dir, max) -> distance or Infinity
+  function rayTree(tri){
+    const n = tri.length / 9, ord = new Uint32Array(n), cen = new Float32Array(n * 3), nodes = [];
+    for (let i = 0; i < n; i++){ ord[i] = i; for (let k = 0; k < 3; k++) cen[i*3+k] = (tri[i*9+k] + tri[i*9+3+k] + tri[i*9+6+k]) / 3; }
+    const build = (a, b) => {
+      const mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9], cn = [1e9, 1e9, 1e9], cx = [-1e9, -1e9, -1e9];
+      for (let i = a; i < b; i++){ const o = ord[i] * 9, c = ord[i] * 3;
+        for (let k = 0; k < 3; k++){ const p = tri[o+k], q = tri[o+3+k], r = tri[o+6+k]; mn[k] = Math.min(mn[k], p, q, r); mx[k] = Math.max(mx[k], p, q, r); cn[k] = Math.min(cn[k], cen[c+k]); cx[k] = Math.max(cx[k], cen[c+k]); } }
+      const id = nodes.length, nd = { mn, mx, a, b, l: -1, r: -1 }; nodes.push(nd);
+      if (b - a > 6){
+        const e = cx.map((v, k) => v - cn[k]), ax = e[0] > e[1] ? (e[0] > e[2] ? 0 : 2) : (e[1] > e[2] ? 1 : 2), mid = (cn[ax] + cx[ax]) / 2;
+        let i = a, j = b - 1;
+        while (i <= j){ if (cen[ord[i]*3+ax] < mid) i++; else { const s = ord[i]; ord[i] = ord[j]; ord[j] = s; j--; } }
+        if (i === a || i === b) i = (a + b) >> 1;
+        nd.l = build(a, i); nd.r = build(i, b);
+      }
+      return id;
+    };
+    if (n) build(0, n);
+    const st = new Int32Array(128);
+    return (o, d, max) => {
+      if (!n) return Infinity;
+      let best = max, hit = false, sp = 0; st[sp++] = 0;
+      const iv = [1 / (d[0] || 1e-12), 1 / (d[1] || 1e-12), 1 / (d[2] || 1e-12)];
+      while (sp){
+        const nd = nodes[st[--sp]]; let t0 = 0, t1 = best;
+        for (let k = 0; k < 3; k++){ let a = (nd.mn[k] - o[k]) * iv[k], b = (nd.mx[k] - o[k]) * iv[k]; if (a > b){ const s = a; a = b; b = s; } if (a > t0) t0 = a; if (b < t1) t1 = b; }
+        if (t0 > t1 + 1e-6) continue;
+        if (nd.l >= 0){ st[sp++] = nd.l; st[sp++] = nd.r; continue; }
+        for (let i = nd.a; i < nd.b; i++){
+          const q = ord[i] * 9, ax = tri[q], ay = tri[q+1], az = tri[q+2], e1x = tri[q+3]-ax, e1y = tri[q+4]-ay, e1z = tri[q+5]-az, e2x = tri[q+6]-ax, e2y = tri[q+7]-ay, e2z = tri[q+8]-az;
+          const px = d[1]*e2z-d[2]*e2y, py = d[2]*e2x-d[0]*e2z, pz = d[0]*e2y-d[1]*e2x, det = e1x*px+e1y*py+e1z*pz; if (Math.abs(det) < 1e-12) continue;
+          const f = 1 / det, sx = o[0]-ax, sy = o[1]-ay, sz = o[2]-az, u = (sx*px+sy*py+sz*pz)*f; if (u < 0 || u > 1) continue;
+          const qx = sy*e1z-sz*e1y, qy = sz*e1x-sx*e1z, qz = sx*e1y-sy*e1x, v = (d[0]*qx+d[1]*qy+d[2]*qz)*f; if (v < 0 || u + v > 1) continue;
+          const t = (e2x*qx+e2y*qy+e2z*qz)*f; if (t > 1e-4 && t < best){ best = t; hit = true; }
+        }
+      }
+      return hit ? best : Infinity;
+    };
+  }
+  function makeThings(bin){
+    const pts = it => { const gs = groups.filter(g => g.it === it), out = new Float32Array(gs.reduce((s, g) => s + g.ic, 0) * 3); let k = 0;
+      for (const g of gs){ const P = new Float32Array(bin, g.o, g.vc * 3), I = new Uint32Array(bin, g.o + g.vc * (D.v === 2 ? 52 : 40), g.ic); for (let i = 0; i < g.ic; i++){ const v = I[i] * 3; out[k++] = P[v]; out[k++] = P[v+1]; out[k++] = P[v+2]; } } return out; };
+    groups.forEach(g => { if (g.it === undefined) g.it = -1; });
+    solid = rayTree(pts(-1));
+    things = (D.items || []).map((x, i) => {
+      const v = pts(i), mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+      for (let j = 0; j < v.length; j++){ const k = j % 3; if (v[j] < mn[k]) mn[k] = v[j]; if (v[j] > mx[k]) mx[k] = v[j]; }
+      const c = mn.map((a, k) => (a + mx[k]) / 2), h = mn.map((a, k) => (mx[k] - a) / 2);
+      for (let j = 0; j < v.length; j++) v[j] -= c[j % 3];
+      const th = { k: x.k, mv: !!x.mv, c, h, v, r: Math.hypot(...h), cast: rayTree(v), t: [0, 0, 0], q: ID, m: qMat(ID), q0: ID, an: null };
+      if (x.k === "dice"){                            // how far the die is turned in the scene, so it always lands flat
+        let best = 1e9, by = 0; for (let a = 0; a < 90; a++){ const s = Math.sin(a*Math.PI/180), cs = Math.cos(a*Math.PI/180); let m = 0; for (let j = 0; j < v.length; j += 27) m = Math.max(m, Math.abs(v[j]*cs + v[j+2]*s), Math.abs(v[j+2]*cs - v[j]*s)); if (m < best){ best = m; by = a; } }
+        th.q0 = qAxis(0, 1, 0, by * Math.PI / 180); th.half = best;
+      }
+      return th;
+    });
+  }
+  const setQ = (it, q) => { it.q = q; it.m = qMat(q); };
+  const mid = it => [it.c[0] + it.t[0], it.c[1] + it.t[1], it.c[2] + it.t[2]];
+  const castThing = (it, o, d, max) => { const c = mid(it), x = o[0]-c[0], y = o[1]-c[1], z = o[2]-c[2], b = x*d[0]+y*d[1]+z*d[2], q = x*x+y*y+z*z-it.r*it.r; if (q > 0 && (b > 0 || b*b < q)) return Infinity;
+    const m = it.m; return it.cast([m[0]*x+m[3]*y+m[6]*z, m[1]*x+m[4]*y+m[7]*z, m[2]*x+m[5]*y+m[8]*z], [m[0]*d[0]+m[3]*d[1]+m[6]*d[2], m[1]*d[0]+m[4]*d[1]+m[7]*d[2], m[2]*d[0]+m[5]*d[1]+m[8]*d[2]], max); };
+  function castAll(o, d, max, skip){
+    let t = solid(o, d, max), it = null; if (t === Infinity) t = max + 1;
+    for (const x of things){ if (x === skip || x.an) continue; const a = castThing(x, o, d, Math.min(t, max)); if (a < t){ t = a; it = x; } }
+    return { t: t > max ? Infinity : t, it };
+  }
+  // world-space box of a thing at turn q, relative to its middle
+  function extent(it, q){ const m = qMat(q), v = it.v, a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9];
+    for (let i = 0; i < v.length; i += 3) for (let k = 0; k < 3; k++){ const s = m[k*3]*v[i] + m[k*3+1]*v[i+1] + m[k*3+2]*v[i+2]; if (s < a[k]) a[k] = s; if (s > b[k]) b[k] = s; } return [a, b]; }
+  function camera(){
+    const fov = (touch && innerWidth < innerHeight ? 80 : 72) * Math.PI / 180, th = Math.tan(fov / 2), asp = cv.width / cv.height;
+    const cp = Math.cos(pitch), sp = Math.sin(pitch), sy = Math.sin(yaw), cy = Math.cos(yaw), F = [cp * sy, sp, cp * cy], R = [cy, 0, -sy];
+    return { th, asp, F, R, Up: [F[1] * R[2] - F[2] * R[1], F[2] * R[0] - F[0] * R[2], F[0] * R[1] - F[1] * R[0]], E: [pos[0], pos[1] + D.eye, pos[2]] };
+  }
+  function aimDir(C, at){
+    if (!at) return C.F; const x = (at[0] / innerWidth * 2 - 1) * C.th * C.asp, y = (1 - at[1] / innerHeight * 2) * C.th, d = C.F.map((f, k) => f + x * C.R[k] + y * C.Up[k]), l = Math.hypot(...d); return d.map(v => v / l);
+  }
+  // the thing under the aim; small ones also count when the aim is just beside them
+  function lookAt(at){
+    const C = camera(), d = aimDir(C, at), hit = castAll(C.E, d, 6, null);
+    if (hit.it && hit.it.mv && hit.t < 3.2) return hit.it;
+    let best = null, ba = touch ? .09 : .04;
+    for (const x of things){ if (!x.mv || x.an) continue; const c = mid(x), v = c.map((a, k) => a - C.E[k]), l = Math.hypot(...v); if (l > 2.6) continue;
+      const u = v.map(a => a / l), a = Math.acos(Math.min(1, u[0]*d[0]+u[1]*d[1]+u[2]*d[2])); if (a < ba){ const h = castAll(C.E, u, l + .01, x); if (h.t > l - x.r - .02){ ba = a; best = x; } } }
+    return best || (hit.it && hit.t < 4.5 ? hit.it : null);
+  }
+  const holdHint = () => { hint.textContent = touch ? "바라보는 곳으로 물건이 따라와요 · 탭하면 놓기" : "클릭: 놓기 · 휠: 거리 · R: 돌리기"; hint.classList.remove("off"); clearTimeout(hintT); hintT = 1; };
+  function act(at){ if (!D || !things.length) return; if (held){ put(); return; } const it = lookAt(at); if (it && it.mv) take(it); }
+  function take(it){
+    const c = mid(it), [a, b] = extent(it, it.q), lo = c[1] + a[1], hi = c[1] + b[1];
+    const on = things.filter(x => { if (x === it || !x.mv || x.an) return false; const m = mid(x), l = m[1] + extent(x, x.q)[0][1]; return m[0] > c[0]+a[0] && m[0] < c[0]+b[0] && m[2] > c[2]+a[2] && m[2] < c[2]+b[2] && l > lo + .04 && l < hi + .06; });
+    held = { it, big: it.r > .6, dist: Math.max(.6, Math.min(1.3, .5 + it.r * 2)), q: qMul(qAxis(0, 1, 0, -yaw), it.q), turn: 0 };
+    box.classList.add("hold", "moved"); holdHint();
+    on.forEach(x => drop(x, false));                 // whatever stood on it falls down
+  }
+  function turn(){ if (held) held.turn += Math.PI / 4; }
+  function put(){ if (!held) return; const it = held.it; held = null; box.classList.remove("hold"); drop(it, true); hint.textContent = touch ? "물건을 탭하면 집기" : "물건 클릭: 집기 · T: 모두 제자리로"; hintT = 0; hideHint(); }
+  const DIRS = [[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]];
+  const below = (it, p, ex) => { let y = -Infinity; for (const [dx, dz] of [[0, 0], [.35, 0], [-.35, 0], [0, .35], [0, -.35]]){ const h = castAll([p[0] + dx * ex[0], p[1], p[2] + dz * ex[2]], [0, -1, 0], 8, it); if (h.t < Infinity) y = Math.max(y, p[1] - h.t); } return y; };
+  function drop(it, thrown){
+    let q1 = it.q, spin = 0, hop = .12; const p = mid(it), from = it.t.slice();
+    if (it.k === "dice"){                             // a random face up, thrown a little forward
+      const f = [[0,0,0,0],[1,0,0,1],[1,0,0,2],[1,0,0,3],[0,0,1,1],[0,0,1,3]][Math.random() * 6 | 0];
+      q1 = qMul(qAxis(0, 1, 0, Math.random() * 6.283), qMul(qAxis(f[0], f[1], f[2], f[3] * Math.PI / 2), it.q0)); spin = thrown ? 2 : 1; hop = .34;
+      const dir = [Math.sin(yaw), 0, Math.cos(yaw)], free = castAll(p, dir, 2, it).t, go = thrown ? Math.max(0, Math.min(.45 + Math.random() * .4, free - it.half * 1.6)) : 0;
+      p[0] += dir[0] * go; p[2] += dir[2] * go;
+    } else if (it.k === "pen" && Math.abs(it.m[4]) > .7) q1 = qMul(qAxis(0, 1, 0, yaw + .5), qAxis(1, 0, 0, Math.PI / 2));   // a pen lies down
+    const [a, b] = extent(it, q1), ex = b.map((v, k) => (v - a[k]) / 2);
+    for (const d of DIRS){ const k = d[0] ? 0 : 2, s = solid(p, d, ex[k]); if (s < ex[k]) p[k] -= d[k] * (ex[k] - s); }          // not inside a wall
+    const y = below(it, p, ex);
+    if (y === -Infinity){ home(it); return; }
+    const to = [p[0] - it.c[0], y - a[1] + .001 - it.c[1], p[2] - it.c[2]], h = Math.max(0, from[1] - to[1]), tf = Math.max(.08, Math.sqrt(2 * h / 9.8));
+    const tb = it.mv && !thrown ? 0 : 2 * hop * tf, tb2 = it.k === "dice" ? tb * hop * 1.4 : 0;
+    const ax = it.k === "dice" ? [Math.cos(yaw), 0, -Math.sin(yaw)] : [0, 1, 0];
+    it.an = { s: 0, T: tf + tb + tb2 + (it.k === "dice" ? .18 : 0), from, to, h, tf, tb, tb2, q0: it.q, q1, spin, ax, floor: y };
+  }
+  function home(it){ it.an = { s: 0, T: .45, from: it.t.slice(), to: [0, 0, 0], q0: it.q, q1: ID, fly: true }; }
+  function allBack(){ if (held){ held = null; box.classList.remove("hold"); } things.forEach(x => { if (x.mv && (x.an || x.t.some(v => Math.abs(v) > 1e-4) || x.q !== ID)) home(x); }); box.classList.remove("moved"); hint.textContent = "물건을 모두 제자리로 돌려놨어요"; hint.classList.remove("off"); hintT = 0; hideHint(); }
+  function stepThings(dt){
+    for (const it of things){
+      const a = it.an; if (!a) continue; a.s += dt; const k = Math.min(1, a.s / a.T), e = 1 - (1 - k) ** 3;
+      if (a.fly){ it.t = a.from.map((v, i) => v + (a.to[i] - v) * e); setQ(it, qMix(a.q0, a.q1, e)); }
+      else {
+        let y; const g = 9.8, s = a.s;
+        if (s < a.tf) y = a.to[1] + a.h * (1 - (s / a.tf) ** 2); else if (s < a.tf + a.tb){ const u = s - a.tf; y = a.to[1] + g / 2 * u * (a.tb - u); } else if (s < a.tf + a.tb + a.tb2){ const u = s - a.tf - a.tb; y = a.to[1] + g / 2 * u * (a.tb2 - u); } else y = a.to[1];
+        let q = qMix(a.q0, a.q1, e); if (a.spin) q = qMul(qAxis(a.ax[0], a.ax[1], a.ax[2], -a.spin * 6.2832 * (1 - e)), q); setQ(it, q);
+        if (it.k === "dice"){ const m = qMat(qMul(q, [-it.q0[0], -it.q0[1], -it.q0[2], it.q0[3]])), o = it.half * (Math.abs(m[3]) + Math.abs(m[4]) + Math.abs(m[5])); y = Math.max(y, a.floor + o - it.c[1]); }
+        it.t = [a.from[0] + (a.to[0] - a.from[0]) * e, y, a.from[2] + (a.to[2] - a.from[2]) * e];
+      }
+      if (k >= 1){ it.t = a.to.slice(); setQ(it, a.q1); it.an = null; }
+    }
+    const C = camera();
+    if (held){
+      const it = held.it; let p;
+      if (held.big){ const f = [Math.sin(yaw), 0, Math.cos(yaw)], y = pos[1] + it.h[1] + .12, s = castAll([pos[0], y, pos[2]], f, 3, it).t, d = Math.max(.5, Math.min(it.r + .75, s - it.r * .7)); p = [pos[0] + f[0] * d, y, pos[2] + f[2] * d]; }
+      else { const s = castAll(C.E, C.F, held.dist + it.r, it).t, d = Math.max(.22, Math.min(held.dist, s - it.r * .7)); p = C.E.map((v, k) => v + C.F[k] * d); }
+      const k = Math.min(1, dt * 14); it.t = it.t.map((v, i) => v + (p[i] - it.c[i] - v) * k);
+      setQ(it, qMix(it.q, qMul(qAxis(0, 1, 0, yaw + held.turn), held.q), k));
+    }
+    // name tag
+    const locked = document.pointerLockElement === cv, at = locked || touch ? null : cur; hover = held ? null : lookAt(at);
+    const key = hover ? hover.k : ""; box.classList.toggle("aim", !!(hover && hover.mv)); box.classList.toggle("point", !!(hover && hover.mv && !locked));
+    if (key !== tipKey){ tipKey = key; tipEl.classList.toggle("on", !!key);
+      if (key){ const x = WD_THINGS[key] || [key, ""]; tipB.textContent = x[0]; tipS.textContent = x[1]; tipE.textContent = hover.mv ? (touch ? "탭해서 집기" : "클릭해서 집기") : ""; tipE.style.display = hover.mv ? "" : "none"; } }
+    tipEl.style.left = at ? Math.max(170, Math.min(innerWidth - 170, at[0])) + "px" : ""; tipEl.style.top = at ? Math.min(innerHeight - 190, at[1]) + "px" : "";
+  }
   (async () => {
     try {
       D = await (await fetch(root + "world.json")).json();
@@ -3175,6 +3379,7 @@ function enterWorld(id){
       const stride = D.v === 2 ? 52 : 40;
       groups = D.groups.map(g => { const o = g.o + g.vc * stride; idx.set(new Uint32Array(bin, o, g.ic), io); const r = { ...g, io, vb }; io += g.ic; return r; });
       const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+      makeThings(bin);
       grid = D.grid; pos = [D.spawn[0], D.spawn[1], D.spawn[2]]; yaw = D.spawn[3] * Math.PI / 180;
       loadBox.classList.add("done"); size(); raf = requestAnimationFrame(frame);
     } catch (e){ console.error(e); fail("월드를 불러오지 못했어요."); }
@@ -3201,14 +3406,12 @@ function enterWorld(id){
     const tryMove = (nx, nz) => { const h = floor(nx, nz); if (h === null || Math.abs(h - pos[1]) > .4) return false; pos[0] = nx; pos[2] = nz; vy = h; return true; };
     if (mx || mz){ tryMove(pos[0] + mx, pos[2] + mz) || tryMove(pos[0] + mx, pos[2]) || tryMove(pos[0], pos[2] + mz); }
     pos[1] += (vy - pos[1]) * Math.min(1, dt * 12);
+    if (things.length) stepThings(dt);
     draw(); raf = requestAnimationFrame(frame);
   }
   function draw(){
     const W = cv.width, H = cv.height; gl.viewport(0, 0, W, H);
-    const fov = (touch && innerWidth < innerHeight ? 80 : 72) * Math.PI / 180, th = Math.tan(fov / 2), asp = W / H;
-    const cp = Math.cos(pitch), sp = Math.sin(pitch), sy = Math.sin(yaw), cy = Math.cos(yaw);
-    const F = [cp * sy, sp, cp * cy], R = [cy, 0, -sy], Up = [F[1] * R[2] - F[2] * R[1], F[2] * R[0] - F[0] * R[2], F[0] * R[1] - F[1] * R[0]];
-    const E = [pos[0], pos[1] + D.eye, pos[2]], n = .05, fa = 400;
+    const { th, asp, F, R, Up, E } = camera(), n = .05, fa = 400;
     gl.clearColor(.02, .02, .04, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     // sky
     gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
@@ -3232,10 +3435,14 @@ function enterWorld(id){
     if (!hasN && A[4] >= 0) gl.vertexAttrib3f(A[4], 0, 1, 0);
     gl.bindBuffer(gl.ARRAY_BUFFER, groups[0].vb);
     const trans = groups.filter(g => D.mats[g.m].mode === 2)
-      .map(g => [g, (g.c[0] - E[0]) ** 2 + (g.c[1] - E[1]) ** 2 + (g.c[2] - E[2]) ** 2]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+      .map(g => { const o = g.it >= 0 ? things[g.it].t : ID; return [g, (g.c[0] + o[0] - E[0]) ** 2 + (g.c[1] + o[1] - E[1]) ** 2 + (g.c[2] + o[2] - E[2]) ** 2]; }).sort((a, b) => b[1] - a[1]).map(x => x[0]);
     const list = groups.filter(g => D.mats[g.m].mode !== 2).concat(trans);
+    let last = null;
     for (const g of list){
-      const m = D.mats[g.m];
+      const m = D.mats[g.m], x = g.it >= 0 ? things[g.it] : 0;
+      if (x !== last){ last = x; const q = x ? x.m : [1, 0, 0, 0, 1, 0, 0, 0, 1];
+        gl.uniformMatrix3fv(u.uIm, false, [q[0], q[3], q[6], q[1], q[4], q[7], q[2], q[5], q[8]]); gl.uniform3fv(u.uIc, x ? x.c : [0, 0, 0]); gl.uniform3fv(u.uIt, x ? x.t : [0, 0, 0]);
+        gl.uniform3fv(u.uHi, x && x === hover && x.mv ? [.12, .22, .42] : [0, 0, 0]); }
       if (m.mode === 2){ gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); } else { gl.disable(gl.BLEND); gl.depthMask(true); }
       if (m.two) gl.disable(gl.CULL_FACE); else { gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); }
       const o = g.o, vc = g.vc;
@@ -3250,11 +3457,21 @@ function enterWorld(id){
       gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, m.et >= 0 ? texs[m.et] : white);
       gl.uniform4fv(u.uCol, m.c); gl.uniform3fv(u.uEm, m.e);
       gl.uniform1f(u.uLs, lm ? D.lms[g.lm] : 0); gl.uniform1f(u.uHasLm, lm ? 1 : 0); gl.uniform1f(u.uHasT, m.t >= 0 ? 1 : 0); gl.uniform1f(u.uHasEt, m.et >= 0 ? 1 : 0);
-      gl.uniform1f(u.uCut, m.cut); gl.uniform1f(u.uMode, m.mode);
+      gl.uniform1f(u.uGl, m.g && g.lm < 0 ? 1 : 0); gl.uniform1f(u.uCut, m.cut); gl.uniform1f(u.uMode, m.mode);
       gl.drawElements(gl.TRIANGLES, g.ic, gl.UNSIGNED_INT, g.io * 4);
     }
-    gl.depthMask(true); gl.disable(gl.BLEND);
     A.forEach(a => a >= 0 && gl.disableVertexAttribArray(a));
+    if (held){
+      const c = mid(held.it), h = castAll(c, [0, -1, 0], 6, held.it).t;
+      if (h < Infinity){
+        gl.useProgram(K.p); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.disable(gl.CULL_FACE);
+        const l = gl.getAttribLocation(K.p, "p"); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+        gl.uniform3fv(K.u.uE, E); gl.uniform3fv(K.u.uR, R); gl.uniform3fv(K.u.uUp, Up); gl.uniform3fv(K.u.uF, F); gl.uniform4f(K.u.uPr, 1 / (th * asp), 1 / th, (fa + n) / (fa - n), -2 * fa * n / (fa - n));
+        gl.uniform3f(K.u.uO, c[0], c[1] - h + .006, c[2]); gl.uniform1f(K.u.uRad, Math.max(.07, Math.min(.75, Math.max(held.it.h[0], held.it.h[2]) * 1.25)));
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.disableVertexAttribArray(l);
+      }
+    }
+    gl.depthMask(true); gl.disable(gl.BLEND);
   }
 }
 function toggleMax(){ page.classList.toggle("max"); }
