@@ -1869,11 +1869,7 @@ const VR_WORKS = [
     outfits:[{k:"hoodie", n:"후드티", a:"Agitation"}, {k:"shirt", n:"셔츠", a:"DAx2"}, {k:"sweat", n:"맨투맨", a:"Myantom"}],
     desc:"주황색 단발에 여우 귀와 커다란 꼬리 세 개를 단 여우 캐릭터입니다. 후드티는 머리색에 맞춘 주황색 오버사이즈 한 벌로 편하게, 셔츠는 넥타이와 검은 바지로 단정하게 입혔어요. 맨투맨은 검정 바탕에 주황 무늬를 넣고 워커를 신겨 스트리트한 느낌을 살렸습니다.",
     credit:"시나노, Agitation (JT-000), DAx2 (Glitch_Ganger), Myantom (@ Z9 @), Braid Hush (dakang), FoxEars (SHIPPO)" },
-  { id:"w08", title:"커미션 08", date:"2025.02", base:"미나세", tools:"Unity, lilToon, Modular Avatar",
-    outfits:[{k:"base", n:"기본옷", a:"미나세"}, {k:"shirt", n:"셔츠", a:"RELAX"}, {k:"tech", n:"테크웨어", a:"TECHWEAR"}],
-    desc:"밝은 백금발에 그을린 피부, 선글라스로 인상을 잡은 남자 캐릭터예요. 기본옷은 흰색과 연보라가 섞인 후드 재킷이고, 셔츠는 가슴에 무늬가 들어간 흰 셔츠와 검은 바지로 깔끔하게 맞췄습니다. 테크웨어는 올블랙에 체인과 벨트를 겹쳐 강한 느낌을 냈어요.",
-    credit:"미나세 (mio3io), RELAX (EXTENSION CLOTHING), TECHWEAR (LAZYFOX), MY CRUSH Short wolf hair" },
-  { id:"w09", title:"커미션 09", date:"2025.02", base:"시오", tools:"Unity, lilToon, Modular Avatar",
+  { id:"w09", title:"커미션 08", date:"2025.02", base:"시오", tools:"Unity, lilToon, Modular Avatar",
     outfits:[{k:"sweat", n:"스웨트", a:"CREPSCOLO"}, {k:"cargo", n:"카고", a:"Attention Cargo"}],
     desc:"연보라색 긴 웨이브 머리에 맞춰 부드러운 색으로 꾸민 캐릭터입니다. 스웨트는 큰 리본이 달린 라벤더 니트에 토끼 인형을 달아 포근하게, 카고는 흰 크롭 니트에 연청 카고 스커트를 매치해 가볍게 입혔어요.",
     credit:"시오 (Chocolate rice), CREPSCOLO (MIRUKURU SHOP), Attention Cargo (Chocolate rice), Point long wave hair (ROSI atelier), Ain Soph" },
@@ -2008,12 +2004,12 @@ function caseVR(){
           <li><i>06</i><b>파일 인계</b><p>완성한 아바타 파일을 전달합니다</p></li>
         </ol>
       </div>
-      <div class="cs-full rv">
+      <div class="cs-full">
         <h3 class="cs-sub">작업물<span>${VR_WORKS.length}</span></h3>
         <p class="cs-grp-d">Unity에서 5도씩 돌려 찍은 72장을 이어 붙인 360° 화면입니다. 드래그해서 돌려 보고, 오른쪽에서 의상을 바꿔 볼 수 있어요.</p>
         <div class="vr-works">${VR_WORKS.map(vrWork).join("")}</div>
       </div>
-      <div class="cs-full rv">
+      <div class="cs-full">
         <h3 class="cs-sub">월드<span>${WORLDS.length}</span></h3>
         <p class="cs-grp-d">Unity 씬의 모델과 구워 둔 조명을 그대로 옮겨, 웹에서 직접 걸어 볼 수 있게 했습니다. 주사위나 위스키 잔 같은 물건은 집어서 옮길 수 있고, 웹에서 동작하지 않는 기믹은 가까이서 바라보면 설명이 나와요.</p>
         <div class="vr-works">${WORLDS.map(vrWorld).join("")}</div>
@@ -2919,7 +2915,7 @@ function render(it){
   page.querySelectorAll("[data-world]").forEach(el => el.querySelector("[data-wd-enter]").onclick = () => enterWorld(el.dataset.world));
   if (io) io.disconnect();
   if (!("IntersectionObserver" in window)){ page.querySelectorAll(".rv").forEach(el=>el.classList.add("in")); return; }
-  io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {root:main, threshold:.12});
+  io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {root:main, rootMargin:"0px 0px -8% 0px", threshold:0});   // not a share of the element: a very tall block could never reach it and stayed invisible
   page.querySelectorAll(".rv").forEach((el,i)=>{ el.style.transitionDelay = Math.min(i,6)*60+"ms"; io.observe(el); });
   // safety net: if scroll-reveal never fires (throttled tab / odd browser), just show everything
   setTimeout(()=>{ if (!page.querySelector(".rv.in")) page.querySelectorAll(".rv").forEach(el=>{ el.style.transition = "none"; el.classList.add("in"); }); }, 1400);
