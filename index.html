@@ -1153,6 +1153,7 @@ body.paging #desk{transform:none;opacity:.55}
   .tt-info h4{font-size:24px}
   .tt-note{grid-template-columns:1fr;gap:22px;padding:20px 18px 22px}
   .tt-outfits img{flex:none;aspect-ratio:4/3}
+  .tt-outfits[style*="--n:3"] img{aspect-ratio:2/3;object-position:50% 50%}   /* three narrow thumbs: whole figure, so faces are not cut */
 }
 .wd-card{display:block;width:100%;padding:0;border:0;border-right:1px solid rgba(255,255,255,.12);cursor:pointer;color:#fff;font:inherit}
 .wd-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(1.25);transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .4s}
@@ -1860,6 +1861,22 @@ const VR_WORKS = [
     outfits:[{k:"dress", n:"드레스", a:"Shirring Dress"}, {k:"suit", n:"정장", a:"♥SCORPIO♥"}],
     desc:"보라색 그라데이션이 들어간 긴 웨이브 헤어에 블랙 의상을 맞춘 성숙한 분위기가 콘셉트입니다. 드레스는 검은 미니 원피스 위에 비치는 흰 셔츠를 묶어 걸치고 초커로 마무리했어요. 정장은 하트 단추가 달린 더블 재킷과 미니스커트, 플랫폼 힐로 시크하게 맞췄습니다.",
     credit:"시나노, Shirring Dress (relee), ♥SCORPIO♥ (ピンク♡プリン), Kiriri hair (hamanosis), Stellar Hairpin, hav_choker, 四つ葉パンプス (ヤツメマート)" },
+  { id:"w06", title:"커미션 06", date:"2025.09", base:"시나노", tools:"Unity, lilToon, Modular Avatar",
+    outfits:[{k:"onepiece", n:"원피스", a:"OneisanCode"}, {k:"mellow", n:"멜로우", a:"Mellow"}, {k:"sweat", n:"맨투맨", a:"Myantom"}],
+    desc:"은하수를 콘셉트로, 하늘색에서 보라로 물드는 땋은 머리에 파란 눈을 맞춘 캐릭터예요. 원피스는 은하수 무늬가 들어간 긴 치마에 흰 블라우스를 매치했고, 멜로우는 작은 리본이 달린 하늘색 볼레로를 짧은 원피스 위에 걸쳤습니다. 맨투맨은 검정 바탕에 파란 무늬를 넣고 유령 고양이를 곁에 둬 조금 어두운 분위기로 잡았어요.",
+    credit:"시나노, OneisanCode (Okituneland), Mellow (! BunnyHugs !), Myantom (@ Z9 @), アンニュイおさげヘア (StudioYONO), SilverStarChoker" },
+  { id:"w07", title:"커미션 07", date:"2025.01", base:"시나노", tools:"Unity, lilToon, Modular Avatar",
+    outfits:[{k:"hoodie", n:"후드티", a:"Agitation"}, {k:"shirt", n:"셔츠", a:"DAx2"}, {k:"sweat", n:"맨투맨", a:"Myantom"}],
+    desc:"주황색 단발에 여우 귀와 커다란 꼬리 세 개를 단 여우 캐릭터입니다. 후드티는 머리색에 맞춘 주황색 오버사이즈 한 벌로 편하게, 셔츠는 넥타이와 검은 바지로 단정하게 입혔어요. 맨투맨은 검정 바탕에 주황 무늬를 넣고 워커를 신겨 스트리트한 느낌을 살렸습니다.",
+    credit:"시나노, Agitation (JT-000), DAx2 (Glitch_Ganger), Myantom (@ Z9 @), Braid Hush (dakang), FoxEars (SHIPPO)" },
+  { id:"w08", title:"커미션 08", date:"2025.02", base:"미나세", tools:"Unity, lilToon, Modular Avatar",
+    outfits:[{k:"base", n:"기본옷", a:"미나세"}, {k:"shirt", n:"셔츠", a:"RELAX"}, {k:"tech", n:"테크웨어", a:"TECHWEAR"}],
+    desc:"밝은 백금발에 그을린 피부, 선글라스로 인상을 잡은 남자 캐릭터예요. 기본옷은 흰색과 연보라가 섞인 후드 재킷이고, 셔츠는 가슴에 무늬가 들어간 흰 셔츠와 검은 바지로 깔끔하게 맞췄습니다. 테크웨어는 올블랙에 체인과 벨트를 겹쳐 강한 느낌을 냈어요.",
+    credit:"미나세 (mio3io), RELAX (EXTENSION CLOTHING), TECHWEAR (LAZYFOX), MY CRUSH Short wolf hair" },
+  { id:"w09", title:"커미션 09", date:"2025.02", base:"시오", tools:"Unity, lilToon, Modular Avatar",
+    outfits:[{k:"sweat", n:"스웨트", a:"CREPSCOLO"}, {k:"cargo", n:"카고", a:"Attention Cargo"}],
+    desc:"연보라색 긴 웨이브 머리에 맞춰 부드러운 색으로 꾸민 캐릭터입니다. 스웨트는 큰 리본이 달린 라벤더 니트에 토끼 인형을 달아 포근하게, 카고는 흰 크롭 니트에 연청 카고 스커트를 매치해 가볍게 입혔어요.",
+    credit:"시오 (Chocolate rice), CREPSCOLO (MIRUKURU SHOP), Attention Cargo (Chocolate rice), Point long wave hair (ROSI atelier), Ain Soph" },
   { id:"cinnabon", title:"내 아바타 · 시나번", date:"2025.03", base:"시나노", tools:"Unity, lilToon, Modular Avatar", own:true,
     outfits:[{k:"capmas", n:"캠퍼스", a:"Campus Rebel"}, {k:"tights", n:"쫄쫄이", a:"Kitty Comfy"}, {k:"shirt", n:"셔츠", a:"DAx2"}],
     desc:"주황빛 단발에 강아지 귀와 크림색 꼬리, 파란 선바이저를 단 제 아바타예요. 캠퍼스는 노란 야구 점퍼와 찢어진 청바지로 캐주얼하게, 쫄쫄이는 검은 트레이닝복으로 편하게 입혔어요. 셔츠는 흰 셔츠에 넥타이와 검은 바지로 단정하게 맞춘 버전입니다.",
