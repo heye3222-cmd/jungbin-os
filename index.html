@@ -1134,6 +1134,7 @@ body.paging #desk{transform:none;opacity:.55}
 .tt-outfits img{display:block;width:100%;flex:1;min-height:0;object-fit:cover;object-position:50% 30%;background:#0F1119;margin-bottom:9px}
 .tt-outfits b{padding:0 10px;font-size:14px;font-weight:600}
 .tt-outfits em{padding:2px 10px 0;font-style:normal;font-size:11.5px;color:rgba(255,255,255,.5);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tt-outfits[style*="--n:3"] em{white-space:normal;line-height:1.35;min-height:2.7em}   /* three in a row: long names wrap instead of being cut */
 .tt-note{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;padding:26px 30px 28px;border-top:1px solid rgba(255,255,255,.12)}
 .tt-note .tt-sub{margin-top:0}
 .tt-desc{max-width:72ch;font-size:14.5px;line-height:1.8;color:rgba(255,255,255,.82);word-break:keep-all}
@@ -1860,10 +1861,9 @@ const VR_WORKS = [
     desc:"보라색 그라데이션이 들어간 긴 웨이브 헤어에 블랙 의상을 맞춘 성숙한 분위기가 콘셉트입니다. 드레스는 검은 미니 원피스 위에 비치는 흰 셔츠를 묶어 걸치고 초커로 마무리했어요. 정장은 하트 단추가 달린 더블 재킷과 미니스커트, 플랫폼 힐로 시크하게 맞췄습니다.",
     credit:"시나노, Shirring Dress (relee), ♥SCORPIO♥ (ピンク♡プリン), Kiriri hair (hamanosis), Stellar Hairpin, hav_choker, 四つ葉パンプス (ヤツメマート)" },
   { id:"cinnabon", title:"내 아바타 · 시나번", date:"2025.03", base:"시나노", tools:"Unity, lilToon, Modular Avatar", own:true,
-    outfits:[{k:"capmas", n:"캠퍼스", a:"Campus Rebel"}, {k:"tights", n:"쫄쫄이", a:"Kitty Comfy"}, {k:"dazzling", n:"Dazzling", a:"Dazzling"},
-             {k:"shirt", n:"셔츠", a:"DAx2"}],
-    desc:"주황빛 단발에 강아지 귀와 크림색 꼬리, 파란 선바이저를 단 제 아바타예요. 캠퍼스는 노란 야구 점퍼와 찢어진 청바지로 캐주얼하게, 쫄쫄이는 검은 트레이닝복으로 편하게 입혔어요. Dazzling은 퍼프 소매 블라우스에 흰 플리츠스커트로 귀엽게, 셔츠는 흰 셔츠에 넥타이와 검은 바지로 단정하게 맞춘 버전입니다.",
-    credit:"시나노, Campus Rebel (ILE'S SHOP), Kitty Comfy (fimitiki_shop), Dazzling (! BunnyHugs !), DAx2 (Glitch_Ganger), Mamehinata (MOCHIYAMA), bosabosa bob (mochipun), ChokerCollar (0001cacao)" }
+    outfits:[{k:"capmas", n:"캠퍼스", a:"Campus Rebel"}, {k:"tights", n:"쫄쫄이", a:"Kitty Comfy"}, {k:"shirt", n:"셔츠", a:"DAx2"}],
+    desc:"주황빛 단발에 강아지 귀와 크림색 꼬리, 파란 선바이저를 단 제 아바타예요. 캠퍼스는 노란 야구 점퍼와 찢어진 청바지로 캐주얼하게, 쫄쫄이는 검은 트레이닝복으로 편하게 입혔어요. 셔츠는 흰 셔츠에 넥타이와 검은 바지로 단정하게 맞춘 버전입니다.",
+    credit:"시나노, Campus Rebel (ILE'S SHOP), Kitty Comfy (fimitiki_shop), DAx2 (Glitch_Ganger), Mamehinata (MOCHIYAMA), bosabosa bob (mochipun), ChokerCollar (0001cacao)" }
 ];
 // worlds: walk-through of the real scene (assets/vr/<id>/ = world.json + world.bin + textures + lightmaps, exported from Unity)
 const WORLDS = [
