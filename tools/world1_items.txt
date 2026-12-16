@@ -1,0 +1,16 @@
+﻿1|dice|^dice \d+(?=/)
+1|pen|^QvPen/Pens/PenManager \(\d+\)/Pen
+1|eraser|^QvPen/Erasers/EraserManager \(\d+\)/Eraser
+1|whiskey|^WhiskeySet( \(1\))?/WhiskeyBottle
+1|glass|^WhiskeySet( \(1\))?/WhiskeyGlass( \(1\))?(?=/)
+1|chip|^Yodo_PotatoChips/Chips/Chips \(\d+\)
+1|chipm|^Yodo_PotatoChips_Free_Mentai/Chips/Chips \(\d+\)
+1|vodka|^술/VODKA( \(\d+\))?(?=/)
+1|laptop|^gamingNotePc
+1|beanbag|^bean bag( \(1\))?(?=/)
+0|screen|^iwaSync3
+0|mirror|^Mirror_WithSwitch
+0|bedswitch|^Bed_WithSwitch
+0|clock|^DigitalClock_Miki_3
+0|bowl|^Yodo_PotatoChips/(MountOfChips|Obon)
+0|bowlm|^Yodo_PotatoChips_Free_Mentai/(MountOfChips|Obon)

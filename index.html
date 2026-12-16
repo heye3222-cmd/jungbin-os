@@ -1510,7 +1510,12 @@ body{touch-action:manipulation}
 
 <script>
 /* =====================================================================
-   CONTENT — 여기만 고치면 됨. [ ] 는 전부 빈 자리
+   CONTENT — 글을 고칠 곳 (자세한 방법은 저장소의 README.md)
+     자기소개 포스트잇  → const ME
+     PFA 페이지        → function caseP1()
+     VRChat 커미션     → const VR_WORKS  (사진: assets/vr/<id>/<의상>/)
+     월드              → const WORLDS, 물건 설명 → const WD_THINGS
+     JB.fm 노래        → const TRACKS
    ===================================================================== */
 const S = 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
 const G = {
@@ -1570,36 +1575,10 @@ const GL = {
 // one file tile. data-* feed the preview pane when you click it
 const file = (name, kind, label, desc, glyph="img") =>
   `<button class="file" data-name="${name}" data-kind="${kind}" data-label="${label}" data-desc="${desc}"><span class="th">${GL[glyph]}<small>${name.split(".").pop().toUpperCase()}</small></span><b>${name}</b><em>${kind}</em></button>`;
-const exHead = (id, title, meta, acts="") =>
-  `<div class="ex-head"><span class="big-ic">${ICO[id]}</span><div><h1>${title}</h1><p>${meta}</p></div><div class="acts">${acts || `<span class="xbtn">${GL.view} 보기</span><span class="xbtn">${GL.sort} 정렬</span>`}</div></div>`;
 const pane = (label, name, kind, rows, desc) =>
   `<aside class="pv"><div class="pv-img">[${label}]</div><h3>${name}</h3><p class="pv-kind">${kind}</p>
    <dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
    <div class="pv-desc">${desc}</div></aside>`;
-
-function projectPage(id){
-  const p = PROJECTS[id];
-  const result = [
-    file("key_visual.png","PNG 이미지","KEY VISUAL","[대표 이미지 설명]"),
-    file("detail_01.png","PNG 이미지","DETAIL 01","[디테일 설명]"),
-    file("detail_02.png","PNG 이미지","DETAIL 02","[디테일 설명]"),
-    file("detail_03.png","PNG 이미지","DETAIL 03","[디테일 설명]"),
-    file("motion.mp4","MP4 동영상","MOTION","[영상 설명]","play"),
-    file(`project_${p.no}.ai`,"Illustrator 파일","SOURCE","[작업 원본]","ai")
-  ].join("");
-  const process = [1,2,3].map(i=>file(`process_v0${i}.png`,"PNG 이미지",`PROCESS V.0${i}`,"[무엇을 바꿨나]")).join("") + file("final.png","PNG 이미지","FINAL","[최종안 — 왜 이걸로 정했나]");
-  return `<div class="ex">
-    ${exHead(id, `[프로젝트 제목]`, `Project_${p.no} · 파일 폴더 · 10개 항목 · [연도]`)}
-    <div class="ex-split">
-      <div class="ex-files">
-        <p class="ex-sec">결과물</p><div class="files">${result}</div>
-        <p class="ex-sec">과정</p><div class="files">${process}</div>
-      </div>
-      ${pane("KEY VISUAL","key_visual.png","PNG 이미지",
-        [["프로젝트","[프로젝트 제목]"],["역할","[역할]"],["툴","[툴]"],["연도","[연도]"],["기간","[기간]"],["함께","[개인 / 팀]"]],
-        `<p data-fdesc>[대표 이미지 설명]</p><h4>BRIEF</h4><p>[무엇을 해결하려 했나]</p><h4>IDEA</h4><p>[핵심 아이디어]</p><h4>WHAT THIS SAYS ABOUT ME</h4><p>[이 작업이 나에 대해 말해주는 것]</p>`)}
-    </div></div>`;
-}
 
 /* =====================================================================
    FILE SYSTEM — what's inside each folder (edit names / dates / text here)
@@ -1607,27 +1586,6 @@ function projectPage(id){
    ===================================================================== */
 const D = (name, kids, date) => ({type:"dir", name, kids, date});
 const F = (name, size, date, label, desc, extra={}) => ({type:"file", name, size, date, label, desc, ...extra});
-const projectFS = no => [
-  D("01_결과물", [
-    F("key_visual.png", "2,404KB", "2026-06-18 오전 10:19", "KEY VISUAL", "[대표 이미지 설명]"),
-    F("detail_01.png", "1,812KB", "2026-06-18 오전 10:21", "DETAIL 01", "[디테일 설명]"),
-    F("detail_02.png", "1,733KB", "2026-06-18 오전 10:22", "DETAIL 02", "[디테일 설명]"),
-    F("detail_03.png", "1,690KB", "2026-06-18 오전 10:24", "DETAIL 03", "[디테일 설명]"),
-    F("motion.mp4", "13,990KB", "2026-06-19 오후 3:02", "MOTION", "[영상 설명]")
-  ], "2026-06-19 오후 3:02"),
-  D("02_과정", [
-    F("process_v01.png", "988KB", "2026-06-02 오후 11:40", "PROCESS V.01", "[무엇을 바꿨나]"),
-    F("process_v02.png", "1,102KB", "2026-06-07 오전 2:13", "PROCESS V.02", "[무엇을 바꿨나]"),
-    F("process_v03.png", "1,256KB", "2026-06-11 오후 4:55", "PROCESS V.03", "[무엇을 바꿨나]"),
-    F("final.png", "2,404KB", "2026-06-18 오전 10:19", "FINAL", "[최종안 — 왜 이걸로 정했나]")
-  ], "2026-06-18 오전 10:19"),
-  D("03_원본", [
-    F(`project_${no}.ai`, "48,210KB", "2026-06-18 오전 10:15", "SOURCE · AI", "[작업 원본 파일]"),
-    F("mockup.psd", "120,554KB", "2026-06-18 오전 9:50", "MOCKUP · PSD", "[목업 파일]")
-  ], "2026-06-18 오전 10:15"),
-  F("README.txt", "2KB", "2026-06-19 오후 3:10", "README",
-    "[프로젝트 제목]\n\n역할: [역할]\n툴: [툴]\n기간: [기간]\n함께: [개인 / 팀]\n\nBRIEF\n[무엇을 해결하려 했나]\n\nIDEA\n[핵심 아이디어]\n\n이 작업이 나에 대해 말해주는 것\n[한두 문장]")
-];
 /* Every other recovered work (generated from the original .pdf / .ai / .indd / .png / .mp4 files).
    p = project (p1..p4, trash), f = folder, n = file, s = size, d = date, l = label, t = caption / why it was dropped */
 const ALL = [
@@ -1675,10 +1633,6 @@ const ALL = [
   {p:"trash", f:"", n:"motion_try_4.mp4", s:"1,526KB", d:"2026-10-28 오후 8:06", l:"MOTION D", t:"모션 시안 '심볼 블러로 등장' — 탈락", src:"assets/trash/motion_try_4.mp4", th:"", video:true, orig:"~/모션포스터/04_AR제출"}
 ];
 const AF = x => F(x.n, x.s, x.d, x.l, x.t, Object.assign({src:x.src}, x.th ? {thumb:x.th} : {}, x.video ? {video:true} : {}, x.orig ? {orig:x.orig} : {}));
-const projFS = (p, readme) => {
-  const groups = [...new Set(ALL.filter(x=>x.p===p).map(x=>x.f))];
-  return groups.map(g=>{ const kids = ALL.filter(x=>x.p===p && x.f===g).map(AF); return D(g, kids, kids.map(k=>k.date).sort().pop()); }).concat(readme ? [readme] : []);
-};
 /* Project_01 — PFA rebranding "UNDER CONTROL" (real files in web/assets/p1).
    f = folder, n = file name, s = size, d = date, l = label, t = caption, src = image, th = thumbnail */
 const P1 = [
@@ -2152,7 +2106,6 @@ function caseP1(){
 }
 
 /* ---------- explorer (Windows-style folder window) ---------- */
-const xpShell = id => `<div class="xp" data-fs="${id}"></div>`;
 const KIND_OF = {png:"PNG 파일", jpg:"JPG 파일", mp4:"MP4 파일", ai:"Adobe Illustrator 파일", psd:"Adobe Photoshop 파일", txt:"텍스트 문서", lnk:"바로 가기", mp3:"MP3 파일", ttf:"트루타입 글꼴 파일", ase:"Adobe 색상 견본"};
 const extOf = n => (n.split(".").pop() || "").toLowerCase();
 const kindOf = it => it.type === "dir" ? "파일 폴더" : (KIND_OF[extOf(it.name)] || "파일");
@@ -2393,15 +2346,14 @@ const ME = {
     ["Ai", "Adobe Illustrator"],
     ["Ps", "Adobe Photoshop"],
     ["Id", "Adobe InDesign"],
-    ["Ae", "Adobe After Effects"]
+    ["Ae", "Adobe After Effects"],
+    ["U", "Unity"],
+    ["B", "Blender"]
   ]
 };
 const photoBox = (src, label, i) => src
   ? `<img src="${src}" alt="프로필 사진 ${i+1}">`
   : `<div class="pf-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><b>[${label} ${String(i+1).padStart(2,"0")}]</b><span>사진을 넣으면 여기에 크게 보여요</span></div>`;
-
-const setRow = (ic, label, val, sub="") =>
-  `<div class="set-row"><span class="ic">${GL[ic]}</span><div class="lb">${label}${sub ? `<small>${sub}</small>` : ""}</div><span class="vl">${val}</span></div>`;
 
 const ITEMS = [
   { id:"p1", name:"Portfolio", label:"PFA", tile:tileOf("p1"), c:PROJECTS.p1.c, path:"~/portfolio/pfa", cs:true, page:()=>caseP1()},
@@ -2921,6 +2873,10 @@ function render(it){
   if (!("IntersectionObserver" in window)){ page.querySelectorAll(".rv").forEach(el=>el.classList.add("in")); return; }
   io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {root:main, rootMargin:"0px 0px -8% 0px", threshold:0});   // not a share of the element: a very tall block could never reach it and stayed invisible
   page.querySelectorAll(".rv").forEach((el,i)=>{ el.style.transitionDelay = Math.min(i,6)*60+"ms"; io.observe(el); });
+  // backup for browsers that hold back the observer (busy or background tab): show whatever is on screen after scrolling
+  let rvT = 0;
+  main.addEventListener("scroll", ()=>{ if (rvT) return; rvT = setTimeout(()=>{ rvT = 0; const b = main.getBoundingClientRect();
+    page.querySelectorAll(".rv:not(.in)").forEach(el=>{ const r = el.getBoundingClientRect(); if (r.top < b.bottom && r.bottom > b.top){ el.style.transitionDelay = "0ms"; el.classList.add("in"); } }); }, 250); }, {passive:true});
   // safety net: if scroll-reveal never fires (throttled tab / odd browser), just show everything
   setTimeout(()=>{ if (!page.querySelector(".rv.in")) page.querySelectorAll(".rv").forEach(el=>{ el.style.transition = "none"; el.classList.add("in"); }); }, 1400);
 }
@@ -3542,6 +3498,7 @@ function openPage(id, push=true){
   if (it.app){ openMusic(); return; }
   if (current){ if (current !== id) swapPage(id, push); return; }
   busy = true; current = id; syncTaskbar();
+  const nf = $("notif"); if (nf.classList.contains("sys")) nf.classList.remove("on");
   winHist = [id]; wi = 0;
   render(it);
   page.classList.add("open"); document.body.classList.add("paging");
@@ -3916,9 +3873,11 @@ addEventListener("pointermove", e=>{
 /* watchdog: if this device drops frames on the desktop, switch to LITE once */
 function frameCheck(){
   if (isLite() || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (document.hidden) return setTimeout(frameCheck, 1500);
   let n = 0, slow = 0, last = performance.now();
   (function f(t){
     const dt = t - last; last = t;
+    if (document.hidden || dt > 400){ n = 0; slow = 0; return setTimeout(frameCheck, 1500); }   // tab left / paused: start over later
     if (n++ > 2 && dt > 34) slow++;
     if (n < 70) return requestAnimationFrame(f);
     if (slow > 14){ document.documentElement.classList.add("lite"); toast("이 기기에 맞게 가벼운 모드로 바꿨어요"); }
@@ -4006,6 +3965,7 @@ async function signIn(){
 $("signin").onclick = signIn;
 /* first-login tip, shown like a system notification */
 function sysTip(){
+  if (current) return;                       // already looking at the work
   const n = $("notif");
   n.classList.add("sys");
   n.innerHTML = `<div class="sysic">${G.me}</div><div><span>JUNGBIN OS</span><b>환영해요!</b><em>Portfolio 폴더를 열면 작업을 볼 수 있어요. JB.fm으로 음악도 들어 보세요.</em></div>`;
