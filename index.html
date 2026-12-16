@@ -1127,14 +1127,14 @@ body.paging #desk{transform:none;opacity:.55}
 .tt-sub{margin:26px 0 10px;font-size:13px;font-weight:600;color:rgba(255,255,255,.85)}
 .tt-sub small{margin-left:8px;font-size:12px;font-weight:400;color:rgba(255,255,255,.45)}
 .vr-works{display:grid;gap:28px}
-.tt-outfits{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:8px;flex:1;min-height:0}
-.tt-outfits button{display:flex;flex-direction:column;text-align:left;padding:0 0 10px;background:rgba(255,255,255,.05);border:1px solid transparent;color:#F2F2F2;cursor:pointer;font:inherit;transition:background .2s,border-color .2s}
+/* outfits: plain text buttons, "의상 1 · asset" */
+.tt-outfits{display:flex;flex-wrap:wrap;gap:8px}
+.tt-outfits button{display:inline-flex;align-items:baseline;gap:8px;padding:9px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:#F2F2F2;cursor:pointer;font:inherit;transition:background .2s,border-color .2s}
 .tt-outfits button:hover{background:rgba(255,255,255,.09)}
-.tt-outfits button.on{border-color:var(--acid);background:rgba(91,157,255,.1)}
-.tt-outfits img{display:block;width:100%;flex:1;min-height:0;object-fit:cover;object-position:50% 30%;background:#0F1119;margin-bottom:9px}
-.tt-outfits b{padding:0 10px;font-size:14px;font-weight:600}
-.tt-outfits em{padding:2px 10px 0;font-style:normal;font-size:11.5px;color:rgba(255,255,255,.5);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tt-outfits[style*="--n:3"] em{white-space:normal;line-height:1.35;min-height:2.7em}   /* three in a row: long names wrap instead of being cut */
+.tt-outfits button.on{border-color:var(--acid);background:rgba(91,157,255,.14)}
+.tt-outfits b{font-size:14px;font-weight:600;white-space:nowrap}
+.tt-outfits em{font-style:normal;font-size:12px;color:rgba(255,255,255,.5)}
+.tt-outfits button.on em{color:rgba(255,255,255,.75)}
 .tt-note{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;padding:26px 30px 28px;border-top:1px solid rgba(255,255,255,.12)}
 .tt-note .tt-sub{margin-top:0}
 .tt-desc{max-width:72ch;font-size:14.5px;line-height:1.8;color:rgba(255,255,255,.82);word-break:keep-all}
@@ -1153,31 +1153,17 @@ body.paging #desk{transform:none;opacity:.55}
 .duo .tt-info{padding:20px 22px 4px}
 .duo .tt-info h4{font-size:24px}
 .duo .tt-sub{margin:16px 0 9px}
-.duo .tt-outfits{flex:none}
-.duo .tt-outfits img{flex:none;height:clamp(130px,15vw,190px);object-position:50% 18%}
 .duo .tt-note{grid-template-columns:1fr;gap:18px;padding:20px 22px 22px;border-top:0}
 .duo .tt-desc{font-size:14px;line-height:1.75}
-/* one to a row (narrow window): back to the wide card, turntable left and info right */
+/* one to a row (narrow window or phone): the same stacked card, just wider */
 @container (max-width:880px){
   .vr-works.duo{grid-template-columns:1fr;gap:28px}
-  .duo .vr-work{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto}
-  .duo .tt-stage{aspect-ratio:auto;max-height:none;min-height:min(78vh,640px);border-right:1px solid rgba(255,255,255,.12);border-bottom:0}
-  .duo .tt-info{padding:30px 30px 28px}
-  .duo .tt-info h4{font-size:30px}
-  .duo .tt-sub{margin:26px 0 10px}
-  .duo .tt-outfits{flex:1}
-  .duo .tt-outfits img{flex:1;height:auto;object-position:50% 30%}
-  .duo .tt-note{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;padding:26px 30px 28px;border-top:1px solid rgba(255,255,255,.12)}
+  .duo .tt-stage{aspect-ratio:auto;max-height:none;min-height:min(72vh,620px)}
 }
-/* phone: everything stacked */
 @container (max-width:600px){
-  .duo .vr-work{grid-template-columns:1fr}
-  .duo .tt-stage{min-height:min(70vh,560px);border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}
-  .duo .tt-info{padding:22px 18px}
-  .duo .tt-info h4{font-size:24px}
-  .duo .tt-outfits img{flex:none;aspect-ratio:4/3}
-  .duo .tt-outfits[style*="--n:3"] img{aspect-ratio:2/3;object-position:50% 50%}
-  .duo .tt-note{grid-template-columns:1fr;gap:18px;padding:20px 18px 22px}
+  .duo .tt-stage{min-height:min(70vh,560px)}
+  .duo .tt-info{padding:22px 18px 4px}
+  .duo .tt-note{padding:20px 18px 22px}
 }
 @supports not (container-type:inline-size){ @media (max-width:1180px){ .vr-works.duo{grid-template-columns:1fr} } }
 .tt-credit{padding-top:16px;font-size:12px;line-height:1.7;color:rgba(255,255,255,.42);word-break:keep-all}
@@ -1187,8 +1173,6 @@ body.paging #desk{transform:none;opacity:.55}
   .tt-info{padding:22px 18px 22px}
   .tt-info h4{font-size:24px}
   .tt-note{grid-template-columns:1fr;gap:22px;padding:20px 18px 22px}
-  .tt-outfits img{flex:none;aspect-ratio:4/3}
-  .tt-outfits[style*="--n:3"] img{aspect-ratio:2/3;object-position:50% 50%}   /* three narrow thumbs: whole figure, so faces are not cut */
 }
 .wd-card{display:block;width:100%;padding:0;border:0;border-right:1px solid rgba(255,255,255,.12);cursor:pointer;color:#fff;font:inherit}
 .wd-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(1.25);transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .4s}
@@ -1948,8 +1932,8 @@ function vrWork(w, i){
       <span class="tt-no">Work ${String(i + 1).padStart(2, "0")}</span>
       <h4>${w.title}</h4>
       <p class="tt-sub">의상 <small>누르면 바로 갈아입어요</small></p>
-      <div class="tt-outfits" style="--n:${w.outfits.length === 3 || w.outfits.length > 4 ? 3 : 2}">${w.outfits.map((o, k) =>
-        `<button data-o="${o.k}"${k ? "" : ' class="on"'}><img src="assets/vr/${w.id}/${o.k}/0.webp" alt="" loading="lazy"><b>의상 ${k + 1}</b><em>${o.a}</em></button>`).join("")}</div>
+      <div class="tt-outfits">${w.outfits.map((o, k) =>
+        `<button data-o="${o.k}"${k ? "" : ' class="on"'}><b>의상 ${k + 1}</b><em>${o.a}</em></button>`).join("")}</div>
     </div>
     <div class="tt-note">
       <div>
@@ -1999,7 +1983,7 @@ function caseVR(){
       </div>
       <div class="cs-full duo-box">
         <h3 class="cs-sub">작업물<span>${VR_WORKS.length}</span></h3>
-        <p class="cs-grp-d">Unity에서 5도씩 돌려 찍은 72장을 이어 붙인 360° 화면입니다. 드래그해서 돌려 보고, 아래 의상 사진을 누르면 갈아입어요.</p>
+        <p class="cs-grp-d">Unity에서 5도씩 돌려 찍은 72장을 이어 붙인 360° 화면입니다. 드래그해서 돌려 보고, 아래 의상 버튼을 누르면 갈아입어요.</p>
         <div class="vr-works duo">${VR_WORKS.map(vrWork).join("")}</div>
       </div>
       <div class="cs-full">
